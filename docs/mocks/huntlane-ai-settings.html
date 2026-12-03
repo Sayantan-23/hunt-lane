@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings prototype · HuntLane</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+    section { border-top: 1px solid #ccc; margin-top: 1.5rem; padding-top: .75rem; }
+    h1, h2, h3, p { margin: 0 0 .5rem; }
+    label { display: block; margin: .75rem 0; }
+    input, select { display: block; width: 100%; max-width: 24rem; }
+    input, select, button { padding: .45rem; font: inherit; }
+    button { cursor: pointer; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+    .feedback:empty { display: none; }
+    .muted, small { color: #505050; }
+    details { margin: .75rem 0; }
+    dialog { width: min(32rem, calc(100% - 2rem)); border: 1px solid #777; }
+    dialog::backdrop { background: #0005; }
+    pre { padding: .75rem; background: #f4f4f4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+  <script src="./huntlane-ai-settings-fixtures.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>HuntLane settings</h1>
+  <p class="muted">Prototype. Use sample credentials only.</p>
+
+  <section aria-labelledby="ai-heading">
+    <h2 id="ai-heading">AI provider</h2>
+    <div id="active-provider" hidden>
+      <p><strong id="provider-title"></strong> connected</p>
+      <p id="active-model"></p>
+      <details id="model-settings">
+        <summary>Change model</summary>
+        <label>Model <select id="model"></select></label>
+      </details>
+      <div class="actions">
+        <button id="edit-provider" type="button">Change provider or key</button>
+        <button id="disconnect" type="button">Disconnect</button>
+      </div>
+    </div>
+    <form id="provider-form">
+      <label>Provider <select id="provider"></select></label>
+      <label>API key <input id="provider-key" type="password" placeholder="Enter a sample API key" autocomplete="off"></label>
+      <p>HuntLane chooses a default model. You can change it after connecting.</p>
+      <div class="actions">
+        <button id="test-provider" type="button">Test connection</button>
+        <button type="submit">Save provider</button>
+      </div>
+      <p><small>A real connection test uses a small amount of your provider quota.</small></p>
+    </form>
+    <p class="feedback" role="status" id="provider-feedback"></p>
+  </section>
+
+  <section aria-labelledby="connected-heading">
+    <h2 id="connected-heading">Connected apps</h2>
+    <h3>MCP on this computer</h3>
+    <p>Let an assistant read jobs, personas, and documents and save new drafts.</p>
+    <p>Local server <code id="endpoint"></code></p>
+    <p>Choose Claude Code or Codex CLI to get the command for that client.</p>
+    <div id="token-row" hidden>
+      <p><strong id="saved-token-label"></strong> · Read context and create drafts</p>
+      <button id="revoke" type="button">Revoke</button>
+    </div>
+    <button id="open-mcp" type="button">Create connection token</button>
+    <p class="feedback" role="status" id="mcp-feedback"></p>
+    <details id="deployed-mcp">
+      <summary>Deployed MCP setup examples</summary>
+      <p class="muted">Examples for a future deployment. The local server above uses a HuntLane token.</p>
+      <h3>Claude Code</h3>
+      <pre>claude mcp add --transport http huntlane https://huntlane.example/mcp</pre>
+      <p>Open <code>/mcp</code> in Claude Code and sign in to HuntLane when prompted.</p>
+      <h3>Codex CLI</h3>
+      <pre>codex mcp add huntlane --url https://huntlane.example/mcp
+codex mcp login huntlane</pre>
+      <h3>ChatGPT web</h3>
+      <ol>
+        <li>Open Plugins and choose Add custom MCP server.</li>
+        <li>Enter HuntLane and the deployed HTTPS MCP URL, or select a Secure MCP Tunnel.</li>
+        <li>Choose OAuth, create the connection, and sign in to HuntLane when prompted.</li>
+      </ol>
+      <p>Saving drafts requires a ChatGPT workspace that allows custom MCP write actions.</p>
+    </details>
+  </section>
+</main>
+
+<dialog id="mcp-dialog" aria-labelledby="mcp-title">
+  <h2 id="mcp-title">Create a connection</h2>
+  <form id="token-form">
+    <label>MCP client <select id="client"><option>Codex CLI</option><option>Claude Code</option></select></label>
+    <label>Connection name <input id="token-label" required maxlength="60"></label>
+    <button type="submit">Create token</button>
+  </form>
+  <div id="token-reveal" hidden>
+    <p id="copy-instruction" tabindex="-1">Copy the token now. HuntLane only shows it once.</p>
+    <label>Token <input id="revealed-token" readonly></label>
+    <h3 id="setup-title"></h3>
+    <pre id="setup"></pre>
+    <button id="copy-token" type="button">Copy token</button>
+    <p class="feedback" id="copy-feedback" role="status"></p>
+  </div>
+  <form method="dialog" class="actions"><button type="submit">Done</button></form>
+</dialog>
+</body>
+</html>
