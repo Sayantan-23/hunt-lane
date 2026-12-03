@@ -420,11 +420,6 @@ const PROFILE: ProfileContent = {
   ],
 }
 
-/** Persona = a narrowed slice of the master profile. */
-function personaFrom(overrides: Partial<ProfileContent>): ProfileContent {
-  return { ...PROFILE, ...overrides }
-}
-
 const RESUME_CONTENT: ResumeContent = {
   basics: {
     name: 'Jordan Avery',

@@ -69,14 +69,14 @@ describe('EditPersonaSheet', () => {
 
   it('renders Save and Cancel in the footer, and pristine Cancel closes immediately', async () => {
     const onOpenChange = vi.fn()
-    const { container } = render(<EditPersonaSheet persona={PERSONA} profile={PROFILE} open onOpenChange={onOpenChange} />, { wrapper })
+    render(<EditPersonaSheet persona={PERSONA} profile={PROFILE} open onOpenChange={onOpenChange} />, { wrapper })
 
-    const footer = document.querySelector('footer')
-    expect(footer).toBeInTheDocument()
-    expect(within(footer!).getByRole('button', { name: /^cancel$/i })).toBeInTheDocument()
-    expect(within(footer!).getByRole('button', { name: /^save$/i })).toBeInTheDocument()
+    const footer = screen.getByRole('dialog').querySelector('footer')
+    if (!footer) throw new Error('Expected the persona sheet footer')
+    const cancel = within(footer).getByRole('button', { name: /^cancel$/i })
+    expect(within(footer).getByRole('button', { name: /^save$/i })).toBeInTheDocument()
 
-    await userEvent.click(within(footer!).getByRole('button', { name: /^cancel$/i }))
+    await userEvent.click(cancel)
     expect(onOpenChange).toHaveBeenCalledWith(false)
   })
 
