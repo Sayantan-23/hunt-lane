@@ -17,6 +17,7 @@ import { apiKeysRouter } from '@/modules/api-keys/api-keys.router.js'
 import { extensionRouter } from '@/modules/extension/extension.router.js'
 import { searchRouter } from '@/modules/search/search.router.js'
 import { pushRouter } from '@/modules/push/push.router.js'
+import { mcpSettingsRouter } from '@/modules/mcp/mcp-settings.router.js'
 
 const router = Router()
 
@@ -45,5 +46,6 @@ router.use('/api-keys', apiKeysRouter)
 router.use('/extension', extensionRouter)
 router.use('/search', searchRouter)
 router.use('/push', pushRouter)
+router.use('/mcp-settings', mcpSettingsRouter)
 
 export { router as apiRouter }

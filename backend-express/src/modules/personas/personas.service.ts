@@ -2,7 +2,7 @@ import pdfParse from 'pdf-parse'
 import { AppError } from '@/shared/errors.js'
 import { getEnv } from '@/config/env.js'
 import { ensureIds, ProfileContentSchema, type ProfileContent } from '@/shared/profile-content.schema.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { aiUsageRepository } from '@/modules/ai/ai-usage.repository.js'
 import { buildStructurePrompt } from '@/modules/ai/ai.prompts.js'
@@ -70,7 +70,7 @@ async function remove(userId: string, id: string): Promise<{ id: string }> {
 // have the model structure it as ProfileContent, and spend one unit of the
 // shared hourly limit — recorded only after a successful parse.
 async function parseResume(userId: string, args: ParseResumeArgs): Promise<ParsedResume> {
-  if (!geminiService.isAiEnabled()) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
+  if (!await aiService.isAiEnabled(userId)) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
 
   // Fail fast: parsing is pointless if the resulting persona could not be saved.
   const max = getEnv().MAX_PERSONAS
@@ -94,7 +94,7 @@ async function parseResume(userId: string, args: ParseResumeArgs): Promise<Parse
   if (!combined) throw new AppError('VALIDATION_ERROR', 'Provide a PDF or pasted text')
 
   const content = ensureIds(
-    await geminiService.generateStructured(buildStructurePrompt(combined), ProfileContentSchema),
+    await aiService.generateStructured(userId, buildStructurePrompt(combined), ProfileContentSchema),
   )
   await aiUsageRepository.recordResumeParse(userId)
   return { content, rawText: combined }

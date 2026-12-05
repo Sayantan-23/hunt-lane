@@ -1,6 +1,10 @@
-import { and, eq, isNull, or, gt, desc, sql } from 'drizzle-orm'
+import { and, eq, isNull, isNotNull, or, gt, desc, sql } from 'drizzle-orm'
 import { getDb } from '@/db/client.js'
 import { apiKeys, type ApiKeyRow, type NewApiKeyRow } from '@/db/schema/api-keys.js'
+
+function mcpCondition(mcp: boolean) {
+  return mcp ? isNotNull(apiKeys.mcpAccess) : isNull(apiKeys.mcpAccess)
+}
 
 async function create(values: NewApiKeyRow): Promise<ApiKeyRow> {
   const rows = await getDb().insert(apiKeys).values(values).returning()
@@ -10,11 +14,11 @@ async function create(values: NewApiKeyRow): Promise<ApiKeyRow> {
 }
 
 /** Active (not revoked) keys for a user, newest first — for the Connected Apps list. */
-async function listActiveForUser(userId: string): Promise<ApiKeyRow[]> {
+async function listActiveForUser(userId: string, mcp = false): Promise<ApiKeyRow[]> {
   return getDb()
     .select()
     .from(apiKeys)
-    .where(and(eq(apiKeys.userId, userId), isNull(apiKeys.revokedAt)))
+    .where(and(eq(apiKeys.userId, userId), isNull(apiKeys.revokedAt), mcpCondition(mcp)))
     .orderBy(desc(apiKeys.createdAt))
 }
 
@@ -23,13 +27,14 @@ async function listActiveForUser(userId: string): Promise<ApiKeyRow[]> {
  * Usually one row; the bcrypt compare in the service disambiguates the rare
  * prefix collision.
  */
-async function findActiveByPrefix(keyPrefix: string): Promise<ApiKeyRow[]> {
+async function findActiveByPrefix(keyPrefix: string, mcp = false): Promise<ApiKeyRow[]> {
   return getDb()
     .select()
     .from(apiKeys)
     .where(
       and(
         eq(apiKeys.keyPrefix, keyPrefix),
+        mcpCondition(mcp),
         isNull(apiKeys.revokedAt),
         or(isNull(apiKeys.expiresAt), gt(apiKeys.expiresAt, sql`now()`)),
       ),
@@ -37,11 +42,11 @@ async function findActiveByPrefix(keyPrefix: string): Promise<ApiKeyRow[]> {
 }
 
 /** Soft-revoke (keeps the row for audit). Returns false if nothing was active to revoke. */
-async function revoke(userId: string, id: string): Promise<boolean> {
+async function revoke(userId: string, id: string, mcp = false): Promise<boolean> {
   const rows = await getDb()
     .update(apiKeys)
     .set({ revokedAt: new Date(), updatedAt: new Date() })
-    .where(and(eq(apiKeys.id, id), eq(apiKeys.userId, userId), isNull(apiKeys.revokedAt)))
+    .where(and(eq(apiKeys.id, id), eq(apiKeys.userId, userId), isNull(apiKeys.revokedAt), mcpCondition(mcp)))
     .returning({ id: apiKeys.id })
   return rows.length > 0
 }

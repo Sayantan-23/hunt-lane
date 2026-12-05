@@ -5,6 +5,7 @@ import { getEnv } from './config/env.js'
 import { logger } from './shared/logger.js'
 import { closeDb } from './db/client.js'
 import { startScheduler, stopScheduler } from './scheduler/scheduler.js'
+import { createMcpApp } from './modules/mcp/mcp-listener.js'
 import { createSocketServer, getIo, setIo } from './realtime/socket.js'
 
 const env = getEnv()
@@ -15,6 +16,12 @@ const server = http.createServer(app)
 server.listen(env.PORT, () => {
   logger.info({ port: env.PORT, env: env.NODE_ENV }, 'backend-express started')
 })
+
+const mcpServer = env.ENABLE_MCP && env.NODE_ENV !== 'test'
+  ? createMcpApp(env.MCP_PORT).listen(env.MCP_PORT, env.MCP_BIND_HOST, () => {
+    logger.info({ port: env.MCP_PORT }, 'local MCP enabled')
+  })
+  : undefined
 
 // Started only after listen() (never inside createApp), so supertest/vitest never
 // spin live timers. Gated on ENABLE_SCHEDULER and off in test.
@@ -46,7 +53,11 @@ function shutdown(signal: string) {
     setIo(undefined)
   }
 
-  server.close(async (err) => {
+  const closeHttp = (listener: http.Server) =>
+    new Promise<Error | undefined>((resolve) => listener.close((error) => resolve(error)))
+  const listeners = mcpServer ? [server, mcpServer] : [server]
+  void Promise.all(listeners.map(closeHttp)).then(async (errors) => {
+    const err = errors.find(Boolean)
     if (err) logger.error({ err }, 'server close failed')
     try {
       await closeDb()

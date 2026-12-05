@@ -5,8 +5,8 @@ vi.mock('./personas.repository.js', () => ({
     create: vi.fn(), countForUser: vi.fn(), listForUser: vi.fn(), findById: vi.fn(), update: vi.fn(), remove: vi.fn(),
   },
 }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({
-  geminiService: { isAiEnabled: vi.fn(), generateStructured: vi.fn(), generateText: vi.fn() },
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({
+  aiService: { isAiEnabled: vi.fn(), generateStructured: vi.fn(), generateText: vi.fn() },
 }))
 vi.mock('@/modules/ai/ai.rate-limit.js', () => ({ assertWithinRateLimit: vi.fn() }))
 vi.mock('@/modules/ai/ai-usage.repository.js', () => ({
@@ -16,7 +16,7 @@ vi.mock('pdf-parse', () => ({ default: vi.fn() }))
 
 import pdfParse from 'pdf-parse'
 import { personasRepository } from './personas.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { aiUsageRepository } from '@/modules/ai/ai-usage.repository.js'
 import { personasService } from './personas.service.js'
@@ -25,7 +25,7 @@ import type { PersonaRow } from '@/db/schema/personas.js'
 import type { ProfileContent } from '@/shared/profile-content.schema.js'
 
 const repo = vi.mocked(personasRepository)
-const ai = vi.mocked(geminiService)
+const ai = vi.mocked(aiService)
 const rl = vi.mocked(assertWithinRateLimit)
 const usage = vi.mocked(aiUsageRepository)
 const pdf = vi.mocked(pdfParse)
@@ -53,7 +53,7 @@ beforeEach(() => {
 
 describe('personasService.create', () => {
   it('saves directly without any AI call (works with AI disabled)', async () => {
-    ai.isAiEnabled.mockReturnValue(false)
+    ai.isAiEnabled.mockResolvedValue(false)
     repo.countForUser.mockResolvedValue(0)
     repo.create.mockResolvedValue(fakePersona())
     const out = await personasService.create('u1', { name: 'Backend', data: DATA })
@@ -108,14 +108,14 @@ describe('personasService.update', () => {
 
 describe('personasService.parseResume', () => {
   beforeEach(() => {
-    ai.isAiEnabled.mockReturnValue(true)
+    ai.isAiEnabled.mockResolvedValue(true)
     rl.mockResolvedValue(undefined)
     repo.countForUser.mockResolvedValue(0)
     ai.generateStructured.mockResolvedValue(DATA)
   })
 
   it('503s when AI is disabled (before touching the cap)', async () => {
-    ai.isAiEnabled.mockReturnValue(false)
+    ai.isAiEnabled.mockResolvedValue(false)
     await expect(personasService.parseResume('u1', { text: 'résumé' })).rejects.toMatchObject({ code: 'SERVICE_UNAVAILABLE' })
     expect(repo.countForUser).not.toHaveBeenCalled()
   })
@@ -136,7 +136,7 @@ describe('personasService.parseResume', () => {
 
   it('text path: structures the pasted text, ensures ids, records the parse', async () => {
     const out = await personasService.parseResume('u1', { text: 'My pasted résumé' })
-    expect(ai.generateStructured).toHaveBeenCalledWith(expect.stringContaining('My pasted résumé'), ProfileContentSchema)
+    expect(ai.generateStructured).toHaveBeenCalledWith('u1', expect.stringContaining('My pasted résumé'), ProfileContentSchema)
     expect(out.rawText).toBe('My pasted résumé')
     expect(out.content.experience[0]?.id).toBeTruthy()
     expect(out.content.basics.links[0]?.id).toBeTruthy()
@@ -148,7 +148,7 @@ describe('personasService.parseResume', () => {
     const buf = Buffer.from('%PDF-fake')
     const out = await personasService.parseResume('u1', { fileBuffer: buf })
     expect(pdf).toHaveBeenCalledWith(buf)
-    expect(ai.generateStructured).toHaveBeenCalledWith(expect.stringContaining('PDF TEXT'), ProfileContentSchema)
+    expect(ai.generateStructured).toHaveBeenCalledWith('u1', expect.stringContaining('PDF TEXT'), ProfileContentSchema)
     expect(out.rawText).toBe('PDF TEXT')
   })
 

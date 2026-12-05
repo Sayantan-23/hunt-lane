@@ -1,5 +1,5 @@
 import { AppError } from '@/shared/errors.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { buildResumePrompt } from '@/modules/ai/ai.prompts.js'
 import { ResumeContentSchema } from '@/shared/resume-content.schema.js'
@@ -12,7 +12,7 @@ import type { GeneratedResumeRow } from '@/db/schema/generated-resumes.js'
 import type { GenerateResumeInput, UpdateResumeInput } from './resumes.schema.js'
 
 async function generate(userId: string, input: GenerateResumeInput): Promise<GeneratedResumeRow> {
-  if (!geminiService.isAiEnabled()) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
+  if (!await aiService.isAiEnabled(userId)) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
 
   const persona = await personasRepository.findById(userId, input.personaId)
   if (!persona) throw new AppError('NOT_FOUND', 'Persona not found')
@@ -33,7 +33,8 @@ async function generate(userId: string, input: GenerateResumeInput): Promise<Gen
   // Contact identity lives on the master profile: merge its saved basics over
   // the persona's own (which remain the fallback when no profile is saved).
   const savedBasics = await profileService.getSavedBasics(userId)
-  const content = await geminiService.generateStructured(
+  const content = await aiService.generateStructured(
+    userId,
     buildResumePrompt({ ...persona.data, basics: savedBasics ?? persona.data.basics }, job, input.instructions),
     ResumeContentSchema,
   )

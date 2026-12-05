@@ -30,7 +30,7 @@ application answers.
   real-time updates through Socket.IO.
 - **Reuse your experience:** maintain a master profile and role-specific personas,
   import résumé content, and generate tailored résumés and cover letters with
-  Gemini. Résumés can be exported as PDFs in the web app.
+  a configured AI provider. Résumés can be exported as PDFs in the web app.
 - **Build an answer library:** save reusable application answers and generate
   job-specific drafts.
 
@@ -46,7 +46,7 @@ extension, and a React Native / Expo mobile client. See the
 | Client data and interaction | TanStack Query, dnd-kit, React Hook Form, Zod |
 | API | Express 5, TypeScript, Zod, Socket.IO |
 | Database | PostgreSQL 16, Drizzle ORM and migrations |
-| AI | Google Gemini through `@google/genai` |
+| AI | Gemini, OpenRouter, OpenAI, and Anthropic |
 | Chrome extension | React, Vite, CRXJS, Chrome Manifest V3 |
 | Mobile | React Native, Expo, Expo Router |
 | Local environment | Docker Compose, GNU Make |
@@ -80,8 +80,8 @@ This creates a root `.env` from [`.env.example`](.env.example) without
 overwriting an existing file. Edit `.env` before starting:
 
 - Set `JWT_SECRET` to a random secret of at least 32 characters.
-- Optionally set `GEMINI_API_KEY` to enable AI features. Without it, the tracker
-  works and AI features remain disabled.
+- Set `AI_CREDENTIAL_ENCRYPTION_KEY` with `openssl rand -hex 32` to enable personal provider keys in Settings.
+- Optionally set `GEMINI_API_KEY` to make Gemini the server default.
 - Adjust the database credentials and host ports if needed. When changing the
   database port or credentials, also update the host-facing `DATABASE_URL`.
 
@@ -148,14 +148,23 @@ See [`.env.example`](.env.example) for the full configuration and defaults.
 | `DATABASE_URL` | Database connection for backend tools running on the host; Compose supplies the internal connection |
 | `JWT_SECRET` | Signing secret, at least 32 characters |
 | `CORS_ORIGINS` | Allowed browser origins; match your web app's address |
-| `GEMINI_API_KEY` | Optional; enables résumé import and AI generation |
+| `AI_CREDENTIAL_ENCRYPTION_KEY` | Optional 32-byte hex key for encrypting personal provider credentials |
+| `GEMINI_API_KEY` | Optional server default for résumé import and AI generation |
 | `GEMINI_MODEL` / `GEMINI_FALLBACK_MODEL` | Primary and optional fallback AI model |
 | `SCRAPER_RENDER_ENABLED` / `JINA_API_KEY` | Render fallback for job pages; the Jina key is optional |
 | `ENABLE_SCHEDULER` | Enables scheduled reminder processing |
 | `ENABLE_REALTIME` | Enables Socket.IO updates |
 
-Keep secrets in the ignored `.env` file. AI requests use Google's Gemini
-service; the enabled scraper render fallback can send job URLs to Jina Reader.
+Keep secrets in the ignored `.env` file. In **Settings → AI provider**, connect
+Gemini, OpenRouter, OpenAI, or Anthropic using that provider's API key. HuntLane
+uses a default model unless you change it after connecting. Prompts and source
+content are sent to the selected provider. Test requests use a small amount of
+the provider's quota. Failed personal requests and disconnects never switch
+billing to the server default. Keep a secure backup of the credential encryption
+key. If it changes, existing keys must be reconnected. The enabled scraper render
+fallback can send job URLs to Jina Reader.
+
+For Claude Code and Codex CLI, see [Local MCP setup](docs/local-mcp.md).
 Google OAuth and Cloudinary variables in the template are reserved for deferred
 integrations.
 

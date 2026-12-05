@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Plus } from 'lucide-react'
 import type { AiStatus } from '@/types/persona'
@@ -78,13 +79,7 @@ export function PersonasWorkspace() {
               import mode — both messages must be able to show at once. */}
           {!status.enabled && (
             <p role="status" className="rounded-lg border border-border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
-              {process.env.NODE_ENV === 'development' ? (
-                <>
-                  AI features are not configured. Set <span className="font-mono">GEMINI_API_KEY</span> to import résumés.
-                </>
-              ) : (
-                <>AI features are currently unavailable — résumé import is disabled.</>
-              )}
+              AI features are not configured. <Link href="/app/settings#ai-provider" className="underline">Connect an AI provider</Link> to import résumés.
             </p>
           )}
           {atCap && (

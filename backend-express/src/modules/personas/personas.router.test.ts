@@ -9,8 +9,8 @@ vi.mock('./personas.repository.js', () => ({
     create: vi.fn(), countForUser: vi.fn(), listForUser: vi.fn(), findById: vi.fn(), update: vi.fn(), remove: vi.fn(),
   },
 }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({
-  geminiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn(), generateText: vi.fn() },
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({
+  aiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn(), generateText: vi.fn() },
 }))
 vi.mock('@/modules/ai/ai.rate-limit.js', () => ({ assertWithinRateLimit: vi.fn() }))
 vi.mock('@/modules/ai/ai-usage.repository.js', () => ({
@@ -20,10 +20,10 @@ vi.mock('@/modules/ai/ai-usage.repository.js', () => ({
 // real import chain (service → pdf-parse), catching ESM/CJS import breakage.
 
 import { personasRepository } from './personas.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 
 const repo = vi.mocked(personasRepository)
-const ai = vi.mocked(geminiService)
+const ai = vi.mocked(aiService)
 let app: Express
 let cookie: string
 const DATA: ProfileContent = {
@@ -55,7 +55,7 @@ beforeAll(async () => {
 
 beforeEach(() => {
   vi.clearAllMocks()
-  ai.isAiEnabled.mockReturnValue(true)
+  ai.isAiEnabled.mockResolvedValue(true)
 })
 
 describe('personas routes', () => {
@@ -77,7 +77,7 @@ describe('personas routes', () => {
     expect(ai.generateStructured).not.toHaveBeenCalled()
   })
   it('creates even when AI is disabled (201)', async () => {
-    ai.isAiEnabled.mockReturnValue(false)
+    ai.isAiEnabled.mockResolvedValue(false)
     repo.countForUser.mockResolvedValue(0)
     repo.create.mockResolvedValue(fakePersona())
     const res = await request(app).post('/api/personas').set('Cookie', [cookie]).send({ name: 'Backend', data: DATA })

@@ -17,7 +17,7 @@ const setupByClient = {
     'Set HUNTLANE_MCP_TOKEN to the token shown above.',
     '',
     'claude mcp add --transport http huntlane ' + endpoint +
-      ' --header "Authorization: Bearer $HUNTLANE_MCP_TOKEN"',
+      " --header 'Authorization: Bearer ${HUNTLANE_MCP_TOKEN}'",
   ].join('\n'),
 };
 

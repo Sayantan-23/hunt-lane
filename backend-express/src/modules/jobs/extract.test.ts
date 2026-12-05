@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const { generateStructured } = vi.hoisted(() => ({ generateStructured: vi.fn() }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({
-  geminiService: { generateStructured, isAiEnabled: () => true },
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({
+  aiService: { generateStructured, isAiEnabled: () => true },
 }))
 
 import { extractJobFromContent } from './extract.js'
@@ -18,7 +18,7 @@ describe('extractJobFromContent', () => {
       salaryRange: '',
       descriptionMarkdown: '# Role\n\nDo QA.',
     })
-    const r = await extractJobFromContent('rendered content', 'https://x/1')
+    const r = await extractJobFromContent('u1', 'rendered content', 'https://x/1')
     expect(r).toEqual({
       title: 'Quality Analyst',
       company: 'Teleperformance',
@@ -29,7 +29,7 @@ describe('extractJobFromContent', () => {
   })
 
   it('returns null without calling the model for empty content', async () => {
-    expect(await extractJobFromContent('   ', 'https://x/1')).toBeNull()
+    expect(await extractJobFromContent('u1', '   ', 'https://x/1')).toBeNull()
     expect(generateStructured).not.toHaveBeenCalled()
   })
 
@@ -41,6 +41,6 @@ describe('extractJobFromContent', () => {
       salaryRange: '',
       descriptionMarkdown: '',
     })
-    expect(await extractJobFromContent('rendered', 'https://x/1')).toBeNull()
+    expect(await extractJobFromContent('u1', 'rendered', 'https://x/1')).toBeNull()
   })
 })

@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import type { Persona } from '@/types/persona'
 import type { JobOption } from '@/hooks/use-job-options'
 import type { GenerateBody } from '@/hooks/use-cover-letters'
@@ -24,7 +26,7 @@ interface Props {
 function AiOffHint() {
   return (
     <p role="status" className="rounded-lg border border-border bg-muted/30 px-3 py-2 text-sm text-muted-foreground">
-      AI features are not configured.
+      AI features are not configured. <Link href="/app/settings#ai-provider" className="underline">Connect an AI provider</Link> to generate cover letters.
     </p>
   )
 }

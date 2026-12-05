@@ -143,7 +143,7 @@ describe('geminiService', () => {
       expect(retryPrompt).toContain('not valid JSON')
     })
 
-    it('throws with diagnostics (cause + warn log) when both attempts fail validation', async () => {
+    it('throws without logging private output when both attempts fail validation', async () => {
       loadEnv({ GEMINI_API_KEY: 'k' })
       generateContent.mockResolvedValue({ text: '{"phone":123}' })
       const { geminiService } = await import('./gemini.service.js')
@@ -152,15 +152,9 @@ describe('geminiService', () => {
         code: 'VALIDATION_ERROR',
         message: 'AI output did not match the expected shape',
       })
-      expect((err as { cause?: unknown }).cause).toBeInstanceOf(z.ZodError)
+      expect((err as { cause?: unknown }).cause).toBeUndefined()
       expect(generateContent).toHaveBeenCalledTimes(2)
-      expect(loggerWarn).toHaveBeenCalledWith(
-        expect.objectContaining({
-          issues: expect.arrayContaining([expect.stringContaining('phone')]),
-          rawPreview: '{"phone":123}',
-        }),
-        'gemini structured output failed validation after retry',
-      )
+      expect(loggerWarn).not.toHaveBeenCalled()
     })
   })
 

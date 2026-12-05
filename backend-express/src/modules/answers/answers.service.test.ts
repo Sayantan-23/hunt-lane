@@ -13,8 +13,8 @@ vi.mock('./answers.repository.js', () => ({
 }))
 vi.mock('@/modules/personas/personas.repository.js', () => ({ personasRepository: { findById: vi.fn() } }))
 vi.mock('@/modules/jobs/jobs.repository.js', () => ({ jobsRepository: { findById: vi.fn() } }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({
-  geminiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn() },
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({
+  aiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn() },
 }))
 vi.mock('@/modules/ai/ai.rate-limit.js', () => ({ assertWithinRateLimit: vi.fn() }))
 vi.mock('@/modules/ai/ai-usage.repository.js', () => ({ aiUsageRepository: { recordUsageEvent: vi.fn() } }))
@@ -27,7 +27,7 @@ import { answersRepository } from './answers.repository.js'
 import { answersService } from './answers.service.js'
 import { personasRepository } from '@/modules/personas/personas.repository.js'
 import { jobsRepository } from '@/modules/jobs/jobs.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { aiUsageRepository } from '@/modules/ai/ai-usage.repository.js'
 
@@ -105,7 +105,7 @@ describe('answersService.remove', () => {
 
 const personas = vi.mocked(personasRepository)
 const jobs = vi.mocked(jobsRepository)
-const gemini = vi.mocked(geminiService)
+const gemini = vi.mocked(aiService)
 const usage = vi.mocked(aiUsageRepository)
 
 const PERSONA_ID = 'persona-1'
@@ -121,7 +121,7 @@ const persona = {
 
 describe('answersService.generate', () => {
   beforeEach(() => {
-    gemini.isAiEnabled.mockReturnValue(true)
+    gemini.isAiEnabled.mockResolvedValue(true)
     gemini.generateStructured.mockResolvedValue({ short: 'S', long: 'L' })
   })
 
@@ -133,7 +133,7 @@ describe('answersService.generate', () => {
   })
 
   it('refuses when AI is not configured', async () => {
-    gemini.isAiEnabled.mockReturnValue(false)
+    gemini.isAiEnabled.mockResolvedValue(false)
     await expect(answersService.generate(USER, { question: 'Why?', personaId: PERSONA_ID })).rejects.toBeInstanceOf(AppError)
   })
 

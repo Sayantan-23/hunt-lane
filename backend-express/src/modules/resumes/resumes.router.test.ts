@@ -10,17 +10,17 @@ vi.mock('./resumes.repository.js', () => ({
 }))
 vi.mock('@/modules/personas/personas.repository.js', () => ({ personasRepository: { findById: vi.fn() } }))
 vi.mock('@/modules/jobs/jobs.repository.js', () => ({ jobsRepository: { findById: vi.fn() } }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({ geminiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn() } }))
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({ aiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn() } }))
 vi.mock('@/modules/ai/ai-usage.repository.js', () => ({ aiUsageRepository: { countRecentGenerations: vi.fn().mockResolvedValue(0) } }))
 vi.mock('@/modules/profile/profile.repository.js', () => ({ profileRepository: { findByUserId: vi.fn().mockResolvedValue(null), upsert: vi.fn() } }))
 
 import { resumesRepository } from './resumes.repository.js'
 import { personasRepository } from '@/modules/personas/personas.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 
 const repo = vi.mocked(resumesRepository)
 const personas = vi.mocked(personasRepository)
-const ai = vi.mocked(geminiService)
+const ai = vi.mocked(aiService)
 const C: ResumeContent = { basics: { name: 'A', links: [] }, summary: '', experience: [], projects: [], skills: [], education: [] }
 const P: ProfileContent = { basics: { name: 'A', links: [] }, summary: '', experience: [], projects: [], skills: [], education: [] }
 function row(over: Partial<GeneratedResumeRow> = {}): GeneratedResumeRow {
@@ -39,7 +39,7 @@ beforeAll(async () => {
   const { signAccessToken } = await import('@/modules/auth/auth.tokens.js')
   cookie = `accessToken=${signAccessToken({ id: 'u1', email: 'a@b.c' }, 's1')}`
 })
-beforeEach(() => { vi.clearAllMocks(); ai.isAiEnabled.mockReturnValue(true) })
+beforeEach(() => { vi.clearAllMocks(); ai.isAiEnabled.mockResolvedValue(true) })
 
 describe('resumes routes', () => {
   it('401 without cookie', async () => { expect((await request(app).get('/api/resumes')).status).toBe(401) })

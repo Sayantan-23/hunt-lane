@@ -1,5 +1,5 @@
 import { AppError } from '@/shared/errors.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { buildCoverLetterPrompt, buildRefineCoverLetterPrompt } from '@/modules/ai/ai.prompts.js'
 import { aiUsageRepository } from '@/modules/ai/ai-usage.repository.js'
@@ -11,7 +11,7 @@ import type { AdhocJob, CoverLetterRow } from '@/db/schema/cover-letters.js'
 import type { GenerateCoverLetterInput, RefineCoverLetterInput, UpdateCoverLetterInput } from './cover-letters.schema.js'
 
 async function generate(userId: string, input: GenerateCoverLetterInput): Promise<CoverLetterRow> {
-  if (!geminiService.isAiEnabled()) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
+  if (!await aiService.isAiEnabled(userId)) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
 
   const persona = await personasRepository.findById(userId, input.personaId)
   if (!persona) throw new AppError('NOT_FOUND', 'Persona not found')
@@ -42,7 +42,8 @@ async function generate(userId: string, input: GenerateCoverLetterInput): Promis
   // Contact identity lives on the master profile: merge its saved basics over
   // the persona's own (which remain the fallback when no profile is saved).
   const savedBasics = await profileService.getSavedBasics(userId)
-  const bodyMarkdown = await geminiService.generateText(
+  const bodyMarkdown = await aiService.generateText(
+    userId,
     buildCoverLetterPrompt({ ...persona.data, basics: savedBasics ?? persona.data.basics }, jobContext, input.instructions),
   )
   return coverLettersRepository.create({
@@ -86,7 +87,7 @@ async function remove(userId: string, id: string): Promise<{ id: string }> {
 // — it does NOT persist. The frontend stages the result (Replace / Try again /
 // Discard); the existing update() saves it on Replace.
 async function refine(userId: string, id: string, input: RefineCoverLetterInput): Promise<{ bodyMarkdown: string }> {
-  if (!geminiService.isAiEnabled()) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
+  if (!await aiService.isAiEnabled(userId)) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
 
   const cl = await coverLettersRepository.findById(userId, id)
   if (!cl) throw new AppError('NOT_FOUND', 'Cover letter not found')
@@ -94,7 +95,8 @@ async function refine(userId: string, id: string, input: RefineCoverLetterInput)
   // Spend the shared hourly budget only after ownership is confirmed.
   await assertWithinRateLimit(userId)
 
-  const bodyMarkdown = await geminiService.generateText(
+  const bodyMarkdown = await aiService.generateText(
+    userId,
     buildRefineCoverLetterPrompt(cl.bodyMarkdown, input.action, input.instructions),
   )
   // Record the usage only after a successful generation.

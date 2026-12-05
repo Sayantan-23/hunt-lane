@@ -1,4 +1,4 @@
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { aiUsageRepository } from '@/modules/ai/ai-usage.repository.js'
 import { logger } from '@/shared/logger.js'
@@ -36,11 +36,11 @@ export function createScrapeFallback(userId: string): ScrapeFallback {
     if (rendered.title) base.title = rendered.title
     if (renderedSnapshot) base.snapshotMarkdown = renderedSnapshot
 
-    if (geminiService.isAiEnabled() && renderedSnapshot.trim() && (await withinAiBudget(userId))) {
-      try {
+    try {
+      if (renderedSnapshot.trim() && await aiService.isAiEnabled(userId) && await withinAiBudget(userId)) {
         // Feed the AI the sanitized content so its token budget is spent on real
         // text, not image/decoy markup.
-        const ai = await extractJobFromContent(renderedSnapshot, url)
+        const ai = await extractJobFromContent(userId, renderedSnapshot, url)
         // The model call happened — meter it regardless of how useful the result was.
         await recordAiUsage(userId)
         if (ai) {
@@ -54,10 +54,10 @@ export function createScrapeFallback(userId: string): ScrapeFallback {
             source: 'ai',
           }
         }
-      } catch (err) {
-        // Best-effort: a failed extraction still leaves us the rendered content.
-        logger.warn({ err, url }, 'AI extraction over rendered content failed')
       }
+    } catch (err) {
+      // Best-effort: a failed extraction still leaves us the rendered content.
+      logger.warn({ err, url }, 'AI extraction over rendered content failed')
     }
 
     return base

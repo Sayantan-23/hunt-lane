@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { buildJobExtractionPrompt } from '@/modules/ai/ai.prompts.js'
 import type { PartialScrape } from './scraper.js'
 
@@ -19,11 +19,11 @@ export type JobExtraction = z.infer<typeof JobExtractionSchema>
 // Runs the LLM over already-rendered page content to pull clean structured
 // fields. Caller must ensure AI is enabled. Returns null when the content is
 // empty or the model found nothing usable (so the pipeline keeps the raw render).
-export async function extractJobFromContent(content: string, url: string): Promise<PartialScrape | null> {
+export async function extractJobFromContent(userId: string, content: string, url: string): Promise<PartialScrape | null> {
   const trimmed = content.trim()
   if (!trimmed) return null
 
-  const data = await geminiService.generateStructured(buildJobExtractionPrompt(trimmed, url), JobExtractionSchema)
+  const data = await aiService.generateStructured(userId, buildJobExtractionPrompt(trimmed, url), JobExtractionSchema)
 
   const result: PartialScrape = {}
   if (data.title.trim()) result.title = data.title.trim()

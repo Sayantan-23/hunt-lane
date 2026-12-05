@@ -1,7 +1,9 @@
 import { pgTable, uuid, varchar, text, timestamp, index } from 'drizzle-orm/pg-core'
 import { users } from './users.js'
 
-// Long-lived bearer secrets used by the Chrome extension (X-API-Key header).
+export type McpAccess = 'read' | 'read-write'
+
+// Long-lived bearer secrets. A null mcpAccess identifies an extension key.
 // Deliberately NOT JWTs: the extension needs durable auth across third-party
 // origins, and JWT expiry would force a re-connect. The raw key is shown once
 // at creation; only its bcrypt hash is stored. `keyPrefix` is a non-secret
@@ -19,6 +21,7 @@ export const apiKeys = pgTable(
     name: varchar('name', { length: 100 }).notNull(),
     keyPrefix: varchar('key_prefix', { length: 20 }).notNull(),
     keyHash: text('key_hash').notNull(),
+    mcpAccess: varchar('mcp_access', { length: 10 }).$type<McpAccess>(),
     lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
     expiresAt: timestamp('expires_at', { withTimezone: true }),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),

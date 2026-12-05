@@ -5,7 +5,7 @@ vi.mock('./resumes.repository.js', () => ({
 }))
 vi.mock('@/modules/personas/personas.repository.js', () => ({ personasRepository: { findById: vi.fn() } }))
 vi.mock('@/modules/jobs/jobs.repository.js', () => ({ jobsRepository: { findById: vi.fn() } }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({ geminiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn() } }))
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({ aiService: { isAiEnabled: vi.fn(() => true), generateStructured: vi.fn() } }))
 vi.mock('@/modules/ai/ai.rate-limit.js', () => ({ assertWithinRateLimit: vi.fn() }))
 vi.mock('@/modules/profile/profile.service.js', () => ({ profileService: { getSavedBasics: vi.fn() } }))
 vi.mock('@/modules/ai/ai.prompts.js', () => ({ buildResumePrompt: vi.fn(() => 'PROMPT') }))
@@ -13,7 +13,7 @@ vi.mock('@/modules/ai/ai.prompts.js', () => ({ buildResumePrompt: vi.fn(() => 'P
 import { resumesRepository } from './resumes.repository.js'
 import { personasRepository } from '@/modules/personas/personas.repository.js'
 import { jobsRepository } from '@/modules/jobs/jobs.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { profileService } from '@/modules/profile/profile.service.js'
 import { buildResumePrompt } from '@/modules/ai/ai.prompts.js'
@@ -24,7 +24,7 @@ import type { ProfileBasics, ProfileContent } from '@/shared/profile-content.sch
 const repo = vi.mocked(resumesRepository)
 const personas = vi.mocked(personasRepository)
 const jobs = vi.mocked(jobsRepository)
-const ai = vi.mocked(geminiService)
+const ai = vi.mocked(aiService)
 const rl = vi.mocked(assertWithinRateLimit)
 const profile = vi.mocked(profileService)
 const prompt = vi.mocked(buildResumePrompt)
@@ -35,7 +35,7 @@ const resumeRow = { id: 'res1', userId: 'u1', personaId: 'p1', jobId: null, titl
 
 beforeEach(() => {
   vi.clearAllMocks()
-  ai.isAiEnabled.mockReturnValue(true)
+  ai.isAiEnabled.mockResolvedValue(true)
   rl.mockResolvedValue(undefined)
   profile.getSavedBasics.mockResolvedValue(null)
   prompt.mockReturnValue('PROMPT')
@@ -43,7 +43,7 @@ beforeEach(() => {
 
 describe('resumesService.generate', () => {
   it('503s when AI disabled', async () => {
-    ai.isAiEnabled.mockReturnValue(false)
+    ai.isAiEnabled.mockResolvedValue(false)
     await expect(resumesService.generate('u1', { personaId: 'p1' })).rejects.toMatchObject({ code: 'SERVICE_UNAVAILABLE' })
   })
   it('NOT_FOUND when the persona is not owned (and does NOT spend rate limit)', async () => {

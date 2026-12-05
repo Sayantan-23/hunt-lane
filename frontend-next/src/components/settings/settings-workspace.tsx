@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button'
 import { SegmentedControl, type SegmentedOption } from '@/components/ui/segmented-control'
 import { SettingsCard } from './settings-card'
 import { ConnectedAppsSection } from './connected-apps-section'
+import { AiProviderSection } from './ai-provider-section'
+import { McpSection } from './mcp-section'
 import { useTheme } from '@/hooks/use-theme'
 import { useCurrentUser, useLogout } from '@/hooks/use-auth'
 import type { Theme } from '@/lib/theme'
@@ -78,7 +80,11 @@ export function SettingsWorkspace() {
             </div>
           </SettingsCard>
 
+          <AiProviderSection />
+
           <ConnectedAppsSection />
+
+          <McpSection />
 
           <SettingsCard
             title="Notifications"

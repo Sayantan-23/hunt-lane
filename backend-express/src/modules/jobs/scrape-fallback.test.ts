@@ -10,7 +10,7 @@ const { renderUrl, extractJobFromContent, isAiEnabled, assertWithinRateLimit, re
 vi.mock('@/shared/logger.js', () => ({ logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn() } }))
 vi.mock('./render.js', () => ({ renderUrl }))
 vi.mock('./extract.js', () => ({ extractJobFromContent }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({ geminiService: { isAiEnabled } }))
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({ aiService: { isAiEnabled } }))
 vi.mock('@/modules/ai/ai.rate-limit.js', () => ({ assertWithinRateLimit }))
 vi.mock('@/modules/ai/ai-usage.repository.js', () => ({ aiUsageRepository: { recordUsageEvent } }))
 
@@ -51,7 +51,7 @@ describe('createScrapeFallback', () => {
       snapshotMarkdown: '# Clean description',
     })
     const r = await run('<html/>', 'https://x/1')
-    expect(extractJobFromContent).toHaveBeenCalledWith('noisy page', 'https://x/1')
+    expect(extractJobFromContent).toHaveBeenCalledWith('u1', 'noisy page', 'https://x/1')
     expect(recordUsageEvent).toHaveBeenCalledWith('u1', 'job-scrape-extract')
     expect(r).toMatchObject({ title: 'Quality Analyst', company: 'Teleperformance', source: 'ai' })
   })

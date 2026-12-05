@@ -22,6 +22,14 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
+  AI_CREDENTIAL_ENCRYPTION_KEY: z.preprocess(
+    (value) => value === '' ? undefined : value,
+    z.string().regex(/^[a-fA-F0-9]{64}$/, 'Use a 32-byte hex key').optional(),
+  ),
+  ENABLE_MCP: z.string().default('false').transform((v) => v === 'true' || v === '1'),
+  MCP_PORT: z.coerce.number().int().min(1).max(65535).default(3101),
+  MCP_BIND_HOST: z.enum(['127.0.0.1', '0.0.0.0']).default('127.0.0.1'),
+  MCP_APP_URL: z.string().url().default('http://127.0.0.1:8080'),
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_MODEL: z.string().default('gemini-3.5-flash'),
   // URL-scraper render fallback (for JS-rendered / bot-protected job boards).

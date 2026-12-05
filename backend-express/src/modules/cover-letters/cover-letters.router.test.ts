@@ -8,19 +8,19 @@ vi.mock('./cover-letters.repository.js', () => ({
 }))
 vi.mock('@/modules/personas/personas.repository.js', () => ({ personasRepository: { findById: vi.fn() } }))
 vi.mock('@/modules/jobs/jobs.repository.js', () => ({ jobsRepository: { findById: vi.fn() } }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({ geminiService: { isAiEnabled: vi.fn(() => true), generateText: vi.fn() } }))
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({ aiService: { isAiEnabled: vi.fn(() => true), generateText: vi.fn() } }))
 vi.mock('@/modules/ai/ai-usage.repository.js', () => ({ aiUsageRepository: { countRecentGenerations: vi.fn().mockResolvedValue(0), recordUsageEvent: vi.fn() } }))
 vi.mock('@/modules/profile/profile.repository.js', () => ({ profileRepository: { findByUserId: vi.fn().mockResolvedValue(null), upsert: vi.fn() } }))
 
 import { coverLettersRepository } from './cover-letters.repository.js'
 import { personasRepository } from '@/modules/personas/personas.repository.js'
 import { jobsRepository } from '@/modules/jobs/jobs.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 
 const repo = vi.mocked(coverLettersRepository)
 const personas = vi.mocked(personasRepository)
 const jobs = vi.mocked(jobsRepository)
-const ai = vi.mocked(geminiService)
+const ai = vi.mocked(aiService)
 const UUID = '11111111-1111-1111-1111-111111111111'
 function row(over: Partial<CoverLetterRow> = {}): CoverLetterRow {
   return { id: 'cl1', userId: 'u1', jobId: 'j1', adhocJob: null, personaId: 'p1', title: 'Acme', instructions: null, bodyMarkdown: 'Dear…', createdAt: new Date(), updatedAt: new Date(), ...over }
@@ -39,7 +39,7 @@ beforeAll(async () => {
   const { signAccessToken } = await import('@/modules/auth/auth.tokens.js')
   cookie = `accessToken=${signAccessToken({ id: 'u1', email: 'a@b.c' }, 's1')}`
 })
-beforeEach(() => { vi.clearAllMocks(); ai.isAiEnabled.mockReturnValue(true) })
+beforeEach(() => { vi.clearAllMocks(); ai.isAiEnabled.mockResolvedValue(true) })
 
 describe('cover-letters routes', () => {
   it('401 without cookie', async () => { expect((await request(app).get('/api/cover-letters')).status).toBe(401) })

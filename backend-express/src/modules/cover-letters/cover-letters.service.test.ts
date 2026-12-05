@@ -6,7 +6,7 @@ vi.mock('./cover-letters.repository.js', () => ({
 }))
 vi.mock('@/modules/personas/personas.repository.js', () => ({ personasRepository: { findById: vi.fn() } }))
 vi.mock('@/modules/jobs/jobs.repository.js', () => ({ jobsRepository: { findById: vi.fn() } }))
-vi.mock('@/modules/ai/gemini.service.js', () => ({ geminiService: { isAiEnabled: vi.fn(() => true), generateText: vi.fn() } }))
+vi.mock('@/modules/ai/ai-provider.service.js', () => ({ aiService: { isAiEnabled: vi.fn(() => true), generateText: vi.fn() } }))
 vi.mock('@/modules/ai/ai.rate-limit.js', () => ({ assertWithinRateLimit: vi.fn() }))
 vi.mock('@/modules/profile/profile.service.js', () => ({ profileService: { getSavedBasics: vi.fn() } }))
 vi.mock('@/modules/ai/ai.prompts.js', () => ({
@@ -18,7 +18,7 @@ vi.mock('@/modules/ai/ai-usage.repository.js', () => ({ aiUsageRepository: { rec
 import { coverLettersRepository } from './cover-letters.repository.js'
 import { personasRepository } from '@/modules/personas/personas.repository.js'
 import { jobsRepository } from '@/modules/jobs/jobs.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { profileService } from '@/modules/profile/profile.service.js'
 import { buildCoverLetterPrompt, buildRefineCoverLetterPrompt } from '@/modules/ai/ai.prompts.js'
@@ -29,7 +29,7 @@ import type { ProfileBasics, ProfileContent } from '@/shared/profile-content.sch
 const repo = vi.mocked(coverLettersRepository)
 const personas = vi.mocked(personasRepository)
 const jobs = vi.mocked(jobsRepository)
-const ai = vi.mocked(geminiService)
+const ai = vi.mocked(aiService)
 const rl = vi.mocked(assertWithinRateLimit)
 const profile = vi.mocked(profileService)
 const prompt = vi.mocked(buildCoverLetterPrompt)
@@ -42,7 +42,7 @@ const row = { id: 'cl1', userId: 'u1', jobId: 'j1', adhocJob: null, personaId: '
 
 beforeEach(() => {
   vi.clearAllMocks()
-  ai.isAiEnabled.mockReturnValue(true)
+  ai.isAiEnabled.mockResolvedValue(true)
   rl.mockResolvedValue(undefined)
   profile.getSavedBasics.mockResolvedValue(null)
   prompt.mockReturnValue('PROMPT')
@@ -51,7 +51,7 @@ beforeEach(() => {
 
 describe('coverLettersService.generate', () => {
   it('503 when AI disabled', async () => {
-    ai.isAiEnabled.mockReturnValue(false)
+    ai.isAiEnabled.mockResolvedValue(false)
     await expect(coverLettersService.generate('u1', { jobId: 'j1', personaId: 'p1' })).rejects.toMatchObject({ code: 'SERVICE_UNAVAILABLE' })
   })
   it('NOT_FOUND when job not owned (and does NOT spend rate limit)', async () => {
@@ -179,7 +179,7 @@ describe('coverLettersService CRUD', () => {
 
 describe('coverLettersService.refine', () => {
   it('503 when AI disabled', async () => {
-    ai.isAiEnabled.mockReturnValue(false)
+    ai.isAiEnabled.mockResolvedValue(false)
     await expect(coverLettersService.refine('u1', 'cl1', { action: 'humanize' })).rejects.toMatchObject({
       code: 'SERVICE_UNAVAILABLE',
     })
@@ -203,7 +203,7 @@ describe('coverLettersService.refine', () => {
     expect(repo.findById).toHaveBeenCalledWith('u1', 'cl1')
     expect(rl).toHaveBeenCalledWith('u1')
     expect(refinePrompt).toHaveBeenCalledWith(row.bodyMarkdown, 'humanize', undefined)
-    expect(ai.generateText).toHaveBeenCalledWith('REFINE_PROMPT')
+    expect(ai.generateText).toHaveBeenCalledWith('u1', 'REFINE_PROMPT')
     expect(usage.recordUsageEvent).toHaveBeenCalledWith('u1', 'cover_letter_refine')
     expect(out).toEqual({ bodyMarkdown: 'Refined letter body' })
     expect(repo.update).not.toHaveBeenCalled()

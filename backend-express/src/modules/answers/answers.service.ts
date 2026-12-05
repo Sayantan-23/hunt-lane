@@ -1,6 +1,6 @@
 import { AppError } from '@/shared/errors.js'
 import { answersRepository } from './answers.repository.js'
-import { geminiService } from '@/modules/ai/gemini.service.js'
+import { aiService } from '@/modules/ai/ai-provider.service.js'
 import { assertWithinRateLimit } from '@/modules/ai/ai.rate-limit.js'
 import { aiUsageRepository } from '@/modules/ai/ai-usage.repository.js'
 import { buildAnswerPrompt, AnswerDraftSchema, type AnswerDraft } from '@/modules/ai/ai.prompts.js'
@@ -76,7 +76,7 @@ async function remove(userId: string, id: string): Promise<{ id: string }> {
 // the draft and saves it through create(), the same stage-then-commit flow as
 // cover-letter refine.
 async function generate(userId: string, input: GenerateAnswerInput): Promise<AnswerDraft> {
-  if (!geminiService.isAiEnabled()) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
+  if (!await aiService.isAiEnabled(userId)) throw new AppError('SERVICE_UNAVAILABLE', 'AI features are not configured')
 
   const persona = await personasRepository.findById(userId, input.personaId)
   if (!persona) throw new AppError('NOT_FOUND', 'Persona not found')
@@ -92,7 +92,8 @@ async function generate(userId: string, input: GenerateAnswerInput): Promise<Ans
   // id can never cost the user a slot.
   await assertWithinRateLimit(userId)
 
-  const draft = await geminiService.generateStructured(
+  const draft = await aiService.generateStructured(
+    userId,
     buildAnswerPrompt(persona.data, input.question, job, input.instructions),
     AnswerDraftSchema,
   )
