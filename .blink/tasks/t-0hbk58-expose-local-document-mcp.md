@@ -1,11 +1,11 @@
 ---
 id: t-0hbk58
 title: Expose local MCP tools for tailoring application documents
-status: in_progress
+status: done
 owner: mcp
 milestone: m-0hbk57
 created: 2026-12-03T17:19:57Z
-updated: 2026-12-03T18:25:30Z
+updated: 2026-12-05T17:42:23Z
 order: 2
 estimate: L
 decisions: [d-0hbk57]

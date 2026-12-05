@@ -1,11 +1,11 @@
 ---
 id: t-0hbk57
 title: Configure user-owned AI provider keys
-status: in_progress
+status: done
 owner: providers
 milestone: m-0hbk57
 created: 2026-12-03T17:19:57Z
-updated: 2026-12-03T18:25:30Z
+updated: 2026-12-05T17:42:23Z
 order: 1
 estimate: L
 decisions: [d-0hbk57]
