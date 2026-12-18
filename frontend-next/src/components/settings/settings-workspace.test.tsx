@@ -45,7 +45,7 @@ describe('SettingsWorkspace', () => {
     expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument()
     expect(screen.getByText('Appearance')).toBeInTheDocument()
     expect(screen.getByText('Account')).toBeInTheDocument()
-    expect(screen.getByText('Notifications')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'In-app notifications', level: 3 })).toBeInTheDocument()
     expect(await screen.findByText('ada@example.com')).toBeInTheDocument()
     expect(screen.getByText('Ada Lovelace')).toBeInTheDocument()
   })
@@ -57,8 +57,17 @@ describe('SettingsWorkspace', () => {
     expect(document.cookie).toContain('theme=dark')
   })
 
-  it('links to the full profile editor', () => {
+  it('links to the master profile and explains where the account details come from', () => {
     render(<SettingsWorkspace />, { wrapper })
-    expect(screen.getByRole('link', { name: /edit profile/i })).toHaveAttribute('href', '/app/profile')
+    expect(screen.getByRole('link', { name: 'Open master profile' })).toHaveAttribute('href', '/app/profile')
+    expect(screen.getByText(/come from your master profile/)).toBeInTheDocument()
+    expect(screen.getByText('Signs you out on this browser only.')).toBeInTheDocument()
+  })
+
+  it('groups the sections and marks notifications as in-app', () => {
+    render(<SettingsWorkspace />, { wrapper })
+    expect(screen.getByRole('heading', { name: 'General' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'AI & connections' })).toBeInTheDocument()
+    expect(screen.getByText('In-app')).toBeInTheDocument()
   })
 })

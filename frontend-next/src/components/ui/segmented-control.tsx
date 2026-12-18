@@ -15,6 +15,7 @@ interface SegmentedControlProps<T extends string> {
   options: ReadonlyArray<SegmentedOption<T>>
   className?: string
   'aria-label'?: string
+  'aria-describedby'?: string
   /** Hide text labels below the sm breakpoint (icons must be provided). */
   collapseLabels?: boolean
 }
@@ -25,12 +26,14 @@ export function SegmentedControl<T extends string>({
   options,
   className,
   'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
   collapseLabels = false,
 }: SegmentedControlProps<T>) {
   return (
     <div
       role="group"
       aria-label={ariaLabel}
+      aria-describedby={ariaDescribedBy}
       className={cn(
         'inline-flex h-10 items-center gap-1 rounded-lg border border-border bg-muted/50 p-1',
         className,

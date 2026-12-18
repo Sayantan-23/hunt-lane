@@ -35,12 +35,14 @@ describe('ConnectedAppsSection', () => {
     expect(await screen.findByText('Chrome Extension')).toBeInTheDocument()
     expect(screen.getByText(/jv_1a2b3c4d/)).toBeInTheDocument()
     expect(screen.getByText(/Never used/)).toBeInTheDocument()
+    expect(screen.getByText('Connected')).toBeInTheDocument()
   })
 
   it('shows an empty state when there are no keys', async () => {
     api.get.mockResolvedValue([])
     render(<ConnectedAppsSection />, { wrapper })
     expect(await screen.findByText(/No extensions connected yet/)).toBeInTheDocument()
+    expect(screen.getByText('Not connected')).toBeInTheDocument()
   })
 
   it('reveals the raw key once after generating, then hides it on Done', async () => {

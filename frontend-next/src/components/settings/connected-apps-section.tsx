@@ -1,8 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, Copy, KeyRound } from 'lucide-react'
+import { KeyRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { CopyField } from './copy-field'
+import { SecretCallout } from './secret-callout'
 import { SettingsCard } from './settings-card'
 import { useConfirm } from '@/hooks/use-confirm'
 import { useApiKeys, useCreateApiKey, useRevokeApiKey } from '@/hooks/use-api-keys'
@@ -14,31 +16,14 @@ function usedLabel(app: ConnectedApp): string {
 }
 
 function RevealedKey({ created, onDone }: { created: CreatedApiKey; onDone: () => void }) {
-  const [copied, setCopied] = useState(false)
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(created.rawKey)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch {
-      /* clipboard blocked — the key is still visible to copy by hand */
-    }
-  }
   return (
-    <div className="space-y-2 rounded-lg border border-primary/30 bg-primary/[0.06] p-3">
+    <SecretCallout>
       <p className="text-sm font-medium text-foreground">Copy your key now — you won’t see it again.</p>
-      <div className="flex items-center gap-2">
-        <code className="min-w-0 flex-1 truncate rounded-lg border border-border bg-background px-3 py-2 font-mono text-xs text-foreground">
-          {created.rawKey}
-        </code>
-        <Button type="button" variant="outline" size="sm" onClick={copy} aria-label="Copy key">
-          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-        </Button>
-      </div>
+      <CopyField value={created.rawKey} copyLabel="Copy key" />
       <Button type="button" variant="ghost" size="sm" onClick={onDone}>
         Done
       </Button>
-    </div>
+    </SecretCallout>
   )
 }
 
@@ -65,8 +50,9 @@ export function ConnectedAppsSection() {
 
   return (
     <SettingsCard
-      title="Connected apps"
-      description="Connect the HuntLane Chrome extension to save jobs from LinkedIn, Indeed and more in one click."
+      title="Chrome extension"
+      description="Save job posts from LinkedIn, Indeed and other boards in one click. The extension connects itself; you only manage its keys here."
+      status={apps && apps.length > 0 ? { label: 'Connected', tone: 'positive' } : { label: 'Not connected', tone: 'neutral' }}
     >
       <div className="space-y-4">
         {isLoading ? (
@@ -89,11 +75,10 @@ export function ConnectedAppsSection() {
                 </div>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="softDestructive"
                   size="sm"
                   onClick={() => onRevoke(app)}
                   disabled={revokeKey.isPending}
-                  className="text-muted-foreground hover:text-destructive"
                 >
                   Revoke
                 </Button>
@@ -107,7 +92,8 @@ export function ConnectedAppsSection() {
         {revealed ? (
           <RevealedKey created={revealed} onDone={() => setRevealed(null)} />
         ) : (
-          <div className="space-y-1.5 border-t border-border pt-4">
+          <div className="space-y-2 border-t border-hairline pt-4">
+            <p className="text-sm font-medium text-foreground">Manual key (advanced)</p>
             <Button type="button" variant="outline" size="sm" onClick={onGenerate} disabled={createKey.isPending}>
               {createKey.isPending ? 'Generating…' : 'Generate a key manually'}
             </Button>
