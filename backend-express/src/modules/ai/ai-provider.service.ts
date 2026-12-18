@@ -11,21 +11,24 @@ import { geminiService } from './gemini.service.js'
 
 function connectionState(row: AiProviderConnectionRow | null) {
   const configurable = personalKeysAvailable()
+  const serverAvailable = geminiService.isAiEnabled()
   if (row?.encryptedKey) return {
     source: 'personal' as const,
     configurable,
+    serverAvailable,
     provider: row.provider,
     model: row.model ?? DEFAULT_AI_MODELS[row.provider],
     modelOverride: row.model,
   }
-  if (!row && geminiService.isAiEnabled()) return {
+  if (!row && serverAvailable) return {
     source: 'instance' as const,
     configurable,
+    serverAvailable,
     provider: 'gemini' as const,
     model: getEnv().GEMINI_MODEL,
     modelOverride: null,
   }
-  return { source: 'none' as const, configurable, provider: null, model: null, modelOverride: null }
+  return { source: 'none' as const, configurable, serverAvailable, provider: null, model: null, modelOverride: null }
 }
 
 async function getConnection(userId: string) {
@@ -39,6 +42,13 @@ async function connect(userId: string, { provider, apiKey }: ConnectAiProviderIn
 
 async function disconnect(userId: string) {
   await aiProviderRepository.disconnect(userId)
+  return getConnection(userId)
+}
+
+// Deleting the row also drops a stored personal key: the server key replaces it.
+async function useServerDefault(userId: string) {
+  if (!geminiService.isAiEnabled()) throw new AppError('SERVICE_UNAVAILABLE', 'This installation has no server AI key')
+  await aiProviderRepository.clear(userId)
   return getConnection(userId)
 }
 
@@ -104,5 +114,5 @@ async function generateStructured<T>(
   return parseStructuredOutput(prompt, schema, (currentPrompt) => complete(credentials, currentPrompt, { json: true }))
 }
 
-export const aiProviderService = { getConnection, connect, disconnect, testConnection, changeModel }
+export const aiProviderService = { getConnection, connect, disconnect, useServerDefault, testConnection, changeModel }
 export const aiService = { isAiEnabled, generateText, generateStructured }

@@ -37,4 +37,8 @@ async function disconnect(req: Request, res: Response): Promise<void> {
   res.status(200).json({ data: await aiProviderService.disconnect(requireUserId(req)) })
 }
 
-export const aiController = { status, getConnection, connect, testConnection, changeModel, disconnect }
+async function useServerDefault(req: Request, res: Response): Promise<void> {
+  res.status(200).json({ data: await aiProviderService.useServerDefault(requireUserId(req)) })
+}
+
+export const aiController = { status, getConnection, connect, testConnection, changeModel, disconnect, useServerDefault }

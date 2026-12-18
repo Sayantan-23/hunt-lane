@@ -93,3 +93,35 @@ it('isolates personal credentials, validates model access, and preserves the ser
   expect((await request(app).get('/api/ai/status').set('Authorization', secondToken)).body.data.enabled).toBe(true)
   await expect(aiService.generateText(firstId, 'A draft')).rejects.toMatchObject({ code: 'SERVICE_UNAVAILABLE' })
 })
+
+it('turns server AI back on after an opt-out or a personal key, and reports server availability', async () => {
+  const path = '/api/ai/connection'
+  const [firstId, secondId] = userIds as [string, string]
+
+  const initial = await request(app).get(path).set('Authorization', secondToken)
+  expect(initial.body.data).toMatchObject({ source: 'instance', serverAvailable: true })
+
+  await request(app).delete(path).set('Authorization', secondToken)
+  expect((await request(app).get(path).set('Authorization', secondToken)).body.data.source).toBe('none')
+  const restored = await request(app).post(`${path}/server`).set('Authorization', secondToken)
+  expect(restored.status).toBe(200)
+  expect(restored.body.data).toMatchObject({ source: 'instance', serverAvailable: true })
+  expect(await aiProviderRepository.get(secondId)).toBeNull()
+
+  await request(app).put(path).set('Authorization', firstToken).send({ provider: 'openai', apiKey: API_KEY })
+  const replaced = await request(app).post(`${path}/server`).set('Authorization', firstToken)
+  expect(replaced.body.data.source).toBe('instance')
+  expect(await aiProviderRepository.get(firstId)).toBeNull()
+
+  const { geminiService } = await import('./gemini.service.js')
+  const spy = vi.spyOn(geminiService, 'isAiEnabled').mockReturnValue(false)
+  try {
+    const unavailable = await request(app).post(`${path}/server`).set('Authorization', firstToken)
+    expect(unavailable.status).toBe(503)
+    expect((await request(app).get(path).set('Authorization', firstToken)).body.data)
+      .toMatchObject({ source: 'none', serverAvailable: false })
+  } finally {
+    spy.mockRestore()
+  }
+  expect((await request(app).post(`${path}/server`)).status).toBe(401)
+})

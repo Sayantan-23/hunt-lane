@@ -29,6 +29,10 @@ async function disconnect(userId: string) {
     })
 }
 
+async function clear(userId: string) {
+  await getDb().delete(aiProviderConnections).where(eq(aiProviderConnections.userId, userId))
+}
+
 async function setModel(userId: string, encryptedKey: string, model: string | null) {
   const [row] = await getDb().update(aiProviderConnections).set({ model, updatedAt: new Date() })
     .where(and(eq(aiProviderConnections.userId, userId), eq(aiProviderConnections.encryptedKey, encryptedKey)))
@@ -36,4 +40,4 @@ async function setModel(userId: string, encryptedKey: string, model: string | nu
   return row ?? null
 }
 
-export const aiProviderRepository = { get, connect, disconnect, setModel }
+export const aiProviderRepository = { get, connect, disconnect, clear, setModel }

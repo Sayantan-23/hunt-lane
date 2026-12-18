@@ -29,5 +29,6 @@ router.put('/connection', validate(ConnectAiProviderSchema), asyncHandler(aiCont
 router.post('/connection/test', providerTestLimiter, validate(TestAiProviderSchema), asyncHandler(aiController.testConnection))
 router.patch('/connection/model', providerTestLimiter, validate(ChangeAiModelSchema), asyncHandler(aiController.changeModel))
 router.delete('/connection', asyncHandler(aiController.disconnect))
+router.post('/connection/server', asyncHandler(aiController.useServerDefault))
 
 export { router as aiRouter }
