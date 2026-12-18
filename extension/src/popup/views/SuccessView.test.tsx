@@ -13,14 +13,14 @@ const RESULT = { id: 'j1', title: 'SWE', company: 'Acme', status: 'WISHLIST', is
 describe('SuccessView', () => {
   it('shows the saved job and opens it in the app', async () => {
     render(<SuccessView result={RESULT} serverUrl="http://localhost:3100" onDone={vi.fn()} />)
-    expect(screen.getByText('Saved to JobVault')).toBeInTheDocument()
+    expect(screen.getByText('Saved to HuntLane')).toBeInTheDocument()
     expect(screen.getByText(/SWE/)).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: /Open in JobVault/i }))
+    await userEvent.click(screen.getByRole('button', { name: /Open in HuntLane/i }))
     expect(chrome.tabs.create).toHaveBeenCalledWith({ url: 'http://localhost:3100/app/jobs?job=j1' })
   })
 
-  it('says "Already in JobVault" for a duplicate', () => {
+  it('says "Already in HuntLane" for a duplicate', () => {
     render(<SuccessView result={{ ...RESULT, isDuplicate: true }} serverUrl="http://localhost:3100" onDone={vi.fn()} />)
-    expect(screen.getByText('Already in JobVault')).toBeInTheDocument()
+    expect(screen.getByText('Already in HuntLane')).toBeInTheDocument()
   })
 })

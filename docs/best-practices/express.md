@@ -1,4 +1,4 @@
-# Node / Express Best Practices — JobVault
+# Node / Express Best Practices — HuntLane
 
 > Project-specific Node 20+ / Express 5 / Drizzle / PostgreSQL conventions for `backend-express/`.
 > All code is TypeScript. Plain JS is forbidden in source.

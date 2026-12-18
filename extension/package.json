@@ -1,9 +1,9 @@
 {
-  "name": "jobvault-extension",
+  "name": "huntlane-extension",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Save job postings from LinkedIn, Indeed and more to JobVault in one click.",
+  "description": "Save job postings from LinkedIn, Indeed and more to HuntLane in one click.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

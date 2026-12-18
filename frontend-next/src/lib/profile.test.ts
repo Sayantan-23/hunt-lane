@@ -104,7 +104,7 @@ describe('validateProfileContent', () => {
     it('flags empty project link rows with the project context', () => {
       const c = emptyProfileContent()
       c.basics.name = 'Ada'
-      c.projects = [{ ...newProject(), name: 'JobVault', links: [{ ...newLink(), label: '', url: 'https://x.dev' }] }]
+      c.projects = [{ ...newProject(), name: 'HuntLane', links: [{ ...newLink(), label: '', url: 'https://x.dev' }] }]
       const errs = validateProfileContent(c)
       expect(errs).toContain('Project 1, link 1: label is required')
       expect(errs).not.toContain('Project 1, link 1: URL is required')
@@ -114,7 +114,7 @@ describe('validateProfileContent', () => {
       const c = emptyProfileContent()
       c.basics.name = 'Ada'
       c.basics.links = [{ ...newLink(), label: 'GitHub', url: 'https://github.com/ada' }]
-      c.projects = [{ ...newProject(), name: 'JobVault', links: [{ ...newLink(), label: 'Repo', url: 'https://x.dev' }] }]
+      c.projects = [{ ...newProject(), name: 'HuntLane', links: [{ ...newLink(), label: 'Repo', url: 'https://x.dev' }] }]
       expect(validateProfileContent(c)).toEqual([])
     })
   })
@@ -143,7 +143,7 @@ describe('ensureProfileIds', () => {
     const raw = emptyProfileContent()
     raw.basics.links = [{ label: 'GH', url: 'https://github.com' }]
     raw.experience = [{ company: 'Stripe', role: 'SWE', startDate: null, endDate: null, current: true, bullets: [] }]
-    raw.projects = [{ name: 'JobVault', technologies: [], bullets: [], links: [{ label: 'Repo', url: 'https://x.dev' }], startDate: null, endDate: null, inProgress: true }]
+    raw.projects = [{ name: 'HuntLane', technologies: [], bullets: [], links: [{ label: 'Repo', url: 'https://x.dev' }], startDate: null, endDate: null, inProgress: true }]
     raw.skills = [{ category: 'Languages', items: ['TS'] }]
     raw.education = [{ degree: 'BS', institution: 'MIT', startDate: null, endDate: null, current: false, bullets: [] }]
 
@@ -172,7 +172,7 @@ describe('reconcilePersonaWithProfile', () => {
       { id: 'exp-master-2', company: 'Bright Harbor', role: 'Software Engineer', startDate: null, endDate: null, current: false, bullets: [] },
     ]
     profile.projects = [
-      { id: 'proj-master-1', name: 'JobVault', technologies: [], bullets: [], links: [], startDate: null, endDate: null, inProgress: true },
+      { id: 'proj-master-1', name: 'HuntLane', technologies: [], bullets: [], links: [], startDate: null, endDate: null, inProgress: true },
     ]
     profile.skills = [
       { id: 'skill-master-1', category: 'Frontend', items: ['React'] },
@@ -188,7 +188,7 @@ describe('reconcilePersonaWithProfile', () => {
       { id: 'random-uuid', company: 'Bright Harbor', role: 'Software Engineer', startDate: null, endDate: null, current: false, bullets: [] },
     ]
     draft.projects = [
-      { name: 'JobVault', technologies: [], bullets: [], links: [], startDate: null, endDate: null, inProgress: true },
+      { name: 'HuntLane', technologies: [], bullets: [], links: [], startDate: null, endDate: null, inProgress: true },
     ]
     draft.skills = [
       { id: 'different-id', category: 'Frontend', items: ['React', 'Next.js'] },

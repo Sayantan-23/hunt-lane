@@ -17,7 +17,7 @@ export function TopBar({ onSettings, onBack }: { onSettings?: () => void; onBack
             <LogoMark className="size-3" />
           </span>
         )}
-        <span className="font-serif text-lg leading-none">JobVault</span>
+        <span className="font-serif text-lg leading-none">HuntLane</span>
       </div>
       {onSettings ? (
         <button

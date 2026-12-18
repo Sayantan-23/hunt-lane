@@ -6,7 +6,7 @@ description: Use when asked to set up, align, adopt or audit Blink tracking in a
 
 # Blink setup
 
-Aligns job-vault to Blink: checks what is already true, reports it, and —
+Aligns HuntLane to Blink: checks what is already true, reports it, and —
 **only after you confirm** — writes the difference.
 
 This skill reads first and writes second. It never writes anything during the

@@ -22,7 +22,7 @@ as a printed table and skip the corresponding questions.
 
 Ask only what remains unanswered. Stop at ten regardless.
 
-1. **Purpose** — one sentence: what does job-vault do and why does it exist?
+1. **Purpose** — one sentence: what does HuntLane do and why does it exist?
 2. **Users** — who uses it, and what do they gain?
 3. **Scope cut-line** — what is explicitly out of scope for v1?
 4. **Stack** — language, runtime, key dependencies; any hard constraints?

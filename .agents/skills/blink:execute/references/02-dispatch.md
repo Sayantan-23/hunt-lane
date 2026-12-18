@@ -20,7 +20,7 @@ one thing that phase exists to prevent.
 |---|---|
 | `<run>` | the run id `blink run new` printed. Never one you invented |
 | `<task>` | a task id the record already covers |
-| `<root>` | the absolute path of the job-vault project root — the directory holding `blink.json` |
+| `<root>` | the absolute path of the HuntLane project root — the directory holding `blink.json` |
 | `<primary-branch>` | the branch this run lands on. Read it once, in the primary checkout, with `git rev-parse --abbrev-ref HEAD`; never assume `main` or `master` |
 | `<path>` | a lane's absolute worktree root, exactly as recorded in `--path` |
 

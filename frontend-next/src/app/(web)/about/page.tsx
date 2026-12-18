@@ -17,7 +17,7 @@ import '@/styles/web/pages/about.css'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Why I built JobVault. Most applications end in silence, so I wanted one place to run the whole search and flag anything that has gone quiet.',
+    'Why I built HuntLane. Most applications end in silence, so I wanted one place to run the whole search and flag anything that has gone quiet.',
 }
 
 export default function AboutPage() {

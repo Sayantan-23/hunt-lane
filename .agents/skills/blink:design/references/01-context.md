@@ -45,7 +45,7 @@ Create references before the entities that point at them.
 
 ### `.blink/docs/design.md` (type: spec)
 
-Frontmatter: `id: design`, `title: Design system — job-vault`,
+Frontmatter: `id: design`, `title: Design system — HuntLane`,
 `status: active`, `type: spec`.
 
 Required body sections:

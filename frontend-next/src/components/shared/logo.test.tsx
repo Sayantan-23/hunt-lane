@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react'
 import { Logo } from './logo'
 
 describe('Logo', () => {
-  it('renders the JobVault wordmark', () => {
+  it('renders the HuntLane wordmark', () => {
     render(<Logo />)
-    expect(screen.getByText('JobVault')).toBeInTheDocument()
+    expect(screen.getByText('HuntLane')).toBeInTheDocument()
   })
 })

@@ -281,7 +281,7 @@ Expect `reac` → 16 / 0, `gine` → 0 / 16, `in` → 0 / 16 on the seeded demo 
 
 - [ ] **Step 3: Browser smoke — delegate to a subagent, do not read screenshots in the main thread**
 
-Log in as `demo@jobvault.app` / `demo1234` at http://localhost:8080, open the
+Log in as `demo@huntlane.test` / `demo1234` at http://localhost:8080, open the
 palette with ⌘K, check four terms. The subagent reports pass/fail in text:
 
 | Type | Expect |

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "job-vault",
-  "id": "job-vault",
+  "name": "HuntLane",
+  "id": "huntlane",
   "contentDir": ".blink"
 }

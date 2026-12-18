@@ -473,7 +473,7 @@ Replace the trust badges section template (lines ~291-304) with:
     Six tools. Zero ghosting.
   </h2>
   <p class="text-lg text-muted max-w-2xl mx-auto">
-    From tracking applications to generating cover letters, JobVault has you covered.
+    From tracking applications to generating cover letters, HuntLane has you covered.
   </p>
 </div>
 ```
@@ -680,7 +680,7 @@ Replace the testimonials section (the grid cards part) with:
     <div class="text-center mb-12">
       <h2 class="text-3xl sm:text-4xl font-bold text-highlighted tracking-tight leading-tight mb-4">Loved by job seekers</h2>
       <p class="text-lg text-muted max-w-2xl mx-auto">
-        See what our users have to say about their experience with JobVault.
+        See what our users have to say about their experience with HuntLane.
       </p>
     </div>
 

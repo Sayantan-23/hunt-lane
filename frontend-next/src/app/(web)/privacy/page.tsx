@@ -8,7 +8,7 @@ import '@/styles/web/pages/legal.css'
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'What JobVault collects, what it does not, and how your data is stored, processed, and deleted. Written in plain language.',
+    'What HuntLane collects, what it does not, and how your data is stored, processed, and deleted. Written in plain language.',
 }
 
 export default function PrivacyPage() {
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
 
           <LegalSection n="08" title="Children">
             <p>
-              JobVault is a job-search tool and isn’t directed at children. We don’t knowingly
+              HuntLane is a job-search tool and isn’t directed at children. We don’t knowingly
               collect data from anyone under 16.
             </p>
           </LegalSection>

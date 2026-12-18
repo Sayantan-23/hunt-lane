@@ -1,4 +1,4 @@
-# Slice 8 — Chrome Extension (one-click "Save to JobVault")
+# Slice 8 — Chrome Extension (one-click "Save to HuntLane")
 
 > Status: **PLAN — awaiting review.** Date: 2026-06-20. Branch (when execution starts): `slice-8-chrome-extension`.
 >
@@ -8,7 +8,7 @@
 
 ## 1. Goal
 
-Ship a Manifest V3 Chrome extension that lets a logged-in JobVault user save a job posting from LinkedIn / Indeed / most job boards in **one click**, pre-filled from the live page, deduplicated, landing in their **Wishlist** with a timeline entry — without copy-pasting anything (URLs *or* API keys).
+Ship a Manifest V3 Chrome extension that lets a logged-in HuntLane user save a job posting from LinkedIn / Indeed / most job boards in **one click**, pre-filled from the live page, deduplicated, landing in their **Wishlist** with a timeline entry — without copy-pasting anything (URLs *or* API keys).
 
 ## 2. Locked decisions (from brainstorming)
 
@@ -16,7 +16,7 @@ Ship a Manifest V3 Chrome extension that lets a logged-in JobVault user save a j
 |---|----------|-----------|
 | 1 | **React + Vite + Tailwind v4 + TypeScript**, reusing minimalist-ui tokens/primitives. Not literally Next.js (no SSR in a popup). | Migration's whole point is getting off Vue; match the app's tooling/design, bundle to MV3 with Vite. |
 | 2 | **Client-first extraction**: per-site content scripts read the live DOM; backend `/scrape` is a fallback for pages the content script can't parse. Reuse the app's `ok / partial / empty` confidence model. | The extension runs *inside* the rendered, logged-in page → bypasses the bot-walls that force the server's render+AI fallback. |
-| 3 | **One-click "Connect with JobVault"** via `chrome.identity.launchWebAuthFlow`, backed by a revocable, least-privilege API key. Manual key paste kept only as a hidden backstop. | No clipboard ferrying; reuses the user's existing first-party web session; secure (token via `chromiumapp.org` fragment, never a server log). |
+| 3 | **One-click "Connect with HuntLane"** via `chrome.identity.launchWebAuthFlow`, backed by a revocable, least-privilege API key. Manual key paste kept only as a hidden backstop. | No clipboard ferrying; reuses the user's existing first-party web session; secure (token via `chromiumapp.org` fragment, never a server log). |
 | 4 | **Popup-only** capture UI (no injected overlay button yet), good-looking minimalist UI. | Robust against site DOM churn; the overlay can come later. |
 | 5 | **LinkedIn + Indeed + generic (schema.org `JobPosting` / OpenGraph)** at launch. | Generic JSON-LD path also covers Greenhouse/Lever/Ashby for free. |
 | 6 | **Dev / load-unpacked** distribution now; a release/packaging doc later. | Mid-migration, personal use. |
@@ -32,7 +32,7 @@ The extension's **runtime** calls (`/api/extension/*`) authenticate with an **`X
 ### 3.1 The connect flow (`launchWebAuthFlow`)
 
 ```
-Extension popup                Chrome identity            JobVault frontend            JobVault backend
+Extension popup                Chrome identity            HuntLane frontend            HuntLane backend
 ─────────────                  ───────────────            ─────────────────            ────────────────
 click "Connect"
   generate `state` nonce
@@ -194,9 +194,9 @@ Backend: `npm run typecheck && lint && test` (vitest + real Postgres for repos).
 
 ### Phase H — Extension popup UI (minimalist-ui skill)
 - [x] **H1.** Port `ui/` primitives (Button, Input, Label, Spinner, EmptyState) + base styles/tokens.
-- [x] **H2.** `ConnectView` — disconnected empty state ("Connect JobVault to start saving jobs" + one button; "New here? You'll create your account in the next step"); triggers connect; handles user closing the window mid-flow (stays disconnected, no error).
+- [x] **H2.** `ConnectView` — disconnected empty state ("Connect HuntLane to start saving jobs" + one button; "New here? You'll create your account in the next step"); triggers connect; handles user closing the window mid-flow (stays disconnected, no error).
 - [x] **H3.** `CaptureView` — on open: run extractor, pre-fill form, call `check-url` → show "Already saved ↗" if dup; **Save** → `quick-create`; `partial/empty` → editable manual fill (+ optional "Try smart capture" calling `/extension/scrape`).
-- [x] **H4.** `SuccessView` — confirmation + "Open in JobVault ↗".
+- [x] **H4.** `SuccessView` — confirmation + "Open in HuntLane ↗".
 - [x] **H5.** `SettingsView` — connected account, server URL, **Disconnect** (revoke locally + optionally call DELETE), about.
 - [x] **H6.** `App.tsx` view router by auth + capture state.
 

@@ -194,7 +194,7 @@ export default defineConfig({
   port: Number(process.env.DB_PORT) || 5432,
   user: process.env.DB_USER || 'postgres',
   password: process.env.DB_PASSWORD || 'postgres',
-  dbName: process.env.DB_NAME || 'jobvault',
+  dbName: process.env.DB_NAME || 'huntlane',
   entities: ['./dist/**/*.entity.js'],
   entitiesTs: ['./src/**/*.entity.ts'],
   migrations: {
@@ -238,7 +238,7 @@ DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
 DB_PASSWORD=postgres
-DB_NAME=jobvault
+DB_NAME=huntlane
 
 # JWT (Plan 02)
 JWT_SECRET=change-me-in-production
@@ -297,7 +297,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: jobvault
+      POSTGRES_DB: huntlane
     ports:
       - "5432:5432"
     volumes:

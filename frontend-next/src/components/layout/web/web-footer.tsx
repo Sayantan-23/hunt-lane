@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { BrandChip } from '@/components/layout/web/brand-chip'
 import { FooterWordmark } from '@/components/layout/web/footer-wordmark'
 
-// Dark footer ending every public page: a giant ghost "JOBVAULT" wordmark band
+// Dark footer ending every public page: a giant ghost "HUNTLANE" wordmark band
 // sits on top (separating it from the closing CTA on the landing page), then the
 // brand + link columns on the ink surface. Self-contained (owns its dark bg), so
 // it reads right whether it follows the landing's closing CTA (flush, same ink
@@ -41,7 +41,7 @@ export function WebFooter() {
         </div>
 
         <div className="footer-colophon">
-          <span>© 2026 JobVault</span>
+          <span>© 2026 HuntLane</span>
         </div>
       </div>
     </footer>

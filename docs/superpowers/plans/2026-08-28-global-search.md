@@ -66,7 +66,7 @@ Append an entry to `meta/_journal.json` mirroring the shape of the `0013` entry:
 `make up` (the backend runs `db:migrate` on boot), then:
 
 ```bash
-docker compose exec postgres psql -U postgres -d jobvault -c "select extname from pg_extension where extname='pg_trgm'"
+docker compose exec postgres psql -U postgres -d huntlane -c "select extname from pg_extension where extname='pg_trgm'"
 ```
 
 Must return one row. Also confirm `select similarity('google','goggle')` returns a float — that is the capability the query depends on.

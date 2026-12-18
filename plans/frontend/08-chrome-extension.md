@@ -51,7 +51,7 @@ extension/
 │   │   │   ├── indeed.ts             # Indeed job page extractor
 │   │   │   └── generic.ts            # Generic page extractor (meta tags + body)
 │   │   ├── detector.ts               # Detects which extractor to use
-│   │   └── overlay.ts                # Floating "Save to JobVault" button overlay
+│   │   └── overlay.ts                # Floating "Save to HuntLane" button overlay
 │   ├── background/
 │   │   └── service-worker.ts         # Background service worker
 │   ├── shared/
@@ -128,9 +128,9 @@ Auth header: `X-API-Key: <key>` (not Bearer token)
 ```json
 {
   "manifest_version": 3,
-  "name": "JobVault",
+  "name": "HuntLane",
   "version": "1.0.0",
-  "description": "Capture job postings to your JobVault",
+  "description": "Capture job postings to your HuntLane",
   "permissions": ["activeTab", "storage", "scripting"],
   "host_permissions": [
     "https://www.linkedin.com/*",
@@ -228,14 +228,14 @@ export function extractGeneric(): ExtractedJobData | null;
 ### `CaptureView.vue`
 - Pre-filled form with extracted data from current page
 - Fields: title, company, location, salary, source URL (read-only)
-- "Save to JobVault" button
+- "Save to HuntLane" button
 - Duplicate check: calls `GET /extension/check-url?url=...` on load
   - If duplicate: shows warning "Already saved" with link to open in app
 - Loading state while saving
 
 ### `SuccessView.vue`
-- Confirmation: "Job saved to JobVault!"
-- "Open in JobVault" link → opens web app to job
+- Confirmation: "Job saved to HuntLane!"
+- "Open in HuntLane" link → opens web app to job
 - "Close" button
 
 ### `SettingsView.vue`
@@ -250,7 +250,7 @@ export function extractGeneric(): ExtractedJobData | null;
 ## Overlay
 
 ### `overlay.ts`
-- Injects floating button: "Save to JobVault" on detected job pages
+- Injects floating button: "Save to HuntLane" on detected job pages
 - Positioned bottom-right, semi-transparent, hover to expand
 - Click → extracts data from page → sends message to popup/background
 - Shows mini status: "Saving..." → "Saved!" → auto-dismiss
@@ -367,7 +367,7 @@ export function useExtApi() {
 - [ ] Indeed job pages: overlay appears, data extracts correctly
 - [ ] Generic pages: basic extraction works (title, URL, description)
 - [ ] Popup shows pre-filled capture form with extracted data
-- [ ] "Save to JobVault" creates job in backend
+- [ ] "Save to HuntLane" creates job in backend
 - [ ] Duplicate detection warns when URL already saved
 - [ ] Success view shows with link to open in web app
 - [ ] Settings allow changing API key and server URL

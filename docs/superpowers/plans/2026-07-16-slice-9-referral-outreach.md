@@ -13,7 +13,7 @@
 **Conventions that apply to every task:**
 - Backend imports use `.js` suffixes (NodeNext). Path alias `@/` = `src/`.
 - Success envelope `{ data }`; errors via `AppError(code, message)`.
-- Run backend commands from `backend-express/`, frontend from `frontend-next/`. Repository tests need the Docker Postgres up (`docker compose up -d` at repo root; tests default to `postgres://postgres:postgres@localhost:5433/jobvault`).
+- Run backend commands from `backend-express/`, frontend from `frontend-next/`. Repository tests need the Docker Postgres up (`docker compose up -d` at repo root; tests default to `postgres://postgres:postgres@localhost:5433/huntlane`).
 - Commit after each task. Plain commit messages, no Claude attribution, never push.
 
 ---
@@ -94,7 +94,7 @@ Expected: clean.
 
 - [ ] **Step 5: Apply the migration against the dev DB**
 
-Run: `docker compose up -d` (repo root, if not already up), then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run db:migrate`
+Run: `docker compose up -d` (repo root, if not already up), then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run db:migrate`
 Expected: migration applies without error.
 
 - [ ] **Step 6: Commit**
@@ -241,7 +241,7 @@ let otherJobId: string
 
 beforeAll(async () => {
   if (!process.env['DATABASE_URL']) {
-    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   }
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)

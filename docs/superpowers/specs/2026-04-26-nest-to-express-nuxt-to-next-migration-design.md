@@ -1,4 +1,4 @@
-# JobVault Stack Migration — Design Spec
+# HuntLane Stack Migration — Design Spec
 
 > **Date:** 2026-04-26
 > **Owner:** weloin-sayantan
@@ -79,7 +79,7 @@ All implementation work follows these. Each doc ends with a per-PR reviewer chec
 ## 5. High-Level Architecture
 
 ```
-job-vault/
+./
 ├── backend-express/    # New: Node 20+ / Express 5 / Drizzle / PostgreSQL
 ├── frontend-next/      # New: Next.js 15 / React 19 / shadcn/ui
 ├── plans/              # Existing — used as spec for what to build

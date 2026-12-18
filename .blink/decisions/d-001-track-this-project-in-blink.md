@@ -7,7 +7,7 @@ tags: [process]
 ---
 
 ## Context
-Work on job-vault is done by people and agents whose state lives in
+Work on HuntLane is done by people and agents whose state lives in
 scrollback. Nobody can answer "what is in flight, what is blocked, what was
 decided and why" without re-reading a transcript.
 

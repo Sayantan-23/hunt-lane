@@ -145,7 +145,7 @@ export function deriveGhostDays(job: { lastActivityAt: Date | null; createdAt: D
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/shared/ghost.ts backend-express/src/shared/ghost.test.ts
 git commit -m "feat(backend-express): extract shared ghost thresholds + deriveGhostDays"
 ```
@@ -185,7 +185,7 @@ export function passesGhostFilter(ghostDays: number, filter: GhostFilter): boole
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/dashboard/dashboard.ghost.ts
 git commit -m "refactor(backend-express): point dashboard.ghost at the shared ghost helpers"
 ```
@@ -316,7 +316,7 @@ export * from './notifications.js'
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/db/schema/reminders.ts backend-express/src/db/schema/notifications.ts backend-express/src/db/schema/index.ts backend-express/src/db/schema/slice4b-schema.test.ts
 git commit -m "feat(backend-express): add reminders + notifications Drizzle schema"
 ```
@@ -330,7 +330,7 @@ git commit -m "feat(backend-express): add reminders + notifications Drizzle sche
 
 - [ ] **Step 1: Generate via the Docker stack** — the host may lack Postgres on `:5433`, so generate inside the running backend container (drizzle-kit only reads the schema, but the project runs DB tooling there):
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 docker compose up -d --build
 docker compose exec backend-express npm run db:generate
 ```
@@ -338,7 +338,7 @@ Expect a new `src/db/migrations/0002_<name>.sql` plus updated `meta/_journal.jso
 
 - [ ] **Step 2: Verify the new SQL landed on the host BEFORE committing** — the container bind-mounts `./backend-express`, so the generated files appear on the host. Confirm git sees them:
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git status --short backend-express/src/db/migrations
 ```
 Expect new entries (e.g. `?? backend-express/src/db/migrations/0002_<name>.sql`, modified `meta/_journal.json`, new `meta/0002_snapshot.json`). If nothing appears, the generate ran against a container layer that did not write through to the mount — re-run Step 1 and re-check before proceeding.
@@ -347,15 +347,15 @@ Expect new entries (e.g. `?? backend-express/src/db/migrations/0002_<name>.sql`,
 
 - [ ] **Step 4: Apply (auto) + verify** — the backend container runs `db:migrate` on (re)start, but apply explicitly to confirm:
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 docker compose exec backend-express npm run db:migrate
-docker compose exec postgres psql -U postgres -d jobvault -c "\dt reminders" -c "\dt notifications"
+docker compose exec postgres psql -U postgres -d huntlane -c "\dt reminders" -c "\dt notifications"
 ```
 Expect both tables listed.
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/db/migrations
 git commit -m "chore(backend-express): generate reminders + notifications migration"
 ```
@@ -439,7 +439,7 @@ export type UpdateReminderInput = z.infer<typeof UpdateReminderSchema>
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/reminders/reminders.schema.ts backend-express/src/modules/reminders/reminders.schema.test.ts
 git commit -m "feat(backend-express): add reminders Zod schemas"
 ```
@@ -468,7 +468,7 @@ let jobId: string
 
 beforeAll(async () => {
   if (!process.env['DATABASE_URL']) {
-    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   }
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
@@ -649,11 +649,11 @@ export const remindersRepository = {
 }
 ```
 
-- [ ] **Step 4: Run it, expect PASS** — ensure the Docker DB is up, then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test -- src/modules/reminders/reminders.repository.test.ts`. (If the host cannot reach `:5433`, run inside the container: `docker compose exec backend-express npm run test -- src/modules/reminders/reminders.repository.test.ts`.)
+- [ ] **Step 4: Run it, expect PASS** — ensure the Docker DB is up, then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test -- src/modules/reminders/reminders.repository.test.ts`. (If the host cannot reach `:5433`, run inside the container: `docker compose exec backend-express npm run test -- src/modules/reminders/reminders.repository.test.ts`.)
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/reminders/reminders.repository.ts backend-express/src/modules/reminders/reminders.repository.test.ts
 git commit -m "feat(backend-express): add reminders repository"
 ```
@@ -682,7 +682,7 @@ let jobId: string
 
 beforeAll(async () => {
   if (!process.env['DATABASE_URL']) {
-    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   }
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
@@ -816,11 +816,11 @@ export const notificationsRepository = {
 }
 ```
 
-- [ ] **Step 4: Run it, expect PASS** — ensure the Docker DB is up: `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test -- src/modules/notifications/notifications.repository.test.ts` (or via `docker compose exec backend-express ...`).
+- [ ] **Step 4: Run it, expect PASS** — ensure the Docker DB is up: `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test -- src/modules/notifications/notifications.repository.test.ts` (or via `docker compose exec backend-express ...`).
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/notifications/notifications.repository.ts backend-express/src/modules/notifications/notifications.repository.test.ts
 git commit -m "feat(backend-express): add notifications repository"
 ```
@@ -962,7 +962,7 @@ export const notificationsService = { create, list, markRead, markAllRead }
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/notifications/notifications.service.ts backend-express/src/modules/notifications/notifications.service.test.ts
 git commit -m "feat(backend-express): add notifications service"
 ```
@@ -1174,7 +1174,7 @@ export { router as apiRouter }
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/notifications/notifications.schema.ts backend-express/src/modules/notifications/notifications.controller.ts backend-express/src/modules/notifications/notifications.router.ts backend-express/src/modules/notifications/notifications.router.test.ts backend-express/src/shared/api-router.ts
 git commit -m "feat(backend-express): add notifications HTTP routes"
 ```
@@ -1329,7 +1329,7 @@ export const remindersService = { listForJob, create, update, remove }
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/reminders/reminders.service.ts backend-express/src/modules/reminders/reminders.service.test.ts
 git commit -m "feat(backend-express): add reminders service"
 ```
@@ -1574,7 +1574,7 @@ export { router as apiRouter }
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/reminders/reminders.controller.ts backend-express/src/modules/reminders/reminders.router.ts backend-express/src/modules/reminders/reminders.router.test.ts backend-express/src/shared/api-router.ts
 git commit -m "feat(backend-express): add reminders HTTP routes"
 ```
@@ -1632,7 +1632,7 @@ git commit -m "feat(backend-express): add reminders HTTP routes"
   })
 ```
 
-- [ ] **Step 2: Run it, expect FAIL** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test -- src/modules/jobs/jobs.repository.test.ts` (or via container). Expect failure: the stale/ghost filters return nothing (still keyed on the always-0 `ghostDays` column).
+- [ ] **Step 2: Run it, expect FAIL** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test -- src/modules/jobs/jobs.repository.test.ts` (or via container). Expect failure: the stale/ghost filters return nothing (still keyed on the always-0 `ghostDays` column).
 
 - [ ] **Step 3: Implement** — edit `backend-express/src/modules/jobs/jobs.repository.ts`. Change the imports line to add `sql` (drop the now-unused `gt`/`lte`), import the shared constants, and replace `ghostCondition` with the live-derivation version.
 
@@ -1667,11 +1667,11 @@ function ghostCondition(filter: JobQueryInput['ghostFilter']): SQL | undefined {
 ```
   Leave the `jobsRepository` export object unchanged (no cron helpers here).
 
-- [ ] **Step 4: Run it, expect PASS** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test -- src/modules/jobs/jobs.repository.test.ts` (or via container) then `cd backend-express && npm run typecheck`.
+- [ ] **Step 4: Run it, expect PASS** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test -- src/modules/jobs/jobs.repository.test.ts` (or via container) then `cd backend-express && npm run typecheck`.
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/modules/jobs/jobs.repository.ts backend-express/src/modules/jobs/jobs.repository.test.ts
 git commit -m "fix(backend-express): derive ghostFilter live in SQL"
 ```
@@ -1698,14 +1698,14 @@ git commit -m "fix(backend-express): derive ghostFilter live in SQL"
 
 - [ ] **Step 2: Install in the container** — node modules are an anonymous volume, so rebuild + renew them (this is the `--renew-anon-volumes` recreate the CLAUDE.md workflow calls for after adding npm deps):
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 docker compose up -d --build --force-recreate --renew-anon-volumes
 ```
   Then confirm the package resolves: `docker compose exec backend-express node -e "require('node-cron'); console.log('node-cron ok')"`.
 
 - [ ] **Step 3: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/package.json backend-express/package-lock.json
 git commit -m "chore(backend-express): add node-cron dependency"
 ```
@@ -1739,7 +1739,7 @@ let archivedId: string
 
 beforeAll(async () => {
   if (!process.env['DATABASE_URL']) {
-    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   }
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
@@ -1798,7 +1798,7 @@ describe('schedulerRepository (real DB)', () => {
 })
 ```
 
-- [ ] **Step 2: Run it, expect FAIL** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test -- src/scheduler/scheduler.repository.test.ts` (or via container). Expect: cannot resolve `./scheduler.repository.js`.
+- [ ] **Step 2: Run it, expect FAIL** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test -- src/scheduler/scheduler.repository.test.ts` (or via container). Expect: cannot resolve `./scheduler.repository.js`.
 
 - [ ] **Step 3: Implement** — `backend-express/src/scheduler/scheduler.repository.ts`:
 ```ts
@@ -1824,11 +1824,11 @@ export const schedulerRepository = {
 }
 ```
 
-- [ ] **Step 4: Run it, expect PASS** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test -- src/scheduler/scheduler.repository.test.ts` (or via container) then `cd backend-express && npm run typecheck`.
+- [ ] **Step 4: Run it, expect PASS** — `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test -- src/scheduler/scheduler.repository.test.ts` (or via container) then `cd backend-express && npm run typecheck`.
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/scheduler/scheduler.repository.ts backend-express/src/scheduler/scheduler.repository.test.ts
 git commit -m "feat(backend-express): add system-wide scheduler repository"
 ```
@@ -1943,7 +1943,7 @@ export async function sweepDueReminders(now: Date): Promise<number> {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/scheduler/reminder-sweep.ts backend-express/src/scheduler/reminder-sweep.test.ts
 git commit -m "feat(backend-express): add reminder sweep function"
 ```
@@ -2171,7 +2171,7 @@ export async function sweepGhostAlerts(now: Date): Promise<number> {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/scheduler/ghost-sweep.ts backend-express/src/scheduler/ghost-sweep.test.ts
 git commit -m "feat(backend-express): add ghost-alert sweep with crossing detection"
 ```
@@ -2344,7 +2344,7 @@ process.on('uncaughtException', (err) => {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add backend-express/src/scheduler/scheduler.ts backend-express/src/config/env.ts backend-express/src/config/env.test.ts backend-express/src/index.ts docker-compose.yml
 git commit -m "feat(backend-express): wire node-cron scheduler into the server lifecycle"
 ```
@@ -2357,11 +2357,11 @@ git commit -m "feat(backend-express): wire node-cron scheduler into the server l
 
 - [ ] **Step 1: Typecheck + lint** — `cd backend-express && npm run typecheck && npm run lint`. Both must pass.
 
-- [ ] **Step 2: Full test suite (Docker DB up for the integration tests)** — `cd /home/weloin/Projects/job-vault && docker compose up -d` then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test` (or run the whole suite inside the container: `docker compose exec backend-express npm run test`). Expect all green.
+- [ ] **Step 2: Full test suite (Docker DB up for the integration tests)** — `cd /path/to/checkout && docker compose up -d` then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test` (or run the whole suite inside the container: `docker compose exec backend-express npm run test`). Expect all green.
 
 - [ ] **Step 3: Commit** (only if lint produced auto-fixable formatting changes; otherwise skip)
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add -A backend-express
 git commit -m "chore(backend-express): slice 4b lint/format pass" || echo "nothing to commit"
 ```
@@ -2416,7 +2416,7 @@ export const remindersKey = (jobId: string) => ['reminders', jobId] as const
 
 - [ ] **Step 4: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add frontend-next/src/types/notification.ts frontend-next/src/types/reminder.ts frontend-next/src/lib/query-keys.ts
 git commit -m "feat(frontend-next): add notification + reminder types and query keys"
 ```
@@ -2571,7 +2571,7 @@ export function useMarkAllNotificationsRead() {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add frontend-next/src/hooks/use-notifications.ts frontend-next/src/hooks/use-notifications.test.tsx
 git commit -m "feat(frontend-next): add useNotifications hooks"
 ```
@@ -2730,7 +2730,7 @@ export function useDeleteReminder(jobId: string) {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add frontend-next/src/hooks/use-reminders.ts frontend-next/src/hooks/use-reminders.test.tsx
 git commit -m "feat(frontend-next): add useReminders hooks"
 ```
@@ -2797,7 +2797,7 @@ export function PopoverContent({
 
 - [ ] **Step 3: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add frontend-next/src/components/ui/popover.tsx
 git commit -m "feat(frontend-next): add Popover UI primitive"
 ```
@@ -3052,7 +3052,7 @@ export function NotificationBell() {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add frontend-next/src/components/notifications
 git commit -m "feat(frontend-next): add notification bell + popover + item"
 ```
@@ -3328,7 +3328,7 @@ export function RemindersSection({ jobId }: { jobId: string }) {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add frontend-next/src/components/jobs/reminders
 git commit -m "feat(frontend-next): add reminders section, list, item and form"
 ```
@@ -3484,7 +3484,7 @@ export function DashboardOverview({ initialStats }: { initialStats: Stats }) {
 
 - [ ] **Step 5: Commit**
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add frontend-next/src/components/jobs/job-drawer.tsx frontend-next/src/components/jobs/job-drawer.test.tsx frontend-next/src/components/jobs/jobs-workspace.tsx frontend-next/src/components/dashboard/dashboard-overview.tsx
 git commit -m "feat(frontend-next): wire notification bell into headers + reminders into the job drawer"
 ```
@@ -3495,13 +3495,13 @@ git commit -m "feat(frontend-next): wire notification bell into headers + remind
 
 **Files:** (none — verification only)
 
-- [ ] **Step 1: Backend gate** — `cd backend-express && npm run typecheck && npm run lint`. With the Docker DB up: `cd /home/weloin/Projects/job-vault && docker compose up -d` then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run test` (or `docker compose exec backend-express npm run test`). Expect all green.
+- [ ] **Step 1: Backend gate** — `cd backend-express && npm run typecheck && npm run lint`. With the Docker DB up: `cd /path/to/checkout && docker compose up -d` then `cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run test` (or `docker compose exec backend-express npm run test`). Expect all green.
 
 - [ ] **Step 2: Frontend gate** — `cd frontend-next && npm run typecheck && npm run lint && npm run test`. Then verify the production build (the dev container owns `.next`, so build in a throwaway image): `docker build --target production ./frontend-next`. Expect a successful build.
 
 - [ ] **Step 3: Docker smoke — reminder → notification** — bring up the full stack with the scheduler on:
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 docker compose up -d --build --force-recreate --renew-anon-volumes
 ```
   Then, against the running stack (app at `http://localhost:8080`, API direct at `http://localhost:3100`):
@@ -3511,12 +3511,12 @@ docker compose up -d --build --force-recreate --renew-anon-volumes
   4. Confirm a REMINDER notification exists: `curl -s http://localhost:3100/api/notifications -b "accessToken=<token>"` shows `{"message":"Smoke test","type":"REMINDER",...}`, and the bell badge shows `1` in the UI.
 
 - [ ] **Step 4: Docker smoke — ghost filter fix** — create a job with an old `lastActivityAt`, then confirm the previously-broken filter now returns it:
-  1. `curl -s -X POST http://localhost:3100/api/jobs ...` to create a job, then seed an old activity via SQL: `docker compose exec postgres psql -U postgres -d jobvault -c "UPDATE jobs SET last_activity_at = now() - interval '30 days' WHERE id = '<jobId>';"`.
+  1. `curl -s -X POST http://localhost:3100/api/jobs ...` to create a job, then seed an old activity via SQL: `docker compose exec postgres psql -U postgres -d huntlane -c "UPDATE jobs SET last_activity_at = now() - interval '30 days' WHERE id = '<jobId>';"`.
   2. `curl -s "http://localhost:3100/api/jobs?ghostFilter=ghost" -b "accessToken=<token>"` returns that job (before this slice it returned `[]`).
 
 - [ ] **Step 5: Update progress + commit** — record Slice 4b as done in `progress.md` (mirror the existing slice entries), then:
 ```bash
-cd /home/weloin/Projects/job-vault
+cd /path/to/checkout
 git add progress.md
 git commit -m "docs(progress): record Slice 4b reminders + notifications + scheduler"
 ```

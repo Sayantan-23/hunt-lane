@@ -60,10 +60,10 @@ describe('App shell', () => {
     vi.mocked(readPage).mockResolvedValue({ job: { ...job }, fields: [], tabId: 7 })
   })
 
-  it('renders the JobVault header above the tab strip', async () => {
+  it('renders the HuntLane header above the tab strip', async () => {
     render(<App />)
     const tabs = await screen.findByRole('tablist')
-    const header = screen.getByText('JobVault')
+    const header = screen.getByText('HuntLane')
     // Exactly FOLLOWING, not a bitmask test: a detached node also reports
     // FOLLOWING|DISCONNECTED, which would pass while proving nothing.
     // The strip belongs under the header, not above it (mockup 4a/4b).
@@ -73,7 +73,7 @@ describe('App shell', () => {
   it('renders exactly one header', async () => {
     render(<App />)
     await screen.findByRole('tab', { name: 'Save job' })
-    expect(screen.getAllByText('JobVault')).toHaveLength(1)
+    expect(screen.getAllByText('HuntLane')).toHaveLength(1)
   })
 
   it('keeps a typed capture edit across a tab switch', async () => {

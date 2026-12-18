@@ -51,7 +51,7 @@ function LoginPane({ onAuthenticated, onSwitch }: { onAuthenticated: () => void;
     <form onSubmit={handleSubmit((values) => login.mutate(values))} className="space-y-4" noValidate>
       <div className="space-y-1">
         <h2 className="font-serif text-2xl leading-none tracking-tight">Sign in to connect</h2>
-        <p className="text-sm text-muted-foreground">Authorize the extension with your JobVault account.</p>
+        <p className="text-sm text-muted-foreground">Authorize the extension with your HuntLane account.</p>
       </div>
       {login.error ? <ErrorAlert message={login.error.message} /> : null}
       <div className="space-y-2">

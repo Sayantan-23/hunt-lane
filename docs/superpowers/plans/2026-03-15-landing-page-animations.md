@@ -718,7 +718,7 @@ Replace the entire Features `<section id="features" ...>` block with:
               Six tools. Zero ghosting.
             </h2>
             <p v-reveal.up="{ delay: 1 }" class="text-lg text-muted max-w-2xl mx-auto">
-              From tracking applications to generating cover letters, JobVault has you covered.
+              From tracking applications to generating cover letters, HuntLane has you covered.
             </p>
           </div>
 

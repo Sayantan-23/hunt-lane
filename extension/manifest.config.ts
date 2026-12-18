@@ -2,13 +2,13 @@ import { defineManifest } from '@crxjs/vite-plugin'
 
 export default defineManifest({
   manifest_version: 3,
-  name: 'JobVault — Save jobs',
+  name: 'HuntLane — Save jobs',
   version: '0.1.0',
-  description: 'Save job postings from LinkedIn, Indeed and more to JobVault in one click.',
+  description: 'Save job postings from LinkedIn, Indeed and more to HuntLane in one click.',
   // To pin the extension id (and its chromiumapp.org redirect) across reloads,
   // add a base64 `key` here and mirror the resulting id in the web app's
   // PINNED_EXTENSION_IDS allowlist. See README.
-  action: { default_popup: 'src/popup/index.html', default_title: 'Save to JobVault' },
+  action: { default_popup: 'src/popup/index.html', default_title: 'Save to HuntLane' },
   background: { service_worker: 'src/background/service-worker.ts', type: 'module' },
   permissions: ['storage', 'activeTab', 'scripting', 'identity'],
   // Only the web-app origin (it serves /extension/authorize and proxies /api/* to

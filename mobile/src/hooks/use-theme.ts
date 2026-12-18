@@ -8,7 +8,7 @@ export { DARK_COLORS, LIGHT_COLORS, type ThemeColors } from '@/theme';
 
 export type Theme = 'light' | 'dark' | 'system';
 
-const THEME_STORAGE_KEY = 'jobvault_theme_preference';
+const THEME_STORAGE_KEY = 'huntlane_theme_preference';
 
 let globalTheme: Theme = 'system';
 const listeners = new Set<(theme: Theme) => void>();

@@ -703,8 +703,8 @@ git commit -m "feat(extension): insert an answer through the native value setter
 In `messages.ts`, beside the existing constants:
 
 ```ts
-export const SCAN_FIELDS = 'JOBVAULT_SCAN_FIELDS' as const
-export const INSERT_ANSWER = 'JOBVAULT_INSERT_ANSWER' as const
+export const SCAN_FIELDS = 'HUNTLANE_SCAN_FIELDS' as const
+export const INSERT_ANSWER = 'HUNTLANE_INSERT_ANSWER' as const
 
 export interface ScanFieldsMessage {
   type: typeof SCAN_FIELDS
@@ -732,12 +732,12 @@ import { EXTRACT, SCAN_FIELDS, INSERT_ANSWER } from '@/lib/messages'
 // fields on the page, and performs a user-initiated insert.
 declare global {
   interface Window {
-    __jobvaultListenerAttached?: boolean
+    __huntlaneListenerAttached?: boolean
   }
 }
 
-if (!window.__jobvaultListenerAttached) {
-  window.__jobvaultListenerAttached = true
+if (!window.__huntlaneListenerAttached) {
+  window.__huntlaneListenerAttached = true
   chrome.runtime.onMessage.addListener(
     (message: { type?: string; fieldId?: string; text?: string }, _sender, sendResponse) => {
       if (message.type === EXTRACT) {
@@ -956,7 +956,7 @@ git commit -m "feat(extension): add the tab strip primitive"
 
 ## Task 9: The answers view
 
-Visual reference: `/home/weloin/jobvault-mockups/popup-nav.html`, frames 4a/4b and the edge-states row. Popup is 360px, `overflow: hidden` — the answer list scrolls inside a capped container, the page never does.
+Visual reference: `/path/to/mockups/popup-nav.html`, frames 4a/4b and the edge-states row. Popup is 360px, `overflow: hidden` — the answer list scrolls inside a capped container, the page never does.
 
 **Files:**
 - Create: `extension/src/popup/views/AnswersView.tsx`

@@ -1,7 +1,7 @@
 // Message contracts between popup ⇄ content script ⇄ background.
 
-export const EXTRACT = 'JOBVAULT_EXTRACT' as const
-export const CONNECT = 'JOBVAULT_CONNECT' as const
+export const EXTRACT = 'HUNTLANE_EXTRACT' as const
+export const CONNECT = 'HUNTLANE_CONNECT' as const
 
 export interface ExtractMessage {
   type: typeof EXTRACT
@@ -12,8 +12,8 @@ export interface ConnectMessage {
 
 export type ConnectResponse = { ok: true } | { ok: false; error: string }
 
-export const SCAN_FIELDS = 'JOBVAULT_SCAN_FIELDS' as const
-export const INSERT_ANSWER = 'JOBVAULT_INSERT_ANSWER' as const
+export const SCAN_FIELDS = 'HUNTLANE_SCAN_FIELDS' as const
+export const INSERT_ANSWER = 'HUNTLANE_INSERT_ANSWER' as const
 
 export interface ScanFieldsMessage {
   type: typeof SCAN_FIELDS

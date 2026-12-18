@@ -16,7 +16,7 @@
 - Success envelope `{ data }`; errors thrown as `new AppError(code, message)`.
 - Frontend: `'use client'` only on interactive leaves; UI primitives in `src/components/ui/`; every styled element is its own component (no inline styled markup); `cn()` from `@/lib/utils`; query keys in `src/lib/query-keys.ts`; client fetches via `@/lib/api-client`, Server Components via `@/lib/api-server`.
 - Run a single backend test: `cd backend-express && npm test -- <path>`. Frontend: `cd frontend-next && npm test -- <path>`.
-- Repository tests need Postgres up (`docker compose up -d postgres`) and `DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault`.
+- Repository tests need Postgres up (`docker compose up -d postgres`) and `DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane`.
 
 ---
 
@@ -316,13 +316,13 @@ Expected: PASS.
 Ensure Postgres is up and `DATABASE_URL` is set, then:
 
 ```bash
-cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run db:generate
+cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run db:generate
 ```
 
 Expected: a new `src/db/migrations/0007_<auto-name>.sql` containing `CREATE TABLE "user_profiles"` with a unique constraint on `user_id` and an FK to `users`, and a new entry (idx 7) appended to `meta/_journal.json`. **Do not hand-edit or rename the migration.** Then apply it:
 
 ```bash
-cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run db:migrate
+cd backend-express && DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run db:migrate
 ```
 
 - [ ] **Step 6: Commit**
@@ -355,7 +355,7 @@ const EMAIL = `profile-repo-${Date.now()}@example.com`
 let userId: string
 
 beforeAll(async () => {
-  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
   const u = (await getDb().insert(users).values({ name: 'P', email: EMAIL, passwordHash: 'h' }).returning())[0]

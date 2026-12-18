@@ -21,7 +21,7 @@
 - Frontend: `'use client'` only on interactive leaves; every styled element is its own component; `cn()` from `@/lib/utils`; query keys in `src/lib/query-keys.ts`; client fetch via `@/lib/api-client`, server via `@/lib/api-server`.
 - Commit per task. Plain commit messages (`feat(slice-7b): …`), **no Claude attribution/trailers, never push**.
 - Single backend test: `cd backend-express && npm test -- <path>`. Frontend: `cd frontend-next && npm test -- <path>`.
-- Repository tests need Postgres (`docker compose up -d postgres`) + `DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault`.
+- Repository tests need Postgres (`docker compose up -d postgres`) + `DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane`.
 
 ---
 

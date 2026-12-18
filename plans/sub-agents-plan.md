@@ -1,8 +1,8 @@
-# Plan: Create Custom Sub-Agents for JobVault
+# Plan: Create Custom Sub-Agents for HuntLane
 
 ## Context
 
-The JobVault project has detailed implementation plans (8 backend + 8 frontend modules) but no code yet. To streamline development, we're creating a team of specialized Claude Code sub-agents — each handling a specific domain (design, frontend, backend, testing) — orchestrated by a Project Manager agent that runs as the main thread via `claude --agent project-manager`.
+The HuntLane project has detailed implementation plans (8 backend + 8 frontend modules) but no code yet. To streamline development, we're creating a team of specialized Claude Code sub-agents — each handling a specific domain (design, frontend, backend, testing) — orchestrated by a Project Manager agent that runs as the main thread via `claude --agent project-manager`.
 
 **Key constraint**: Sub-agents cannot spawn other sub-agents. Only the main-thread PM can delegate via the `Task` tool.
 

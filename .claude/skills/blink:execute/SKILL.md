@@ -6,7 +6,7 @@ description: Use to actually run work that is already in the tracker — "run th
 
 # Blink execute
 
-job-vault keeps its plan in `.blink/`. This skill runs it.
+HuntLane keeps its plan in `.blink/`. This skill runs it.
 
 A run is a work set that is **already in the tracker**, worked out into a plan of
 waves and lanes, **shown to you and stopped on**, then dispatched, verified at

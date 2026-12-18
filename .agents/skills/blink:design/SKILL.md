@@ -6,7 +6,7 @@ description: Use when designing UI/UX — "design the app", "how should this loo
 
 # Blink design
 
-job-vault records its design context in `.blink/` and iterates on a
+HuntLane records its design context in `.blink/` and iterates on a
 prototype served on a temporary localhost server. This skill routes to one of two
 reference pages and loads no more than one per invocation.
 

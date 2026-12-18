@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## ⚠️ Current State — read first
 
-JobVault ("Ghost-Proof Job Application & AI Assistant") is **mid-migration**: the original stack (NestJS + Nuxt 4) is being rebuilt as **Express + Next.js**, feature-by-feature, with a fresh **minimalist-ui** design.
+HuntLane ("Ghost-Proof Job Application & AI Assistant") is **mid-migration**: the original stack (NestJS + Nuxt 4) is being rebuilt as **Express + Next.js**, feature-by-feature, with a fresh **minimalist-ui** design.
 
 - **Active code:** `backend-express/` (Express 5 + Drizzle) and `frontend-next/` (Next.js 16). **Build here.**
 - **Legacy stacks removed** (2026-07-05): the original `backend/` (NestJS) and `frontend/` (Nuxt) reference folders were deleted. Read the original behavior/contracts via git history (last present at commit `dd9daa1`).
@@ -25,7 +25,7 @@ JobVault ("Ghost-Proof Job Application & AI Assistant") is **mid-migration**: th
 
 ### Where to look (source of truth)
 - `progress.md` — **status of every slice; read this first.**
-- **Mobile (next milestone, no code yet):** `docs/superpowers/specs/2026-08-28-mobile-app-expo-scope.md` — page-by-page scope, chunk list C0–C10, and a **§8 "Start here"** written to be read cold. Milestone `m-0cc02t`; decisions `d-0cc01s` (Expo not Flutter), `d-0cc1x6` (native token auth), `d-0cc24z` (native chrome / branded content, NativeWind), `d-0cc2vk` (standalone `mobile/`, workspaces later), `d-0cc2w5` (Android first, `jobvault-mobile` EAS project).
+- **Mobile (next milestone, no code yet):** `docs/superpowers/specs/2026-08-28-mobile-app-expo-scope.md` — page-by-page scope, chunk list C0–C10, and a **§8 "Start here"** written to be read cold. Milestone `m-0cc02t`; decisions `d-0cc01s` (Expo not Flutter), `d-0cc1x6` (native token auth), `d-0cc24z` (native chrome / branded content, NativeWind), `d-0cc2vk` (standalone `mobile/`, workspaces later), `d-0cc2w5` (Android first, `huntlane-mobile` EAS project).
 - `docs/superpowers/specs/2026-04-26-nest-to-express-nuxt-to-next-migration-design.md` — overall migration architecture + the slice roadmap.
 - `docs/superpowers/specs/2026-06-01-app-redesign-express-next-minimalist-design.md` — scope of this effort (app surface + Express), design direction, decisions.
 - `docs/superpowers/plans/` — the executed slice plans (Slices 0–4, incl. `2026-06-03-slice-4{a,b,c}-*.md`); use the latest as the pattern for new slices.
@@ -69,7 +69,7 @@ Everything goes through the root **`Makefile`** — run `make` for the full list
 make setup      # once: writes .env from the committed .env.example
 make up         # build + start postgres, backend-express, frontend-next
 make doctor     # "why isn't X working?" — env keys, containers, API + AI status
-make seed       # fill the DB with demo data (demo@jobvault.app / demo1234)
+make seed       # fill the DB with demo data (demo@huntlane.test / demo1234)
 make logs s=backend-express
 make rebuild    # after adding npm deps (--force-recreate --renew-anon-volumes)
 make gates      # typecheck + lint + both test suites + production web build
@@ -162,7 +162,7 @@ Slice order (per the spec): Foundation → Auth → **Jobs** → Dashboard/Kanba
 <!-- blink:begin v0.5.2 -->
 ## Project tracking (Blink) — not optional
 
-job-vault keeps its plan in `.blink/`, one file per entity. The file
+HuntLane keeps its plan in `.blink/`, one file per entity. The file
 is the record and it is written **before** the work, never after it. Write to
 `.blink/` when you plan, start, finish, block or drop work, and when a
 real technical choice gets made.

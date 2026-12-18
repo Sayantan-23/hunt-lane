@@ -6,7 +6,7 @@ description: Use when planning, starting, finishing, blocking or dropping work i
 
 # Blink tracking
 
-job-vault tracks its work in `.blink/`: one markdown file per
+HuntLane tracks its work in `.blink/`: one markdown file per
 entity, YAML frontmatter for state, body for prose. The tracker is only worth
 anything if it is written as the work happens, which means you write it.
 

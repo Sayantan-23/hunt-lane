@@ -1,12 +1,12 @@
 ---
-title: job-vault
+title: HuntLane
 status: active
 started: 2026-04-26
-updated: 2026-08-29T07:15:35Z
+updated: 2026-12-03T17:32:12Z
 orchestration: subagents
 ---
 
-JobVault is a "ghost-proof" job-application tracker and AI assistant for one
+HuntLane is a "ghost-proof" job-application tracker and AI assistant for one
 person running their own job search. It captures a job posting before it expires
 (Chrome extension or URL paste), keeps the frozen snapshot readable after the
 original 404s, tracks the application across a kanban pipeline with a ghost

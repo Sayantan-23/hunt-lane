@@ -1,4 +1,4 @@
-# JobVault — Slice 4: Timeline + Reminders + Notifications — Design Spec
+# HuntLane — Slice 4: Timeline + Reminders + Notifications — Design Spec
 
 > Parent specs: [`2026-04-26-…-migration-design.md`](./2026-04-26-nest-to-express-nuxt-to-next-migration-design.md) (architecture + phase roadmap) and [`2026-06-01-app-redesign-…-minimalist-design.md`](./2026-06-01-app-redesign-express-next-minimalist-design.md) (app surface + per-slice resolutions in §9). This spec covers the build sequence's **Timeline → Reminders/Notifications** phase. Decisions here are recorded in condensed form as "Slice 4 resolutions (2026-06-03)" in the app-redesign spec §9.
 

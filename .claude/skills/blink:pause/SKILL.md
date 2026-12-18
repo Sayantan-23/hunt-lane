@@ -6,7 +6,7 @@ description: Use when putting work on hold — "pause t-0042", "put the auth wor
 
 # blink:pause
 
-Put one or more tasks on hold in job-vault's tracker (`.blink/`).
+Put one or more tasks on hold in HuntLane's tracker (`.blink/`).
 
 ## Resolve each argument
 

@@ -39,7 +39,7 @@ A synthesis of three explored art directions:
 - **graft** the genuine type-set DOM **résumé/cover-letter sheets + a stamp** from *"The Search File"*;
 - **graft** the single soft **contact-shadow / restrained depth** discipline from *"The Living Desk"* (deliberately **without** its fragile 3D-perspective stage).
 
-**The idea:** JobVault is rendered as ONE live signal chain on a warm "drafting field". A **Persona** node and an **extension-captured Job** feed a **forking junction** that energizes a tailored **Résumé** and **Cover letter** in parallel, which recombine into the **Pipeline** where a card lands in *Applied* and the **ghost meter** arms as the *last* node on the wire. Hand-routed, content-bearing SVG traces (never a lattice) thread node-to-node and pass *under* the cards, carrying one accent "current" pulse — so "one connected system" is the literal first thing you see. **Ghost-proofing is the terminal node, not the headline.**
+**The idea:** HuntLane is rendered as ONE live signal chain on a warm "drafting field". A **Persona** node and an **extension-captured Job** feed a **forking junction** that energizes a tailored **Résumé** and **Cover letter** in parallel, which recombine into the **Pipeline** where a card lands in *Applied* and the **ghost meter** arms as the *last* node on the wire. Hand-routed, content-bearing SVG traces (never a lattice) thread node-to-node and pass *under* the cards, carrying one accent "current" pulse — so "one connected system" is the literal first thing you see. **Ghost-proofing is the terminal node, not the headline.**
 
 ### The signature system — "The Trace Network"
 A recurring visual vocabulary reused at every scale:
@@ -80,7 +80,7 @@ One viewport hero shows the whole system; each subsequent section is a **sub-cir
 
 | # | Section | Headline | What it proves / visual |
 |---|---------|----------|--------------------------|
-| 0 | **Nav** | JobVault | Sticky 66px hairline bar, mono-flavored; a dormant trace enters from the left edge under the brand mark, seeding the wire from line one. Links: *How it connects · Documents · Extension*; *Log in* + *Start free*. |
+| 0 | **Nav** | HuntLane | Sticky 66px hairline bar, mono-flavored; a dormant trace enters from the left edge under the brand mark, seeding the wire from line one. Links: *How it connects · Documents · Extension*; *Log in* + *Start free*. |
 | 1 | **Hero** | One search. *Wired end to end.* | The full end-to-end signal chain as flat hairline nodes on a CSS grid: Persona + Job (with "via extension" solder-tap) → forking junction → Résumé + Cover letter filling line-by-line → Pipeline card lands in *Applied* + ghost meter arms. One ~2.2s accent current pulse traverses the whole path on load, in real product order; then a calm low-amplitude background loop. **No big progress ring** (drop the prototype's ring → inline mono ticks). |
 | 2 | **Capture (extension)** | Save any posting in *one click*. | Zoom to the solder tap: a ~380px browser-chrome popup auto-extracts Title/Company/Location; a captured "chip" travels a trace into a junction on the main wire. Mono source pills (LinkedIn, Indeed, Naukri, Greenhouse). A subtle "Already saved" dedupe state. |
 | 3 | **Personas → documents (the fork)** | One persona. *Every tailored draft.* | Asymmetric two-column schematic: left a Persona node (`3 / 5 used` mono caption); right a **borderless** stack of document rows (title, mono `Ramp · Senior PM` context, persona, date). Fan-out traces light top-to-bottom. **No cards-in-cards, no three equal cards.** |
@@ -88,7 +88,7 @@ One viewport hero shows the whole system; each subsequent section is a **sub-cir
 | 5 | **Pipeline + ghost meter** | Nothing slips through, *nothing goes cold*. | The flat hairline kanban (reuse the app's 3-column board) with an incoming trace + traveling pulse into the *Applied* header. Each card carries a 7px freshness tick + mono day-count; one stale card gets a thin vermilion rule + "Send a follow-up today" nudge (existing pulse keyframe). Optionally the single dark band (open decision #1). |
 | 6 | **Capabilities (wiring legend)** | Every part on the *same wire*. | Two-column **borderless** list (reuse `.caps`): pipeline, personas, résumés, cover letters, timeline+reminders, extension — each a labeled terminal. A thin left-margin SVG rail with a junction dot per row ties every capability to the one wire. |
 | 7 | **Closing CTA** | Start the search that *stays warm*. | Several traces curve in from the page edges and converge to a single junction dot above the centered serif headline; a final accent pulse lands on reveal. *Start free* (primary) + *Add to Chrome* (ghost). **No fake logo wall.** |
-| 8 | **Footer** | JobVault | 4-column record-style colophon (Product / Company / Legal) over hairlines; a faint trace exits the bottom edge to close the wire metaphor. |
+| 8 | **Footer** | HuntLane | 4-column record-style colophon (Product / Company / Legal) over hairlines; a faint trace exits the bottom edge to close the wire metaphor. |
 
 **Motion discipline:** one choreographed ~2.2s hero traversal mirroring real product order; everything else lights its traces on scroll-into-view (`IntersectionObserver`, unobserve after fire); concurrent animated paths capped at 2; full `prefers-reduced-motion` path resolves every pulse/typewriter/fill/stamp to its final lit state (parallax off, page fully legible as static product).
 
@@ -121,7 +121,7 @@ One viewport hero shows the whole system; each subsequent section is a **sub-cir
 6. **Headline** → **"One search. *Wired end to end.*"** (conceptual; deck carries the literal explanation).
 7. **Eyebrow** → **Swap the 6px accent dot for a tiny trace tick** (dots reserved for junctions).
 
-**Product name:** **JobVault stays** (the rename exploration — Tailr/Atelier/Veska/Cairn/Rolecraft/Cadenza — is parked; brand lockup is a single component, trivially swappable later).
+**Product name:** **HuntLane stays** (the rename exploration — Tailr/Atelier/Veska/Cairn/Rolecraft/Cadenza — is parked; brand lockup is a single component, trivially swappable later).
 
 ---
 

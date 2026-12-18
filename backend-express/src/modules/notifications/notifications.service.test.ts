@@ -119,7 +119,7 @@ describe('notificationsService.create sends mobile push', () => {
     repo.create.mockResolvedValue(fakeNotification({ id: 'n4', type: 'GENERAL', message: 'hi' }))
     await notificationsService.create({ userId: 'u1', message: 'hi', type: 'GENERAL' })
     expect(sendPush).toHaveBeenCalledWith('u1', {
-      title: 'JobVault',
+      title: 'HuntLane',
       body: 'hi',
       data: { notificationId: 'n4', type: 'GENERAL' },
     })

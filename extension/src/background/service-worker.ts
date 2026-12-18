@@ -37,7 +37,7 @@ async function connect(): Promise<ConnectResponse> {
 
   const { token, state: returnedState } = parseAuthRedirect(callbackUrl)
   if (!token || returnedState !== state) {
-    return { ok: false, error: 'Invalid response from JobVault' }
+    return { ok: false, error: 'Invalid response from HuntLane' }
   }
 
   await setToken(token)

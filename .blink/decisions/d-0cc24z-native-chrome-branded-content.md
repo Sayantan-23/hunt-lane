@@ -4,7 +4,7 @@ title: Native chrome for system moments, our tokens for content — on NativeWin
 status: accepted
 date: 2026-08-29
 created: 2026-08-29T00:00:00Z
-updated: 2026-08-29T00:00:00Z
+updated: 2026-12-03T17:42:21Z
 tags: [mobile, design-system]
 ---
 
@@ -12,7 +12,7 @@ tags: [mobile, design-system]
 
 Expo's own guidance (`expo-overview`, `expo-web-to-native`) says reach for
 `@expo/ui` first: real SwiftUI and Jetpack Compose, so screens feel exactly like
-the OS shipped them. JobVault's identity is deliberately **not** OS-native —
+the OS shipped them. HuntLane's identity is deliberately **not** OS-native —
 warm stone, flat muted indigo, Instrument Serif headings, hairline borders,
 near-zero shadows ([[d-006]]). An `@expo/ui` `List` renders as an iOS Settings
 screen.
@@ -84,7 +84,7 @@ React Native's `Modal`, the same way buttons and headers are ours.
 ([[d-006]], warm-stone canvas, flat muted indigo, serif headings). A bottom sheet
 that slides up from the bottom of the screen with our own grab handle, our own
 border radius, our own surface token, and our own slide animation **is** branded
-chrome — it reads as JobVault, not as an iOS sheet. `@gorhom/bottom-sheet`
+chrome — it reads as HuntLane, not as an iOS sheet. `@gorhom/bottom-sheet`
 exists to add native gesture physics (snap points, velocity drag-dismiss) on
 top of content; those are refinements, not the identity the sheet carries.
 

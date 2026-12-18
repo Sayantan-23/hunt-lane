@@ -30,7 +30,7 @@ export function ConnectView({ onConnected }: { onConnected: () => void }) {
       <div className="space-y-1.5">
         <h1 className="font-serif text-2xl leading-tight">Save jobs in one click</h1>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          Connect JobVault to save postings straight from the page you’re on — title, company and the full
+          Connect HuntLane to save postings straight from the page you’re on — title, company and the full
           description, deduplicated into your board.
         </p>
       </div>
@@ -52,7 +52,7 @@ export function ConnectView({ onConnected }: { onConnected: () => void }) {
               <Spinner /> Connecting…
             </>
           ) : (
-            'Connect with JobVault'
+            'Connect with HuntLane'
           )}
         </Button>
         <p className="text-center text-xs text-muted-foreground">

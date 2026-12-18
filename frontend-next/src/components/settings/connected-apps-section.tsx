@@ -66,7 +66,7 @@ export function ConnectedAppsSection() {
   return (
     <SettingsCard
       title="Connected apps"
-      description="Connect the JobVault Chrome extension to save jobs from LinkedIn, Indeed and more in one click."
+      description="Connect the HuntLane Chrome extension to save jobs from LinkedIn, Indeed and more in one click."
     >
       <div className="space-y-4">
         {isLoading ? (

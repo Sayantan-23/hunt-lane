@@ -203,7 +203,7 @@ export function AnswersView({ fields, tabId }: Props) {
                 onClick={(event) => openInApp(event, `${serverUrl}/app/answers`)}
                 className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               >
-                Write this answer in JobVault
+                Write this answer in HuntLane
               </a>
             </div>
           ) : (

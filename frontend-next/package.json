@@ -1,8 +1,8 @@
 {
-  "name": "jobvault-frontend-next",
+  "name": "huntlane-frontend-next",
   "version": "1.0.0",
   "private": true,
-  "description": "JobVault frontend — Next.js 16 (App Router) + React 19 + TanStack Query",
+  "description": "HuntLane frontend — Next.js 16 (App Router) + React 19 + TanStack Query",
   "engines": {
     "node": ">=20.0.0"
   },

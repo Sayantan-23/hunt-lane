@@ -9,8 +9,8 @@ import { Interstitial } from '@/components/web/landing/interstitial'
 import { FaqSection } from '@/components/web/landing/faq-section'
 
 export const metadata: Metadata = {
-  // Absolute, so the root layout's "%s | JobVault" template doesn't double it.
-  title: { absolute: 'JobVault' },
+  // Absolute, so the root layout's "%s | HuntLane" template doesn't double it.
+  title: { absolute: 'HuntLane' },
   description:
     'Save job postings in one click, write tailored resumes and cover letters, and track every application in one place so none of them go quiet on you.',
 }

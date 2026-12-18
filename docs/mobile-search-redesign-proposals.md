@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Problem Analysis
 
-In Task `t-0ccxkt`, JobVault shipped a fully functional mobile search screen hitting `GET /api/search` with live 200ms debouncing across five entity types (Jobs, Contacts, Resumes, Cover Letters, Answers), STX/ETX highlight rendering, filter chips, and cross-screen deep-linking.
+In Task `t-0ccxkt`, HuntLane shipped a fully functional mobile search screen hitting `GET /api/search` with live 200ms debouncing across five entity types (Jobs, Contacts, Resumes, Cover Letters, Answers), STX/ETX highlight rendering, filter chips, and cross-screen deep-linking.
 
 However, the current visual and interactive execution feels functional but uninspired:
 1. **Context Severance**: Tapping search pushes a full-screen route (`/search`), entirely hiding the AppHeader and bottom navigation tab bar. It feels like navigating away to a new page rather than summoning a fast command utility.
@@ -41,7 +41,7 @@ Inspired by modern touch-first mobile interfaces (Arc Search, Apple Maps, Safari
 │ │                                     │ │
 │ │  [All 4] [Jobs 2] [Answers 2]       │ │  <-- Filter pills docked above input
 │ │ ┌─────────────────────────────────┐ │ │
-│ │ │ 🔍 Search JobVault...         ✕ │ │ │  <-- Search bar pinned to bottom
+│ │ │ 🔍 Search HuntLane...         ✕ │ │ │  <-- Search bar pinned to bottom
 │ │ └─────────────────────────────────┘ │ │
 │ └─────────────────────────────────────┘ │
 │ ┌─────────────────────────────────────┐ │
@@ -92,7 +92,7 @@ Direct mobile translation of the web app's ⌘K modal and Raycast / Apple Spotli
   - Renders a floating modal container (`rounded-2xl bg-card/95 border border-hairline shadow-2xl`) anchored slightly below the top safe area.
   - Fluid spring expansion as results populate.
   - Tap outside or swipe down to dismiss back to the exact current app state.
-- **Pros**: Visually stunning glassmorphism matching JobVault's brand; direct conceptual parity with web ⌘K.
+- **Pros**: Visually stunning glassmorphism matching HuntLane's brand; direct conceptual parity with web ⌘K.
 - **Cons**: Top input requires reach on large screens.
 
 ---

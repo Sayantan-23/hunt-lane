@@ -276,7 +276,7 @@ let userId: string
 
 beforeAll(async () => {
   if (!process.env['DATABASE_URL']) {
-    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+    process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   }
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
@@ -737,7 +737,7 @@ Expected: PASS (6 tests).
 
 - [ ] **Step 6: Backend full gate**
 
-Run: `cd backend-express && DATABASE_URL='postgres://postgres:postgres@localhost:5433/jobvault' npm run typecheck && npm run lint && npm run test`
+Run: `cd backend-express && DATABASE_URL='postgres://postgres:postgres@localhost:5433/huntlane' npm run typecheck && npm run lint && npm run test`
 Expected: all green (the dashboard repository real-DB test requires Docker Postgres up).
 
 - [ ] **Step 7: Commit**

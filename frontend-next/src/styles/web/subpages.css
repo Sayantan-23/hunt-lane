@@ -1,5 +1,5 @@
 /* =========================================================================
-   JobVault public sub-pages — shared foundation
+   HuntLane public sub-pages — shared foundation
    Generic scaffolding every /(web) sub-page (FAQ, privacy, terms, …) reuses:
    the page frame + editorial header block. Page-specific styles live in their
    own per-page files. Uses .wrap (landing.css) for the content column and the

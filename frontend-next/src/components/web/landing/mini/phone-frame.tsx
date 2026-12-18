@@ -2,7 +2,7 @@ import { Battery, Bell, Clock, FileText, LayoutDashboard, Timer, User, Wifi } fr
 
 // Honest teaser for the (planned, not built) mobile app: a modern phone shell
 // with a thin dark bezel, a pill dynamic island, a status bar, and a mini
-// JobVault jobs screen (header, mono section label, jobs list, bottom tab bar)
+// HuntLane jobs screen (header, mono section label, jobs list, bottom tab bar)
 // on the warm canvas. Presentational + server safe. The "in development" tag
 // hangs below the shell so it stays honest about the status.
 const JOBS = [
@@ -35,7 +35,7 @@ export function MiniPhoneFrame() {
               />
             </svg>
           </span>
-          <span className="mini-phone-brand">JobVault</span>
+          <span className="mini-phone-brand">HuntLane</span>
         </div>
 
         <div className="mini-phone-label">Active · 4</div>

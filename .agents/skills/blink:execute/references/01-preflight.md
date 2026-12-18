@@ -204,5 +204,5 @@ Next: `references/02-dispatch.md`.
 - Do not dispatch, create a branch, or run `git worktree add` in this phase.
 - Do not write anything to `.blink/` before confirmation.
 - Do not run `blink run new` twice for one confirmation — the second run record
-  is a second plan over the same tasks, and job-vault now has two ledgers
+  is a second plan over the same tasks, and HuntLane now has two ledgers
   disagreeing about one piece of work.

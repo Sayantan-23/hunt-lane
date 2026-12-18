@@ -46,7 +46,7 @@ beforeEach(async () => {
   fetchMock.mockReset();
   globalThis.fetch = fetchMock as unknown as typeof fetch;
   await authStore.clear();
-  setSession({ status: 'signedIn', user: { id: 'u1', name: 'Ada', email: 'ada@jobvault.app' } });
+  setSession({ status: 'signedIn', user: { id: 'u1', name: 'Ada', email: 'ada@example.test' } });
 });
 
 describe('apiClient', () => {

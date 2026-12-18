@@ -15,7 +15,7 @@ import { useReveal } from '@/components/web/landing/use-reveal'
 // The one theme flip: an INSET ROUNDED DARK PANEL floating on the warm canvas
 // (Floria-style), not a full-bleed band. No gradient seams; the panel carries
 // its own atmosphere — a faint vertical ink gradient plus a subtle indigo glow
-// (`.band-dark::before`) — and a giant clipped "JOBVAULT" wordmark sitting on the
+// (`.band-dark::before`) — and a giant clipped "HUNTLANE" wordmark sitting on the
 // panel's bottom edge as ~3.5% texture, cropped by the rounded corners.
 //
 // A flat hairline kanban (Applied / Interviewing / Offer) where each card carries
@@ -80,7 +80,7 @@ export function PipelineSection() {
         style={reduce ? {} : { scale, rotateX, transformPerspective: 1200 }}
       >
         <p className="band-ghost" aria-hidden="true">
-          JOBVAULT
+          HUNTLANE
         </p>
         <div className="wrap reveal">
           <div className="pipe-copy">

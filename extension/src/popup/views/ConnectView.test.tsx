@@ -13,15 +13,15 @@ describe('ConnectView', () => {
     vi.mocked(chrome.runtime.sendMessage).mockResolvedValue({ ok: true })
     const onConnected = vi.fn()
     render(<ConnectView onConnected={onConnected} />)
-    await userEvent.click(screen.getByRole('button', { name: /Connect with JobVault/i }))
+    await userEvent.click(screen.getByRole('button', { name: /Connect with HuntLane/i }))
     await waitFor(() => expect(onConnected).toHaveBeenCalled())
-    expect(chrome.runtime.sendMessage).toHaveBeenCalledWith({ type: 'JOBVAULT_CONNECT' })
+    expect(chrome.runtime.sendMessage).toHaveBeenCalledWith({ type: 'HUNTLANE_CONNECT' })
   })
 
   it('surfaces the error when the connect fails', async () => {
     vi.mocked(chrome.runtime.sendMessage).mockResolvedValue({ ok: false, error: 'Connection cancelled' })
     render(<ConnectView onConnected={vi.fn()} />)
-    await userEvent.click(screen.getByRole('button', { name: /Connect with JobVault/i }))
+    await userEvent.click(screen.getByRole('button', { name: /Connect with HuntLane/i }))
     expect(await screen.findByText('Connection cancelled')).toBeInTheDocument()
   })
 })

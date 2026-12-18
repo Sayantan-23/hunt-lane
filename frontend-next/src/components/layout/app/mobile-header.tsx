@@ -84,7 +84,7 @@ export function MobileHeader() {
 
         <div className="flex items-center gap-2.5">
           <BrandMark />
-          <span className="text-[15px] font-semibold tracking-tight">JobVault</span>
+          <span className="text-[15px] font-semibold tracking-tight">HuntLane</span>
         </div>
 
         {/* Mounted here as well as in the desktop cluster: exactly one of the two

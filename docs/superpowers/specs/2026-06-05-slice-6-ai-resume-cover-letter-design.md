@@ -1,4 +1,4 @@
-# JobVault — Slice 6: AI Résumé & Cover Letter Generation — Design Spec
+# HuntLane — Slice 6: AI Résumé & Cover Letter Generation — Design Spec
 
 > Parent specs: [`2026-04-26-…-migration-design.md`](./2026-04-26-nest-to-express-nuxt-to-next-migration-design.md) (architecture + phase roadmap) and [`2026-06-01-app-redesign-…-minimalist-design.md`](./2026-06-01-app-redesign-express-next-minimalist-design.md) (app surface + per-slice resolutions in §9). This is the roadmap's **"File Storage + AI / Gemini"** phase, **re-scoped** (see §1) away from file storage toward AI generation with **text/JSON-only persistence**. Decisions here should be recorded in condensed form as "Slice 6 resolutions (2026-06-05)" in the app-redesign spec §9 once executed.
 >
@@ -8,7 +8,7 @@
 
 ## 1. Goal & re-scope
 
-Make JobVault generate **tailored, ATS-clean résumés and cover letters** from the user's background — the headline value of the product. Two deliberate scope changes from the original BE-06/BE-07/FE-07 roadmap:
+Make HuntLane generate **tailored, ATS-clean résumés and cover letters** from the user's background — the headline value of the product. Two deliberate scope changes from the original BE-06/BE-07/FE-07 roadmap:
 
 1. **No file storage this slice.** The original plan was Cloudinary + Multer + PDFKit + a résumé-upload parser. We drop all of it. Nothing is uploaded or stored as a binary. Everything persisted is **text/JSON in Postgres**; every PDF is rendered **on demand, client-side, and never stored**. (Investigation 2026-06-05 confirmed the *old* NestJS/Nuxt stack never actually built cover letters, résumé parsing, or storage — they were UI stubs. Only `users.masterProfileJson`/`masterResumeUrl` columns and a `PATCH /api/auth/profile` existed, and Gemini was wired *only* as a scraper fallback. So this is greenfield.)
 2. **Résumé output is structured JSON, not AI-authored LaTeX.** The AI emits **content** (validated JSON / Markdown); the app owns **formatting** in code. This guarantees a consistent, ATS-clean result every run, removes the "AI produced un-compilable LaTeX" failure mode, and lets us render to a `.tex` *and* a PDF with **zero backend rendering toolchain** (no TeX engine, no headless Chromium).

@@ -6,7 +6,7 @@ import { SubpageHeader } from '@/components/web/subpage-header'
 export const metadata: Metadata = {
   title: 'FAQ',
   description:
-    'Common questions about JobVault: pricing, the AI, your documents, the Chrome extension, and your account.',
+    'Common questions about HuntLane: pricing, the AI, your documents, the Chrome extension, and your account.',
 }
 
 // Server component, zero client JS: native <details>/<summary> accordions styled
@@ -17,11 +17,11 @@ const FAQ_GROUPS: Array<{ label: string; items: Array<{ q: string; a: string }> 
     label: 'Product & pricing',
     items: [
       {
-        q: 'Is JobVault free?',
+        q: 'Is HuntLane free?',
         a: 'Yes. Tracking, personas, and the browser extension are all free. AI generation runs on an hourly rate limit, and no card is ever required.',
       },
       {
-        q: 'What does JobVault actually do?',
+        q: 'What does HuntLane actually do?',
         a: 'It captures job postings, tracks them through your search on a kanban board or list, and keeps a per-job timeline of events with reminders. It also drafts tailored résumés and cover letters from personas you write.',
       },
       {
@@ -30,7 +30,7 @@ const FAQ_GROUPS: Array<{ label: string; items: Array<{ q: string; a: string }> 
       },
       {
         q: 'What is ghost detection?',
-        a: 'Every application carries a days-since-activity meter. When one goes cold with no movement, JobVault flags it automatically so stalled applications surface instead of quietly slipping away.',
+        a: 'Every application carries a days-since-activity meter. When one goes cold with no movement, HuntLane flags it automatically so stalled applications surface instead of quietly slipping away.',
       },
       {
         q: 'Can I track jobs as a board or a list?',
@@ -47,7 +47,7 @@ const FAQ_GROUPS: Array<{ label: string; items: Array<{ q: string; a: string }> 
       },
       {
         q: 'Can I build a persona from an existing résumé?',
-        a: 'Yes. Import a résumé PDF and JobVault structures it into a persona you can then edit and reuse.',
+        a: 'Yes. Import a résumé PDF and HuntLane structures it into a persona you can then edit and reuse.',
       },
       {
         q: 'Does the AI send anything without me?',
@@ -89,7 +89,7 @@ const FAQ_GROUPS: Array<{ label: string; items: Array<{ q: string; a: string }> 
       },
       {
         q: 'What happens when I save a job twice?',
-        a: 'One click saves the posting with its source link, and JobVault de-dupes it against jobs you already saved so you do not get repeats.',
+        a: 'One click saves the posting with its source link, and HuntLane de-dupes it against jobs you already saved so you do not get repeats.',
       },
     ],
   },
@@ -115,7 +115,7 @@ export default function FaqPage() {
         <SubpageHeader
           eyebrow="FAQ"
           title="Frequently asked questions."
-          lede="No hype and no fine print — here is how JobVault works, edges included."
+          lede="No hype and no fine print — here is how HuntLane works, edges included."
         />
 
         {FAQ_GROUPS.map((group) => (

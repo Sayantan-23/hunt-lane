@@ -18,12 +18,12 @@ describe('useAuth', () => {
   // Navigation is the session store's job (Stack.Protected in the root layout),
   // so this hook must not call the router — it only reports pending and error.
   it('signs in and reports no error', async () => {
-    login.mockResolvedValue({ id: 'u1', name: 'Ada', email: 'ada@jobvault.app' });
+    login.mockResolvedValue({ id: 'u1', name: 'Ada', email: 'ada@example.test' });
     const { result } = await renderHook(() => useAuth());
 
-    await act(() => result.current.login('ada@jobvault.app', 'secret123'));
+    await act(() => result.current.login('ada@example.test', 'secret123'));
 
-    expect(login).toHaveBeenCalledWith('ada@jobvault.app', 'secret123');
+    expect(login).toHaveBeenCalledWith('ada@example.test', 'secret123');
     expect(result.current.error).toBeNull();
     expect(result.current.pending).toBe(false);
   });
@@ -32,7 +32,7 @@ describe('useAuth', () => {
     login.mockRejectedValue(new ApiError(401, 'Invalid email or password', 'UNAUTHORIZED'));
     const { result } = await renderHook(() => useAuth());
 
-    await act(() => result.current.login('ada@jobvault.app', 'wrong'));
+    await act(() => result.current.login('ada@example.test', 'wrong'));
 
     await waitFor(() => expect(result.current.error).toBe('Invalid email or password'));
     expect(result.current.pending).toBe(false);
@@ -42,7 +42,7 @@ describe('useAuth', () => {
     login.mockRejectedValue(new TypeError('Network request failed'));
     const { result } = await renderHook(() => useAuth());
 
-    await act(() => result.current.login('ada@jobvault.app', 'secret123'));
+    await act(() => result.current.login('ada@example.test', 'secret123'));
 
     await waitFor(() =>
       expect(result.current.error).toMatch(new RegExp(`Could not reach ${APP_CONFIG.name}`))

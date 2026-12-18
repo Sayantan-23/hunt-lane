@@ -60,7 +60,7 @@ export type NewCoverLetterRow = typeof coverLetters.$inferInsert
 
 - [ ] **Step 2: Barrel** — append to `src/db/schema/index.ts`: `export * from './cover-letters.js'`
 - [ ] **Step 3: Generate** — `cd backend-express && npm run db:generate` → `0006_*.sql` (cover_letters: user/job cascade, persona set-null, 2 indexes). Inspect.
-- [ ] **Step 4: Apply** — `DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run db:migrate`.
+- [ ] **Step 4: Apply** — `DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run db:migrate`.
 - [ ] **Step 5: Commit**
 
 ```bash
@@ -212,7 +212,7 @@ let userId: string, jobId: string, personaId: string
 const C: ResumeContent = { basics: { name: 'A', links: [] }, summary: '', experience: [], projects: [], skills: [], education: [] }
 
 beforeAll(async () => {
-  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
   userId = (await getDb().insert(users).values({ name: 'U', email: EMAIL, passwordHash: 'h' }).returning())[0]!.id
@@ -294,7 +294,7 @@ const EMAIL = `cl-repo-${Date.now()}@example.com`
 let userId: string, jobId: string
 
 beforeAll(async () => {
-  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
   userId = (await getDb().insert(users).values({ name: 'U', email: EMAIL, passwordHash: 'h' }).returning())[0]!.id

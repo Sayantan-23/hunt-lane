@@ -1,6 +1,6 @@
-# JobVault Mobile (Expo)
+# HuntLane Mobile (Expo)
 
-Android-first universal React Native / Expo app for JobVault.
+Android-first universal React Native / Expo app for HuntLane.
 
 Built with:
 - Expo SDK 53+ / Expo Router (file-based navigation)
@@ -19,6 +19,12 @@ Built with:
 - `npm test` — Run Jest unit test suite
 - `npm run typecheck` — Typecheck without emitting
 - `npm run lint` — Lint code with Expo ESLint config
+
+## Web links
+
+The app opens the local web frontend on the Metro host at port `8080`. Set
+`EXPO_PUBLIC_WEB_URL` in `mobile/.env` when the frontend runs at a different
+address. Set it in the build environment for hosted releases.
 
 ## Push Notifications
 

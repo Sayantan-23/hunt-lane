@@ -101,7 +101,7 @@ export function CaptureView({ page, onSaved }: Props) {
 
       {duplicate ? (
         <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/60 px-3 py-2 text-sm">
-          <span className="text-muted-foreground">Already in your JobVault</span>
+          <span className="text-muted-foreground">Already in your HuntLane</span>
           <button
             onClick={openDuplicate}
             className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
@@ -137,7 +137,7 @@ export function CaptureView({ page, onSaved }: Props) {
         ) : duplicate ? (
           'Save again'
         ) : (
-          'Save to JobVault'
+          'Save to HuntLane'
         )}
       </Button>
     </div>

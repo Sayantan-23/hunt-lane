@@ -5,7 +5,7 @@
 
 ## Problem
 
-Emailing or messaging someone at a company to ask for a referral is a core part of applying, but JobVault only tracks the application itself. Users need to record, per job: who they reached out to, whether that person replied, and the outcome (referred / declined / ghosted) — including reaching out to an alternative person when the first one goes silent. Later, referral email/message generation will sit alongside résumé and cover-letter generation and will target these contact records.
+Emailing or messaging someone at a company to ask for a referral is a core part of applying, but HuntLane only tracks the application itself. Users need to record, per job: who they reached out to, whether that person replied, and the outcome (referred / declined / ghosted) — including reaching out to an alternative person when the first one goes silent. Later, referral email/message generation will sit alongside résumé and cover-letter generation and will target these contact records.
 
 ## Decisions (with reasoning)
 

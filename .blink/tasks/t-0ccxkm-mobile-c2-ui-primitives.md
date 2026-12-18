@@ -4,7 +4,7 @@ title: "C2 — The 16 UI primitives on our tokens"
 status: done
 milestone: m-0cc02t
 created: 2026-08-29T07:15:35Z
-updated: 2026-09-02T18:01:54Z
+updated: 2026-12-03T17:42:22Z
 estimate: L
 blocked_by: [t-0ccxkk]
 decisions: [d-006, d-0cc24z]
@@ -23,7 +23,7 @@ pickers, action and share sheets, context menus, alerts, haptics — via
 buttons, chips, status pills, headers, empty states, the FAB.
 
 **Done when** the 16 primitives render in light and dark on our tokens, and a
-screen built from them reads as JobVault rather than as an OS settings pane.
+screen built from them reads as HuntLane rather than as an OS settings pane.
 
 **Traps.** `@expo/ui` `List` is **not** virtualized — it renders native grouped
 rows; jobs and answers use `FlatList`/`FlashList` regardless.

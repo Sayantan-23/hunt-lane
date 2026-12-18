@@ -26,7 +26,7 @@
 - Frontend: `'use client'` only on interactive leaves; **every styled element is its own component**; `cn()` from `@/lib/utils`; query keys in `src/lib/query-keys.ts`; client fetch via `@/lib/api-client`, server via `@/lib/api-server`; dates via `shortDate` from `@/lib/relative-time`.
 - Commit per task. Plain commit messages (`feat(slice-7c): …`), **no Claude attribution/trailers, never push**.
 - Single backend test: `cd backend-express && npm test -- <path>`. Frontend: `cd frontend-next && npm test -- <path>`.
-- Repository tests need Postgres (`docker compose up -d postgres`) + `DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault`.
+- Repository tests need Postgres (`docker compose up -d postgres`) + `DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane`.
 
 ---
 
@@ -55,7 +55,7 @@ check('cover_letters_job_xor', sql`(job_id IS NULL) <> (adhoc_job IS NULL)`)
 
 - [ ] **Step 1: Write the failing repository test** — extend the existing real-DB test file: create an adhoc letter `{ userId, jobId: null, adhocJob: { title: 'Staff Eng', company: 'Acme', description: 'JD text' }, personaId: null, title: 'Acme — cover letter', instructions: null, bodyMarkdown: '…' }` → `findById` round-trips `adhocJob` intact and `jobId === null`; `listForUser(userId)` (no jobId filter) returns tracked + adhoc letters together; `listForUser(userId, jobId)` still returns only the tracked one. If the CHECK survives Step 3, also assert a raw both-null insert rejects (`await expect(getDb().insert(…)).rejects.toThrow()`).
 - [ ] **Step 2: Run to verify FAIL** (column/type doesn't exist).
-- [ ] **Step 3: Implement** — schema change above; `DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run db:generate` → inspect `0009_*.sql` (expect `ALTER COLUMN "job_id" DROP NOT NULL`, `ADD COLUMN "adhoc_job" jsonb`, `ADD CONSTRAINT "cover_letters_job_xor" CHECK …`). If the CHECK isn't emitted cleanly, drop it from the schema and regenerate (decision 7). Then `npm run db:migrate`.
+- [ ] **Step 3: Implement** — schema change above; `DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run db:generate` → inspect `0009_*.sql` (expect `ALTER COLUMN "job_id" DROP NOT NULL`, `ADD COLUMN "adhoc_job" jsonb`, `ADD CONSTRAINT "cover_letters_job_xor" CHECK …`). If the CHECK isn't emitted cleanly, drop it from the schema and regenerate (decision 7). Then `npm run db:migrate`.
 - [ ] **Step 4: Run to verify PASS** (repository test + existing module tests still green).
 - [ ] **Step 5: Commit** `feat(slice-7c): cover_letters job_id nullable + adhoc_job jsonb (migration 0009)`
 

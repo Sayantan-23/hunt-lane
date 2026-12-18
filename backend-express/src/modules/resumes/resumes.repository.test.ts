@@ -15,7 +15,7 @@ const C: ResumeContent = { basics: { name: 'A', links: [] }, summary: '', experi
 const P: ProfileContent = { basics: { name: 'A', links: [] }, summary: '', experience: [], projects: [], skills: [], education: [] }
 
 beforeAll(async () => {
-  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
   const userRows = await getDb().insert(users).values({ name: 'R', email: EMAIL, passwordHash: 'h' }).returning()

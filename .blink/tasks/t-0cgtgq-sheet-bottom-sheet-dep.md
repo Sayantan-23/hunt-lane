@@ -4,7 +4,7 @@ title: "Sheet is on RN Modal, not @gorhom/bottom-sheet as d-0cc24z assigns"
 status: done
 milestone: m-0cc02t
 created: 2026-08-31T08:41:55Z
-updated: 2026-09-02T18:24:02Z
+updated: 2026-12-03T17:42:22Z
 estimate: S
 blocked_by: [t-0ccxkm]
 decisions: [d-0cc24z]
@@ -37,7 +37,7 @@ introducing a second dropdown idiom — must keep working.
 **Closed 2026-09-02T18:24:02Z.** `d-0cc24z` amended (2026-09-02): bottom sheets are
 **ours**, built on RN `Modal`, not `@gorhom/bottom-sheet`. The app's identity
 is deliberately non-OS-native — a sheet with our own grab handle, border
-radius, surface token and slide animation reads as JobVault, not as an iOS
+radius, surface token and slide animation reads as HuntLane, not as an iOS
 sheet. No current caller needs snap points or drag-to-close; if one does,
 `@gorhom` can be installed behind the same API (the root already has
 `GestureHandlerRootView`).

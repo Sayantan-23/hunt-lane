@@ -1,6 +1,6 @@
-# JobVault Chrome Extension
+# HuntLane Chrome Extension
 
-One-click "Save to JobVault" from LinkedIn, Indeed, and most job boards. Part of
+One-click "Save to HuntLane" from LinkedIn, Indeed, and most job boards. Part of
 Slice 8 — see `docs/superpowers/plans/2026-06-20-slice-8-chrome-extension.md`.
 
 > **Status: implemented; pending a live browser smoke.** Logic core (extractors,
@@ -13,7 +13,7 @@ Slice 8 — see `docs/superpowers/plans/2026-06-20-slice-8-chrome-extension.md`.
 
 React 19 + Vite + Tailwind v4 + TypeScript, built to a Manifest V3 bundle with
 `@crxjs/vite-plugin`. Auth uses the one-click `chrome.identity.launchWebAuthFlow`
-connect flow against the JobVault web app's `/extension/authorize` page, storing a
+connect flow against the HuntLane web app's `/extension/authorize` page, storing a
 revocable `X-API-Key` token in `chrome.storage.local`.
 
 ## Commands
@@ -27,13 +27,13 @@ npm run build     # vite build → dist/ (load unpacked) — pending the UI/mani
 
 ## Load unpacked
 
-1. Make sure the JobVault stack is running (web app on `http://localhost:8080`,
+1. Make sure the HuntLane stack is running (web app on `http://localhost:8080`,
    backend on `http://localhost:3100`).
 2. `npm install && npm run build`
 3. Chrome → `chrome://extensions` → enable Developer mode → **Load unpacked** → `dist/`.
-4. Click the toolbar icon → **Connect with JobVault** (creates an account inline if needed).
+4. Click the toolbar icon → **Connect with HuntLane** (creates an account inline if needed).
 5. On any job page (LinkedIn, Indeed, Naukri, Greenhouse, …), open the popup and
-   **Save to JobVault**. Extraction reads the live page DOM (injected on demand via
+   **Save to HuntLane**. Extraction reads the live page DOM (injected on demand via
    `activeTab`), so it's instant and works on any site; the backend scrape is only
    a fallback when the page yields nothing.
 
@@ -45,7 +45,7 @@ this extension — add a `key` to `manifest.config.ts` and put the resulting id 
 `frontend-next/src/lib/extension-authorize.ts` (`PINNED_EXTENSION_IDS`). Until then
 the web app accepts any `*.chromiumapp.org` https redirect (dev-only).
 
-The extension points at the JobVault **web app** (default `http://localhost:8080`,
+The extension points at the HuntLane **web app** (default `http://localhost:8080`,
 configurable in the popup's Settings) — it serves the `/extension/authorize` page
 and proxies `/api/*` to the backend, so one origin covers everything. Release/
 packaging (Web Store) is deferred — see `docs/deferred-tasks.md`.

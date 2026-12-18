@@ -22,7 +22,7 @@ export function BrandChip() {
       <span className="brand-mark">
         <LogoMark />
       </span>
-      JobVault
+      HuntLane
     </Link>
   )
 }

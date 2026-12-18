@@ -93,7 +93,7 @@ function ProjectForm({
             <Input
               value={name}
               onChangeText={setName}
-              placeholder="e.g. JobVault Mobile"
+              placeholder="e.g. HuntLane Mobile"
               accessibilityLabel="Project name"
             />
           </View>

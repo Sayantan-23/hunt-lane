@@ -15,14 +15,14 @@ beforeEach(() => {
 
 describe('LoginForm', () => {
   it('submits what was typed', async () => {
-    login.mockResolvedValue({ id: 'u1', name: 'Ada', email: 'ada@jobvault.app' });
+    login.mockResolvedValue({ id: 'u1', name: 'Ada', email: 'ada@example.test' });
     await render(<LoginForm />);
 
-    await fireEvent.changeText(screen.getByLabelText('Email'), 'ada@jobvault.app');
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ada@example.test');
     await fireEvent.changeText(screen.getByLabelText('Password'), 'secret123');
     await fireEvent.press(screen.getByLabelText('Sign in'));
 
-    expect(login).toHaveBeenCalledWith('ada@jobvault.app', 'secret123');
+    expect(login).toHaveBeenCalledWith('ada@example.test', 'secret123');
   });
 
   // The screen shows the failure and stays put; navigation is the guard's job.

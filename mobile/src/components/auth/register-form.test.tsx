@@ -10,7 +10,7 @@ const register = auth.register as jest.Mock;
 
 beforeEach(() => {
   jest.clearAllMocks();
-  register.mockResolvedValue({ id: 'u1', name: 'Ada', email: 'ada@jobvault.app' });
+  register.mockResolvedValue({ id: 'u1', name: 'Ada', email: 'ada@example.test' });
 });
 
 describe('RegisterForm', () => {
@@ -19,10 +19,10 @@ describe('RegisterForm', () => {
     await render(<RegisterForm />);
 
     await fireEvent.changeText(screen.getByLabelText('Name'), 'Ada');
-    await fireEvent.changeText(screen.getByLabelText('Email'), 'ada@jobvault.app');
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ada@example.test');
     await fireEvent.changeText(screen.getByLabelText('Password'), 'secret123');
     await fireEvent.press(screen.getByLabelText('Create account'));
 
-    expect(register).toHaveBeenCalledWith('Ada', 'ada@jobvault.app', 'secret123');
+    expect(register).toHaveBeenCalledWith('Ada', 'ada@example.test', 'secret123');
   });
 });

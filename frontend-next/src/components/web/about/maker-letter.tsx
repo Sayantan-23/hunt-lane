@@ -7,7 +7,7 @@ export function MakerLetter() {
   return (
     <div className="maker-letter">
       <p>
-        I started JobVault after one too many applications disappeared into nothing. No rejection,
+        I started HuntLane after one too many applications disappeared into nothing. No rejection,
         no reply, no next step — <em>just silence</em>, and no way to tell the difference between a
         slow week and a lead that had already gone cold.
       </p>
@@ -17,7 +17,7 @@ export function MakerLetter() {
         search itself became the hard part, and the silence hid inside the mess.
       </p>
       <p>
-        So here is the pitch, honestly. JobVault keeps the whole search in one place: capture a
+        So here is the pitch, honestly. HuntLane keeps the whole search in one place: capture a
         posting in a click, keep personas for the roles you actually want, draft résumés and cover
         letters with AI you fully control, and track every application on a single board.
       </p>
@@ -37,7 +37,7 @@ export function MakerLetter() {
         point.
       </p>
 
-      <div className="maker-sign">— the maker of JobVault</div>
+      <div className="maker-sign">— the maker of HuntLane</div>
     </div>
   )
 }

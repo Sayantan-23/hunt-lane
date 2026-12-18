@@ -1,6 +1,6 @@
-# JobVault Backend (Express)
+# HuntLane Backend (Express)
 
-Node 20+ / Express 5 / Drizzle / PostgreSQL backend for JobVault.
+Node 20+ / Express 5 / Drizzle / PostgreSQL backend for HuntLane.
 
 ## Scripts
 

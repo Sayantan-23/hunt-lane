@@ -1,4 +1,4 @@
-# JobVault Mobile — scope analysis (React Native + Expo)
+# HuntLane Mobile — scope analysis (React Native + Expo)
 
 **Status:** scope agreed, chunks not yet planned
 **Milestone:** `m-0cc02t` · **Decision:** `d-0cc01s`
@@ -14,7 +14,7 @@ against the chunk list in §6.
 
 The mobile app is **not** a port of the eleven `/app/*` routes.
 
-A phone does two things a laptop cannot, and both are things JobVault users do
+A phone does two things a laptop cannot, and both are things HuntLane users do
 constantly:
 
 1. **Capture a job the moment they see it.** You are scrolling LinkedIn on the
@@ -75,7 +75,7 @@ and Jetpack Compose on Android, and on SDK 56+ the universal components run in
 Expo Go with no custom build. `@gorhom/bottom-sheet` is named as the thing it
 replaces — an earlier draft of this spec recommended it, which was wrong.
 
-**The tension.** `@expo/ui` makes screens look like the OS shipped them. JobVault's
+**The tension.** `@expo/ui` makes screens look like the OS shipped them. HuntLane's
 identity is deliberately *not* OS-native: warm stone, flat muted indigo,
 Instrument Serif headings, hairline borders, near-zero shadows (`d-006`,
 `minimalist-ui`). A `@expo/ui` `List` renders as an iOS Settings screen, not as
@@ -311,7 +311,7 @@ bar's edge), which morphs into the add-job surface via the same
 container-transform animation as the web search palette (`d-0cbc74`). It hides on
 scroll-down and returns on scroll-up, since bar plus FAB otherwise cost ~130pt of
 an 844pt screen. Plus the reason the app exists — an **Android/iOS
-share-sheet target**. Share a URL from any app → JobVault opens with the URL
+share-sheet target**. Share a URL from any app → HuntLane opens with the URL
 prefilled and the scrape already running against the existing
 `POST /api/jobs/scrape`. Zero new backend work.
 
@@ -480,7 +480,7 @@ Everything below is settled. Nothing in this section needs a decision first.
 | `d-0cc1x6` | Native token auth in `expo-secure-store`; web keeps cookies |
 | `d-0cc24z` | Native chrome for system moments, our tokens for content; NativeWind |
 | `d-0cc2vk` | `mobile/` standalone; workspaces on a named trigger |
-| `d-0cc2w5` | Android first, on a new `jobvault-mobile` EAS project (EAS itself deferred to C10) |
+| `d-0cc2w5` | Android first, on a new `huntlane-mobile` EAS project (EAS itself deferred to C10) |
 | `d-0cd3wr` | Four tabs (Jobs · Answers · Vault · Activity), anchored bar, FAB raised clear above it |
 
 ### ⚠️ The user does step 1 themselves
@@ -498,7 +498,7 @@ npx create-expo-app@latest mobile       # scaffold — that is all C0 needs
 ```
 
 At C10, and not before, the EAS link happens: `npx eas-cli@latest login` then
-`npx eas-cli@latest init`, named **`jobvault-mobile`**. Do **not** reuse the
+`npx eas-cli@latest init`, named **`huntlane-mobile`**. Do **not** reuse the
 `sayantan-expo` project id `b8aecc62-4896-4f2c-86ab-d42d261adcba` — that was Expo
 onboarding boilerplate, and the file carrying it has been deleted (`d-0cc2w5`).
 

@@ -1,4 +1,4 @@
-# JobVault — Slice 5: Filters + Search + List View — Design Spec
+# HuntLane — Slice 5: Filters + Search + List View — Design Spec
 
 > Parent specs: [`2026-04-26-…-migration-design.md`](./2026-04-26-nest-to-express-nuxt-to-next-migration-design.md) (architecture + phase roadmap) and [`2026-06-01-app-redesign-…-minimalist-design.md`](./2026-06-01-app-redesign-express-next-minimalist-design.md) (app surface + per-slice resolutions in §9). This spec covers the build sequence's final app-surface phase: **Filters + Search + List View**. Decisions here should be recorded in condensed form as "Slice 5 resolutions (2026-06-04)" in the app-redesign spec §9 once executed.
 

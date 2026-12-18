@@ -1,10 +1,10 @@
 ---
 id: d-0cc2w5
-title: Android first, on a new jobvault-mobile EAS project
+title: Android first, on a new huntlane-mobile EAS project
 status: accepted
 date: 2026-08-29
 created: 2026-08-29T00:00:00Z
-updated: 2026-08-29T00:00:00Z
+updated: 2026-12-03T17:50:13Z
 tags: [mobile, eas, build]
 ---
 
@@ -17,7 +17,7 @@ Expo-provisioned EAS project already exists from onboarding
 
 ## Decision
 
-**Create a new EAS project named `jobvault-mobile`** rather than reusing
+**Create a new EAS project named `huntlane-mobile`** rather than reusing
 `sayantan-expo`, which is onboarding boilerplate. Costs nothing; `eas init`
 creates one. The local directory name does not have to match the EAS project
 name.

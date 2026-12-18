@@ -9,11 +9,11 @@
 
 Application forms ask the same open-ended questions over and over — "why are you
 leaving your current role?", "describe your responsibilities", "what are you
-looking for?". JobVault generates résumés and cover letters but has nowhere to
+looking for?". HuntLane generates résumés and cover letters but has nowhere to
 keep these, so the user re-composes each one from scratch, slightly differently
 and usually slightly worse, on every form.
 
-This is the same category of work JobVault already owns end to end: reusable
+This is the same category of work HuntLane already owns end to end: reusable
 written content. It is a third document type in an existing product, not the
 first step toward a form-filling product.
 
@@ -34,7 +34,7 @@ Short facts fail the test: the user already knows them, so storage swaps typing
 for a slower copy-paste. Browser autofill covers name/email/phone/address
 natively. And facts only pay off in a product that *submits forms* — a survey of
 the category confirms the correlation exactly: Simplify and Huntr store facts and
-autofill forms; Teal stores none and has no autofill. JobVault does not submit
+autofill forms; Teal stores none and has no autofill. HuntLane does not submit
 forms.
 
 Mobile cuts the same way: thumb-typing a 1500-character essay is the worst

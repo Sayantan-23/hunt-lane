@@ -8,7 +8,7 @@ import '@/styles/web/pages/legal.css'
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
-    'The terms for using JobVault: your account, your content, AI output, acceptable use, and the limits on our liability.',
+    'The terms for using HuntLane: your account, your content, AI output, acceptable use, and the limits on our liability.',
 }
 
 export default function TermsPage() {
@@ -18,7 +18,7 @@ export default function TermsPage() {
         <SubpageHeader
           eyebrow="Legal"
           title="Terms of Service"
-          lede="What you can expect from JobVault, and what we ask in return."
+          lede="What you can expect from HuntLane, and what we ask in return."
           meta="Last updated · July 15, 2026"
         />
 
@@ -29,7 +29,7 @@ export default function TermsPage() {
             inShort="Track jobs, write personas, draft résumés and cover letters — free, rate-limited."
           >
             <p>
-              JobVault helps you track job applications, write personas, draft AI-assisted résumés
+              HuntLane helps you track job applications, write personas, draft AI-assisted résumés
               and cover letters, and capture postings with a browser extension.
             </p>
             <p>It’s provided free. AI generation is rate-limited per hour.</p>

@@ -8,7 +8,7 @@ import '@/styles/web/pages/legal.css'
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   description:
-    'JobVault sets three cookies: two to keep you signed in and one to remember your sidebar. Nothing else.',
+    'HuntLane sets three cookies: two to keep you signed in and one to remember your sidebar. Nothing else.',
 }
 
 export default function CookiesPage() {

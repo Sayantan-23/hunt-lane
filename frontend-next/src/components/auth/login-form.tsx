@@ -25,7 +25,7 @@ export function LoginForm() {
     <form onSubmit={handleSubmit((values) => login.mutate(values))} className="space-y-6" noValidate>
       <div className="space-y-1.5">
         <h1 className="font-serif text-3xl leading-none tracking-tight">Welcome back</h1>
-        <p className="text-sm text-muted-foreground">Sign in to your JobVault account.</p>
+        <p className="text-sm text-muted-foreground">Sign in to your HuntLane account.</p>
       </div>
 
       {login.error ? (

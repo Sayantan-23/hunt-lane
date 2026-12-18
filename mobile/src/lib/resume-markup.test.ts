@@ -44,9 +44,9 @@ describe('resumeToPlainText', () => {
     ],
     projects: [
       {
-        name: 'JobVault',
+        name: 'HuntLane',
         tagline: 'Career companion',
-        url: 'https://jobvault.app',
+        url: 'https://web.example.test',
         bullets: ['Built with React Native'],
       },
     ],
@@ -75,7 +75,7 @@ describe('resumeToPlainText', () => {
     expect(text).toContain('Senior Engineer | Acme Corp (2022 - Present)');
     expect(text).toContain('  • Led migration of database');
     expect(text).toContain('PROJECTS');
-    expect(text).toContain('JobVault — Career companion (https://jobvault.app)');
+    expect(text).toContain('HuntLane — Career companion (https://web.example.test)');
     expect(text).toContain('SKILLS');
     expect(text).toContain('Languages: TypeScript, Python, Go');
     expect(text).toContain('EDUCATION');

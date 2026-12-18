@@ -30,7 +30,7 @@ describe('useTheme', () => {
     expect(result.current.theme).toBe('dark');
     expect(result.current.effectiveTheme).toBe('dark');
     expect(SecureStore.setItemAsync).toHaveBeenCalledWith(
-      'jobvault_theme_preference',
+      'huntlane_theme_preference',
       'dark'
     );
   });

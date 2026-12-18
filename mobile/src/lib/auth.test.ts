@@ -22,7 +22,7 @@ jest.mock('./api-client', () => ({ apiClient: { post: jest.fn(), get: jest.fn() 
 
 const post = apiClient.post as jest.Mock;
 const get = apiClient.get as jest.Mock;
-const USER = { id: 'u1', name: 'Ada', email: 'ada@jobvault.app' };
+const USER = { id: 'u1', name: 'Ada', email: 'ada@example.test' };
 
 beforeEach(async () => {
   post.mockReset();
@@ -35,11 +35,11 @@ describe('login / register', () => {
   it('asks for the native transport and stores the token pair', async () => {
     post.mockResolvedValue({ user: USER, accessToken: 'a1', refreshToken: 'r1' });
 
-    const user = await login('ada@jobvault.app', 'secret123');
+    const user = await login('ada@example.test', 'secret123');
 
     expect(user).toEqual(USER);
     expect(post).toHaveBeenCalledWith('/api/auth/login', {
-      email: 'ada@jobvault.app',
+      email: 'ada@example.test',
       password: 'secret123',
       client: 'native',
     });
@@ -51,11 +51,11 @@ describe('login / register', () => {
   it('registers with the native transport', async () => {
     post.mockResolvedValue({ user: USER, accessToken: 'a1', refreshToken: 'r1' });
 
-    await register('Ada', 'ada@jobvault.app', 'secret123');
+    await register('Ada', 'ada@example.test', 'secret123');
 
     expect(post).toHaveBeenCalledWith('/api/auth/register', {
       name: 'Ada',
-      email: 'ada@jobvault.app',
+      email: 'ada@example.test',
       password: 'secret123',
       client: 'native',
     });

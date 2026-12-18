@@ -24,7 +24,7 @@ const buildProfile = (): ProfileContent => ({
   projects: [
     {
       id: 'proj1',
-      name: 'JobVault',
+      name: 'HuntLane',
       description: 'Job tracker',
       technologies: ['TypeScript'],
       bullets: [],
@@ -72,7 +72,7 @@ describe('PersonaContentEditor', () => {
     expect(screen.getByRole('group', { name: 'Profile education picker' })).toBeInTheDocument()
     // Picker row titles per the plan: role @ company / project name / category + count.
     expect(screen.getByText('Senior Engineer @ Stripe')).toBeInTheDocument()
-    expect(screen.getByText('JobVault')).toBeInTheDocument()
+    expect(screen.getByText('HuntLane')).toBeInTheDocument()
     expect(screen.getByText('Languages')).toBeInTheDocument()
     expect(screen.getByText('2 skills')).toBeInTheDocument()
   })

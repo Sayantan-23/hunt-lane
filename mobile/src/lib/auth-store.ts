@@ -6,8 +6,8 @@ import * as SecureStore from 'expo-secure-store';
  * (d-0cc1x6). A native client has no cookie jar, so the pair the backend puts
  * in the response body lives here and rides on `Authorization: Bearer`.
  */
-const ACCESS_KEY = 'jobvault.accessToken';
-const REFRESH_KEY = 'jobvault.refreshToken';
+const ACCESS_KEY = 'huntlane.accessToken';
+const REFRESH_KEY = 'huntlane.refreshToken';
 
 export interface TokenPair {
   accessToken: string;

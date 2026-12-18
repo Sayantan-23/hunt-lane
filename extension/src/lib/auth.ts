@@ -2,7 +2,7 @@
 // browser-side driver (background/service-worker) composes these; keeping them
 // pure makes the state/parse logic unit-testable without chrome.
 
-// The authorize URL the extension opens (the JobVault web app's public page).
+// The authorize URL the extension opens (the HuntLane web app's public page).
 export function buildAuthorizeUrl(serverUrl: string, redirectUri: string, state: string): string {
   const url = new URL('/extension/authorize', serverUrl)
   url.searchParams.set('redirect_uri', redirectUri)

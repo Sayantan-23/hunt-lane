@@ -31,7 +31,7 @@ export function AuthorizeFlow() {
     return (
       <Heading
         title="Invalid authorization link"
-        body="This link is missing a trusted extension redirect, so we can’t complete the connection. Open it again from the JobVault extension."
+        body="This link is missing a trusted extension redirect, so we can’t complete the connection. Open it again from the HuntLane extension."
       />
     )
   }
@@ -49,7 +49,7 @@ export function AuthorizeFlow() {
   }
 
   if (isLoading) {
-    return <Heading title="One moment…" body="Checking your JobVault session." />
+    return <Heading title="One moment…" body="Checking your HuntLane session." />
   }
 
   if (!user) {
@@ -57,7 +57,7 @@ export function AuthorizeFlow() {
       <div className="space-y-6">
         <Heading
           title="Connect the extension"
-          body="Sign in or create an account to authorize the JobVault Chrome extension."
+          body="Sign in or create an account to authorize the HuntLane Chrome extension."
         />
         <InlineAuthForm onAuthenticated={() => void refetch()} />
       </div>
@@ -68,7 +68,7 @@ export function AuthorizeFlow() {
     <div className="space-y-5">
       <Heading
         title="Connect the extension"
-        body="The JobVault extension will be able to save jobs to your account."
+        body="The HuntLane extension will be able to save jobs to your account."
       />
       <div className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-card-foreground">
         Connecting as <span className="font-medium text-foreground">{user.email}</span>

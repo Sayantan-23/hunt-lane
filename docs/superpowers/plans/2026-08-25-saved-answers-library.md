@@ -135,7 +135,7 @@ Expected: no error. The backend container also runs `db:migrate` on boot, so a r
 - [ ] **Step 5: Verify the table exists**
 
 ```bash
-docker compose exec postgres psql -U postgres -d jobvault -c '\d question_answers'
+docker compose exec postgres psql -U postgres -d huntlane -c '\d question_answers'
 ```
 
 Expected: the eight columns, `id` as primary key, and `idx_question_answers_user_id`.
@@ -315,7 +315,7 @@ let userId: string
 let otherUserId: string
 
 beforeAll(async () => {
-  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
   const rows = await getDb()

@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * Text-based brand lockup: a minimal "vault dial" mark (custom SVG, not an icon
- * library) in the brand square, next to the JobVault wordmark.
+ * library) in the brand square, next to the HuntLane wordmark.
  */
 export function Logo({ className }: { className?: string }) {
   return (
@@ -25,7 +25,7 @@ export function Logo({ className }: { className?: string }) {
           <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
         </svg>
       </span>
-      <span className="text-lg font-semibold tracking-tight text-foreground">JobVault</span>
+      <span className="text-lg font-semibold tracking-tight text-foreground">HuntLane</span>
     </span>
   )
 }

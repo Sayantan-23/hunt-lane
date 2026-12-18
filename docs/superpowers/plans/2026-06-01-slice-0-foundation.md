@@ -62,7 +62,7 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: { default: 'JobVault', template: '%s — JobVault' },
+  title: { default: 'HuntLane', template: '%s — HuntLane' },
   description: 'Ghost-proof job application tracker.',
   metadataBase: new URL('http://localhost:8080'),
 }
@@ -540,7 +540,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground flex">
       <aside className="w-60 shrink-0 border-r border-border flex flex-col">
-        <div className="h-14 flex items-center px-5 font-semibold tracking-tight">JobVault</div>
+        <div className="h-14 flex items-center px-5 font-semibold tracking-tight">HuntLane</div>
         <nav className="flex flex-col gap-0.5 px-3 py-2">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link
@@ -792,7 +792,7 @@ git commit -m "feat(backend-express): add users Drizzle table schema"
 
 - [ ] **Step 1: Ensure Postgres is running and env is set**
 
-Run: `cd /home/weloin/Projects/job-vault && docker-compose up -d postgres`
+Run: `cd /path/to/checkout && docker-compose up -d postgres`
 Confirm `backend-express/.env` has a valid `DATABASE_URL` (and `JWT_SECRET` ≥ 32 chars so env validation passes).
 
 - [ ] **Step 2: Generate the migration from the schema**

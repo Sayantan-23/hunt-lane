@@ -33,7 +33,7 @@ memory. Every one of them is read back from the record or from git, below.
 |---|---|
 | `<run>` | the run id — from `activeRuns`, or the filename in `.blink/runs/` |
 | `<task-id>` | a task id the record covers |
-| `<root>` | the absolute path of the job-vault project root — the directory holding `blink.json` |
+| `<root>` | the absolute path of the HuntLane project root — the directory holding `blink.json` |
 | `<primary-branch>` | the branch this run lands on. Read it in the primary checkout with `git rev-parse --abbrev-ref HEAD`; never assume `main` or `master` |
 | `<path>` | a lane's absolute worktree root, exactly as the record has it in `--path` |
 

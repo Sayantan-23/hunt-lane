@@ -1,4 +1,4 @@
-# JobVault — Progress Tracker
+# HuntLane — Progress Tracker
 
 > **Last Updated**: 2026-09-10
 > **Legend**: `[ ]` Pending · `[-]` In Progress · `[T]` To Test · `[x]` Done · Items marked ⚡ are on the critical path
@@ -23,7 +23,7 @@
 > **v3 (owner-driven overhaul after the v2 browser pass):** the drawn circuit/trace concept is **retired** — cohesion now comes from the reference-teardown model (tasteskill/floria/collectiveos/caveman): one warm canvas, one dark inversion with gradient seams, one uniform IO reveal choreography, faithful real-UI mockups, giant ghost wordmark texture. No animation library (Motion/GSAP evaluated and rejected; IO + CSS suffices). Executed via opus subagents, Fable advising.
 
 - [x] v3 T1: demolition — spine, nav seed-trace, footer exit-trace, capture stubs, fork fan, converge, steps rail, hero chain choreography + dead CSS (about 1200 lines removed)
-- [x] v3 T2: floating pill nav (page links FAQ/About/Contact/Login + Start free) + light footer with giant ghost JOBVAULT wordmark, link columns, honest "iOS and Android app in development." line; shared `BrandChip`
+- [x] v3 T2: floating pill nav (page links FAQ/About/Contact/Login + Start free) + light footer with giant ghost HUNTLANE wordmark, link columns, honest "iOS and Android app in development." line; shared `BrandChip`
 - [x] v3 T3: **vault-collage hero** — copy stack left, five faithful mini real-UI surfaces right (extension popup, résumé, letter, board column, phone frame + "Mobile · in development" tag) at graded depth with load stagger + floating stat badges; reusable `mini/` component family
 - [x] v3 T4: one uniform `.reveal` fade-rise + `--i` stagger across every section (bespoke v2 choreography removed)
 - [x] v3 T5: capture section — pixel-faithful 360px popup (TopBar wordmark, Captured-from badge, labeled fields, Save button; **no invented window chrome**) with a CSS-only capture→success beat; source pills one line
@@ -33,7 +33,7 @@
 - [x] v3 T9: capabilities section deleted (wire-era leftover); word-staggered serif interstitial "Every application, accounted for."; steps strip quieted (mono terms, hairlines between columns only); closing/FAQ verified
 - [x] v3 T10+T11: copy pre-flight (zero em/en dashes rendered, 0 eyebrows, CTA-intent lock, mid-dot ration) + responsive/reduced-motion/no-JS audit at 390/720/1024/1440 (fixed hero mobile collapse + interstitial word spacing)
 - [x] v3 T12: gates green — typecheck, lint, **539 tests**, production Docker build (`a154d47`); CDP + headless visual review
-- [x] **v3.1 owner-feedback round (2026-07-06, commits `44e1362..583556e`)**: `motion` (framer-motion v12) adopted for scroll-linked effects; tactile background (paper-grain bump + hero atmosphere washes + shared `.viz-glow` indigo glows); hero collage rebalanced (266px popup, modern 200x412 phone with dynamic island, status bar, 4-row list + tab bar); how-it-works strip gains numbered chips + lucide icons + connector hairline (Floria pattern); capture beat reworked to a **card stack** (success card lands atop the still-visible capture card); dark Track band rebuilt as an **inset rounded panel** (28px radius, fog seams deleted, inner indigo glow, wordmark seated on the panel's bottom edge, motion scale-in entrance); interstitial scaled to statement size (`clamp(3.5rem,7.5vw,7rem)`); FAQ pluses now lucide `Plus` rotating 45 degrees; **closing CTA + footer merged into a dark finale** with the giant JOBVAULT wordmark band sitting between CTA and link columns (scroll drift via motion). Gates green (typecheck, lint, 539 tests, production Docker build).
+- [x] **v3.1 owner-feedback round (2026-07-06, commits `44e1362..583556e`)**: `motion` (framer-motion v12) adopted for scroll-linked effects; tactile background (paper-grain bump + hero atmosphere washes + shared `.viz-glow` indigo glows); hero collage rebalanced (266px popup, modern 200x412 phone with dynamic island, status bar, 4-row list + tab bar); how-it-works strip gains numbered chips + lucide icons + connector hairline (Floria pattern); capture beat reworked to a **card stack** (success card lands atop the still-visible capture card); dark Track band rebuilt as an **inset rounded panel** (28px radius, fog seams deleted, inner indigo glow, wordmark seated on the panel's bottom edge, motion scale-in entrance); interstitial scaled to statement size (`clamp(3.5rem,7.5vw,7rem)`); FAQ pluses now lucide `Plus` rotating 45 degrees; **closing CTA + footer merged into a dark finale** with the giant HUNTLANE wordmark band sitting between CTA and link columns (scroll drift via motion). Gates green (typecheck, lint, 539 tests, production Docker build).
 - [x] **v3.2 second feedback round (2026-07-07, commits `f45983d..86b16d5`)**: hero headline swapped to "Applications go quiet. *Yours won't*."; background atmosphere bumped one notch (glow 18%, washes 8/9%, grain 0.055); collage restored to the original v3 composition (owner preferred it) while keeping the new card designs, phone widened to 214x441; capture section became an **interactive drag-to-flip deck** (`capture-deck.tsx`, motion drag + spring swap, 120px offset / 500 velocity threshold, "drag to flip" hint, CSS keyframe beat deleted, no-JS renders the stacked state). Gates green incl. production Docker build.
 
 - [x] **Merged to master 2026-07-15** (merge `ea152f1`, `--no-ff`).
@@ -45,7 +45,7 @@
 - [x] Foundation: `subpages.css` (`.subpage` frame, header block, mono meta, group label, hairline rule; flex `.shell` so the dark footer reaches the viewport bottom on short pages) + `SubpageHeader` (eyebrow / serif title with `<em>` accent / lede / meta) (`95a93a1`, footer fix `172928f`)
 - [x] `/faq` — 16 Q&As in 5 mono-labeled groups (Product & pricing, AI & your data, Documents & export, Extension, Account), landing's `.faq-item` accordion reused, native `<details>`
 - [x] `/about` — editorial story: problem prose → 01–05 system flow rows → 3 principle rows → what's-next + CTA (`75f2a58`; fixed inherited `section` padding)
-- [x] `/contact` — frontend-only mailto channels (General / Bugs / Privacy & data → `support@jobvault.app` ⚠️ placeholder address, confirm before going live) + FAQ note (`1453e70`)
+- [x] `/contact` — frontend-only mailto channels (General / Bugs / Privacy & data → the configured support address) + FAQ note (`1453e70`)
 - [x] `/privacy` `/terms` `/cookies` — shared `LegalDoc`/`LegalSection` "filed document" layout (mono numbers, serif h2, hairlines); plain-language policies drawn from the real data model (bcrypt, Gemini transfer, 3 cookies incl. verified `sidebar`, no analytics/storage/payments); "Last updated · July 15, 2026" (`15a6b6e`)
 - [x] Gates: typecheck, lint, 539 tests, production build (all 6 routes static). Browser pass at 1440/390 incl. FAQ open state (playwright).
 - [x] **Owner-feedback round (2026-07-15, commits `3659dd2..0fb707d` + about):** web-research pass first (Stripe/Linear/Vercel/PostHog/37signals/Basecamp/iA legal+about+contact surveys, 2 opus agents). Legal/FAQ: **literal document titles** ("Privacy Policy"/"Terms of Service"/"Cookie Policy"/"Frequently asked questions."), left-align kept (survey: nobody centers legal), **"In short" mono summaries** on dense sections, privacy gains the missing standard sections (third-party services, data retention, your rights, children, intl transfers folded into security, contact closer — 11 total); governing-law omitted (no jurisdiction chosen). Contact: rebuilt as **centered oversized-email hero** (mono clamp headline mailto + micro reply-time line + secondary mailto row). About: rebuilt as **centered maker's letter + 4 numbered principles** (Basecamp × Linear Method; serif pull-quote mid-letter, mono signature, statement headline "Built by one person who got tired of the silence."). Gates + 1440/390 browser pass green.
@@ -95,7 +95,7 @@
 
 ## Migration Slice 8 — Chrome Extension (DONE — merged to master 2026-06-22, merge `2fae798`)
 
-> Branch `slice-8-chrome-extension` (merged `--no-ff`). Plan: `docs/superpowers/plans/2026-06-20-slice-8-chrome-extension.md`. One-click "Save to JobVault" from LinkedIn/Indeed/most boards, with a smooth `launchWebAuthFlow` connect (no key copy-paste) and client-first extraction (the extension reads the live, logged-in DOM, sidestepping the bot-walls that force the server's render+AI fallback).
+> Branch `slice-8-chrome-extension` (merged `--no-ff`). Plan: `docs/superpowers/plans/2026-06-20-slice-8-chrome-extension.md`. One-click "Save to HuntLane" from LinkedIn/Indeed/most boards, with a smooth `launchWebAuthFlow` connect (no key copy-paste) and client-first extraction (the extension reads the live, logged-in DOM, sidestepping the bot-walls that force the server's render+AI fallback).
 
 - [x] **Backend — `api-keys` module** (migration `0011`): `api_keys` table (bcrypt `keyHash`, indexed `keyPrefix`, soft-revoke), cookie-authed mint (raw `jv_` key shown once) / list / revoke, + `apiKeyMiddleware` verifying the `X-API-Key` header (prefix-narrow → bcrypt compare → `req.apiKey`). 21 tests.
 - [x] **Backend — `extension` module** (`X-API-Key`): `verify-key`, `check-url` (dedup probe), `quick-create` (normalize URL via `normalizeJobUrl` → dedup via new `jobsRepository.findBySourceUrl` → WISHLIST job + "Added via Chrome Extension" auto-timeline; `jobsService.create` gained an optional `autoEntryTitle`), `scrape` fallback. 24 tests.
@@ -656,7 +656,7 @@ Gates on this work: 23 suites / 66 tests, `eslint .` clean, `tsc --noEmit` clean
 
 **Verified on an Android emulator (2026-09-01), including the behaviour only a
 device shows.** Login on the seeded account entered the guarded Jobs shell; the
-avatar menu showed the real identity (`Jordan Avery` / `demo@jobvault.app`, so
+avatar menu showed the real identity (`Jordan Avery` / the configured demo email, so
 `hydrateSession` and `/api/auth/me` are wired); Sign out returned to login and
 `select count(*) from user_sessions` went to **0**, so the no-body logout does
 reach the right session. **Flipping the guard navigates** — no blank stack, in
@@ -981,7 +981,7 @@ FE-01 (Project Setup) → FE-02 (Auth) → FE-03 (Kanban) → FE-04 (Jobs) → F
 - [ ] Initialize extension project (Vite + Vue 3 + Tailwind, manifest.json MV3)
 - [ ] Create shared types, constants, and chrome.storage wrapper
 - [ ] Create content scripts (LinkedIn, Indeed, generic extractors + job page detector)
-- [ ] Create overlay ("Save to JobVault" floating button)
+- [ ] Create overlay ("Save to HuntLane" floating button)
 - [ ] Create background service worker (message handling, badge updates)
 - [ ] Create popup app (LoginView, CaptureView, SuccessView, SettingsView)
 - [ ] Create extension composables (useExtAuth, useExtApi)

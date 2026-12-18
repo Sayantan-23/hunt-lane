@@ -3,7 +3,7 @@
 // device that makes the letter read as set, not just centered. Presentational,
 // server-safe. Styled by styles/web/pages/about.css.
 const META: Array<{ k: string; v: string }> = [
-  { k: 'From', v: 'the maker of JobVault' },
+  { k: 'From', v: 'the maker of HuntLane' },
   { k: 'Re', v: 'the silence' },
   { k: 'Date', v: 'July 2026' },
 ]

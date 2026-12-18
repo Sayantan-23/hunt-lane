@@ -3,7 +3,7 @@
 <!-- blink:begin v0.5.2 -->
 ## Project tracking (Blink)
 
-job-vault keeps its plan in `.blink/` — one markdown file per
+HuntLane keeps its plan in `.blink/` — one markdown file per
 entity, YAML frontmatter for state, body for prose. The field reference is
 `.blink/SCHEMA.md`. Read it before writing anything there.
 

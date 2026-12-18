@@ -36,7 +36,7 @@ export function SettingsWorkspace() {
 
   return (
     <AppPage>
-      <PageHeading title="Settings" description="Manage how JobVault looks and your account." />
+      <PageHeading title="Settings" description="Manage how HuntLane looks and your account." />
       {/* A single, readable column of section cards with even spacing between
           them. (Sections have very uneven heights, so a multi-column grid left
           awkward gaps — a single column keeps the rhythm clean.) */}
@@ -88,7 +88,7 @@ export function SettingsWorkspace() {
 
           <SettingsCard
             title="Notifications"
-            description="How JobVault reaches you about reminders and ghosted applications."
+            description="How HuntLane reaches you about reminders and ghosted applications."
           >
             <p className="text-sm text-foreground">
               In-app notifications are <span className="font-medium">on</span> — reminders and ghost

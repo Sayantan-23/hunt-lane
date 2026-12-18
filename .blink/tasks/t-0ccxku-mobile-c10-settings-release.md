@@ -5,7 +5,7 @@ status: done
 milestone: m-0cc02t
 owner: sayantan-23
 created: 2026-08-29T07:15:35Z
-updated: 2026-09-12T22:45:00Z
+updated: 2026-12-03T17:50:13Z
 estimate: M
 blocked_by: [t-0ccxkp, t-0ccxkq, t-0ccxkr, t-0cugqm, t-0ccxkt]
 decisions: [d-0cc2w5]
@@ -25,7 +25,7 @@ user runs these; they need a browser login and cannot be handed off:
 ```bash
 cd mobile
 npx eas-cli@latest login
-npx eas-cli@latest init          # name it: jobvault-mobile
+npx eas-cli@latest init          # name it: huntlane-mobile
 ```
 
 Do **not** reuse the `sayantan-expo` project id `b8aecc62-4896-4f2c-86ab-d42d261adcba`

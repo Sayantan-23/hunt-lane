@@ -11,7 +11,7 @@ function cssVars<T extends Record<string, string | number>>(vars: T): CSSPropert
   return vars as CSSProperties
 }
 
-// Where JobVault stands: four positions in a 2×2 hairline grid — a mono accent
+// Where HuntLane stands: four positions in a 2×2 hairline grid — a mono accent
 // index, a serif title, one or two muted lines. No boxes, quiet dividers. Head +
 // cells fade in on reveal with the shared `.reveal` + `--i` stagger. Styled by
 // styles/web/pages/about.css.

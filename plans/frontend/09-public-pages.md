@@ -2,7 +2,7 @@
 
 ## Overview
 
-Build the core public-facing components and landing page for JobVault. This includes the shared WebNavbar and WebFooter components used by all public pages, plus the full landing page with 7 sections, glassmorphism styling, and basic GSAP scroll animations.
+Build the core public-facing components and landing page for HuntLane. This includes the shared WebNavbar and WebFooter components used by all public pages, plus the full landing page with 7 sections, glassmorphism styling, and basic GSAP scroll animations.
 
 The route restructuring (moving authenticated pages to `/app/*`, auth to `/app/auth/*`, middleware updated) has already been completed. Stub components and placeholder pages exist.
 
@@ -64,10 +64,10 @@ Public-facing navbar, visually distinct from the authenticated `LayoutAppHeader`
 #### Desktop Layout (>= 1024px)
 
 ```
-[Briefcase + "JobVault"]  [Features*] [FAQ] [About] [Contact]  [Login] [Sign Up] | [ColorMode]
+[Briefcase + "HuntLane"]  [Features*] [FAQ] [About] [Contact]  [Login] [Sign Up] | [ColorMode]
 ```
 
-- **Logo**: `NuxtLink to="/"` with `i-lucide-briefcase` icon + "JobVault" text
+- **Logo**: `NuxtLink to="/"` with `i-lucide-briefcase` icon + "HuntLane" text
 - **Nav links** (hidden on mobile):
   - "Features" — `<a href="/#features">` (only shown on `/` route via `useRoute()`)
   - "FAQ" — `NuxtLink to="/web/faq"`
@@ -133,14 +133,14 @@ Multi-column marketing footer.
 ```
 Column 1 (Brand):         Column 2 (Product):     Column 3 (Company):    Column 4 (Legal):
   [Briefcase icon]          Features                 About                  Privacy Policy
-  JobVault                  FAQ                      Contact                Terms & Conditions
+  HuntLane                  FAQ                      Contact                Terms & Conditions
   "Ghost-Proof Your
    Job Search"
 
 ─────────────────────────────────────────────────────────────────────────────────────
 Social icons: [Facebook] [LinkedIn] [Instagram] [YouTube]           (all href="#")
 ─────────────────────────────────────────────────────────────────────────────────────
-© 2026 JobVault. All rights reserved.
+© 2026 HuntLane. All rights reserved.
 ```
 
 #### Grid
@@ -285,7 +285,7 @@ export function useScrollReveal() {
 #### c) Features Section (`id="features"`)
 
 - Heading: "Everything you need to land your next role" (`text-3xl sm:text-4xl font-bold text-highlighted text-center mb-4`)
-- Subtext: "From tracking applications to generating cover letters, JobVault has you covered." (`text-lg text-muted text-center max-w-2xl mx-auto mb-12`)
+- Subtext: "From tracking applications to generating cover letters, HuntLane has you covered." (`text-lg text-muted text-center max-w-2xl mx-auto mb-12`)
 - 6 glass cards in `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6`:
 
 | # | Icon | Title | Description |
@@ -325,7 +325,7 @@ export function useScrollReveal() {
 
 | # | Stars | Quote | Name | Title |
 |---|-------|-------|------|-------|
-| 1 | 5 | "JobVault completely changed how I manage my job search. I went from chaos to 3 offers in a month." | Sarah Chen | Software Engineer |
+| 1 | 5 | "HuntLane completely changed how I manage my job search. I went from chaos to 3 offers in a month." | Sarah Chen | Software Engineer |
 | 2 | 5 | "The ghost detection feature is genius. I finally know which companies are ghosting me." | Marcus Johnson | Product Manager |
 | 3 | 5 | "AI cover letters saved me hours every week. Each one was perfectly tailored to the job." | Priya Patel | UX Designer |
 

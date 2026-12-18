@@ -20,7 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <div className="jv-rail-brand flex items-center gap-2.5 px-5 pb-2 pt-5">
           <BrandMark />
-          <span className="jv-rail-label text-[15px] font-semibold tracking-tight">JobVault</span>
+          <span className="jv-rail-label text-[15px] font-semibold tracking-tight">HuntLane</span>
         </div>
         <SidebarNav />
         <div className="jv-account-foot mt-auto p-3">

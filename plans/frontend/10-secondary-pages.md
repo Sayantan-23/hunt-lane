@@ -2,7 +2,7 @@
 
 ## Overview
 
-Build the secondary public pages for JobVault. These are simpler content pages that use the `web` layout (WebNavbar + WebFooter from Plan 09) with glassmorphism styling, SEO meta tags, and basic scroll-reveal animations.
+Build the secondary public pages for HuntLane. These are simpler content pages that use the `web` layout (WebNavbar + WebFooter from Plan 09) with glassmorphism styling, SEO meta tags, and basic scroll-reveal animations.
 
 ---
 
@@ -35,9 +35,9 @@ All secondary pages follow this pattern:
 definePageMeta({ layout: 'web' });
 
 useSeoMeta({
-  title: 'Page Title - JobVault',
+  title: 'Page Title - HuntLane',
   description: 'Page description for SEO.',
-  ogTitle: 'Page Title - JobVault',
+  ogTitle: 'Page Title - HuntLane',
   ogDescription: 'Page description for social sharing.',
 });
 
@@ -78,28 +78,28 @@ onMounted(() => {
 ### 1. FAQ Page (`pages/web/faq.vue`)
 
 - **Heading**: "Frequently Asked Questions"
-- **Subtext**: "Everything you need to know about JobVault."
+- **Subtext**: "Everything you need to know about HuntLane."
 - **Component**: `UAccordion` inside a glass card wrapper
 - **8 Q&A items**:
 
 | # | Question | Answer (placeholder) |
 |---|----------|---------------------|
-| 1 | What is JobVault? | JobVault is a free job application tracker that helps you manage your entire job search pipeline. Track applications with a Kanban board, preserve job postings before they expire, detect employer ghosting, and generate AI-powered cover letters. |
-| 2 | Is JobVault free to use? | Yes, JobVault is completely free. All features — including AI cover letter generation, job scraping, ghost detection, and timeline tracking — are available at no cost. |
-| 3 | How does ghost detection work? | JobVault automatically tracks the number of days since your last interaction with each application. Jobs are classified as "safe" (under 7 days), "warming" (7-14 days), or "ghost risk" (14+ days). You'll get alerts when applications go silent. |
+| 1 | What is HuntLane? | HuntLane is a free job application tracker that helps you manage your entire job search pipeline. Track applications with a Kanban board, preserve job postings before they expire, detect employer ghosting, and generate AI-powered cover letters. |
+| 2 | Is HuntLane free to use? | Yes, HuntLane is completely free. All features — including AI cover letter generation, job scraping, ghost detection, and timeline tracking — are available at no cost. |
+| 3 | How does ghost detection work? | HuntLane automatically tracks the number of days since your last interaction with each application. Jobs are classified as "safe" (under 7 days), "warming" (7-14 days), or "ghost risk" (14+ days). You'll get alerts when applications go silent. |
 | 4 | How does AI cover letter generation work? | Upload your resume and select a job from your pipeline. Our AI analyzes both documents and generates a tailored cover letter that highlights relevant experience and matches the job requirements. You can edit, export, and regenerate as needed. |
 | 5 | Is my data secure? | Absolutely. All data is encrypted in transit and at rest. We never share or sell your personal information. Your job search data is yours — you can export or delete it at any time. |
 | 6 | Can I import existing applications? | Currently, you can add jobs by pasting a URL (we'll scrape and preserve the listing) or by manual entry. Bulk import from spreadsheets is on our roadmap. |
-| 7 | What browsers are supported? | JobVault works in all modern browsers: Chrome, Firefox, Safari, and Edge. We also have a Chrome extension (coming soon) for saving jobs directly from job boards. |
+| 7 | What browsers are supported? | HuntLane works in all modern browsers: Chrome, Firefox, Safari, and Edge. We also have a Chrome extension (coming soon) for saving jobs directly from job boards. |
 | 8 | How do I delete my account? | You can delete your account from the Settings page. This will permanently remove all your data including saved jobs, cover letters, and profile information. This action cannot be undone. |
 
 - **SEO**:
   ```typescript
   useSeoMeta({
-    title: 'FAQ - JobVault',
-    description: 'Frequently asked questions about JobVault. Learn about ghost detection, AI cover letters, data security, and more.',
-    ogTitle: 'FAQ - JobVault',
-    ogDescription: 'Find answers to common questions about JobVault.',
+    title: 'FAQ - HuntLane',
+    description: 'Frequently asked questions about HuntLane. Learn about ghost detection, AI cover letters, data security, and more.',
+    ogTitle: 'FAQ - HuntLane',
+    ogDescription: 'Find answers to common questions about HuntLane.',
   });
   ```
 
@@ -107,14 +107,14 @@ onMounted(() => {
 
 ### 2. About Page (`pages/web/about.vue`)
 
-- **Heading**: "About JobVault"
+- **Heading**: "About HuntLane"
 - **Subtext**: "Built by job seekers, for job seekers."
 
 **Mission section** (glass card):
 - 2-3 paragraphs:
   - "The modern job search is broken. You apply to dozens of positions, carefully craft each application, and then... silence. Companies ghost candidates with alarming regularity, job postings vanish without a trace, and keeping track of where you applied becomes a full-time job in itself."
-  - "JobVault was born from this frustration. We built a tool that puts job seekers back in control. Our platform preserves job descriptions before they disappear, tracks exactly which companies have gone silent, and uses AI to help you put your best foot forward with every application."
-  - "Whether you're a fresh graduate or a seasoned professional, JobVault gives you the visibility and tools to run a smarter, more organized job search."
+  - "HuntLane was born from this frustration. We built a tool that puts job seekers back in control. Our platform preserves job descriptions before they disappear, tracks exactly which companies have gone silent, and uses AI to help you put your best foot forward with every application."
+  - "Whether you're a fresh graduate or a seasoned professional, HuntLane gives you the visibility and tools to run a smarter, more organized job search."
 
 **Our Values section** — 3 glass cards in `grid grid-cols-1 md:grid-cols-3 gap-6`:
 
@@ -129,9 +129,9 @@ onMounted(() => {
 - **SEO**:
   ```typescript
   useSeoMeta({
-    title: 'About - JobVault',
-    description: 'Learn about JobVault\'s mission to ghost-proof your job search. Built by job seekers, for job seekers.',
-    ogTitle: 'About - JobVault',
+    title: 'About - HuntLane',
+    description: 'Learn about HuntLane\'s mission to ghost-proof your job search. Built by job seekers, for job seekers.',
+    ogTitle: 'About - HuntLane',
     ogDescription: 'Built by job seekers, for job seekers. Learn about our mission.',
   });
   ```
@@ -155,7 +155,7 @@ onMounted(() => {
 - Use `UForm` with basic validation (name, email required)
 
 **Right column** — Contact info + social links:
-- **Email section**: `i-lucide-mail` icon + "hello@jobvault.app" (placeholder)
+- **Email section**: `i-lucide-mail` icon + "hello@example.test" (placeholder)
 - **Response time**: "We typically respond within 24 hours."
 - **Social links** (stacked, with labels):
   - Facebook (`i-simple-icons-facebook`) — `href="#"`
@@ -167,10 +167,10 @@ onMounted(() => {
 - **SEO**:
   ```typescript
   useSeoMeta({
-    title: 'Contact - JobVault',
-    description: 'Get in touch with the JobVault team. Questions, feedback, bug reports, or partnership inquiries welcome.',
-    ogTitle: 'Contact - JobVault',
-    ogDescription: 'Reach out to the JobVault team.',
+    title: 'Contact - HuntLane',
+    description: 'Get in touch with the HuntLane team. Questions, feedback, bug reports, or partnership inquiries welcome.',
+    ogTitle: 'Contact - HuntLane',
+    ogDescription: 'Reach out to the HuntLane team.',
   });
   ```
 
@@ -184,25 +184,25 @@ onMounted(() => {
 
 **6 sections:**
 
-1. **Information We Collect** — We collect information you provide directly: name, email address, and job application data you enter into JobVault. We also collect usage data such as page views and feature interactions to improve the service.
+1. **Information We Collect** — We collect information you provide directly: name, email address, and job application data you enter into HuntLane. We also collect usage data such as page views and feature interactions to improve the service.
 
-2. **How We Use Your Information** — Your information is used solely to provide and improve JobVault's services. This includes powering features like AI cover letter generation, ghost detection, and timeline tracking. We never use your data for advertising.
+2. **How We Use Your Information** — Your information is used solely to provide and improve HuntLane's services. This includes powering features like AI cover letter generation, ghost detection, and timeline tracking. We never use your data for advertising.
 
 3. **Data Storage & Security** — Your data is stored in encrypted databases hosted on secure cloud infrastructure. All data transmission uses HTTPS encryption. We implement industry-standard security measures to protect against unauthorized access.
 
-4. **Third-Party Services** — JobVault uses select third-party services: Google OAuth for authentication, Cloudinary for file storage, and Google Gemini for AI features. These services have their own privacy policies and are bound by data processing agreements.
+4. **Third-Party Services** — HuntLane uses select third-party services: Google OAuth for authentication, Cloudinary for file storage, and Google Gemini for AI features. These services have their own privacy policies and are bound by data processing agreements.
 
 5. **Your Rights** — You have the right to access, export, or delete your data at any time through the Settings page. You can also request a copy of all data we store about you by contacting us.
 
-6. **Contact Us** — If you have questions about this privacy policy, please contact us at privacy@jobvault.app.
+6. **Contact Us** — If you have questions about this privacy policy, please contact us at privacy@example.test.
 
 - **SEO**:
   ```typescript
   useSeoMeta({
-    title: 'Privacy Policy - JobVault',
-    description: 'JobVault privacy policy. Learn how we collect, use, and protect your data.',
-    ogTitle: 'Privacy Policy - JobVault',
-    ogDescription: 'Learn how JobVault handles your data.',
+    title: 'Privacy Policy - HuntLane',
+    description: 'HuntLane privacy policy. Learn how we collect, use, and protect your data.',
+    ogTitle: 'Privacy Policy - HuntLane',
+    ogDescription: 'Learn how HuntLane handles your data.',
   });
   ```
 
@@ -216,29 +216,29 @@ onMounted(() => {
 
 **8 sections:**
 
-1. **Acceptance of Terms** — By accessing or using JobVault, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use the service.
+1. **Acceptance of Terms** — By accessing or using HuntLane, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use the service.
 
-2. **Use of Service** — JobVault is provided as a free job application tracking tool. You may use it for personal, non-commercial purposes. You agree not to misuse the service, attempt to gain unauthorized access, or use automated systems to scrape or overload the platform.
+2. **Use of Service** — HuntLane is provided as a free job application tracking tool. You may use it for personal, non-commercial purposes. You agree not to misuse the service, attempt to gain unauthorized access, or use automated systems to scrape or overload the platform.
 
 3. **User Accounts** — You are responsible for maintaining the confidentiality of your account credentials. You must provide accurate information during registration and keep your profile up to date. You are responsible for all activity under your account.
 
-4. **Intellectual Property** — JobVault and its original content, features, and functionality are owned by JobVault and protected by applicable intellectual property laws. Job descriptions scraped and stored are retained for your personal use only.
+4. **Intellectual Property** — HuntLane and its original content, features, and functionality are owned by HuntLane and protected by applicable intellectual property laws. Job descriptions scraped and stored are retained for your personal use only.
 
-5. **Limitation of Liability** — JobVault is provided "as is" without warranties of any kind. We are not liable for any loss of data, missed job opportunities, or damages arising from your use of the service.
+5. **Limitation of Liability** — HuntLane is provided "as is" without warranties of any kind. We are not liable for any loss of data, missed job opportunities, or damages arising from your use of the service.
 
 6. **Termination** — We reserve the right to suspend or terminate your account at our discretion if you violate these terms. You may delete your account at any time through the Settings page.
 
-7. **Changes to Terms** — We may update these terms from time to time. Continued use of JobVault after changes constitutes acceptance of the updated terms. We will notify users of significant changes via email or in-app notification.
+7. **Changes to Terms** — We may update these terms from time to time. Continued use of HuntLane after changes constitutes acceptance of the updated terms. We will notify users of significant changes via email or in-app notification.
 
-8. **Contact Us** — For questions about these terms, please contact us at legal@jobvault.app.
+8. **Contact Us** — For questions about these terms, please contact us at legal@example.test.
 
 - **SEO**:
   ```typescript
   useSeoMeta({
-    title: 'Terms & Conditions - JobVault',
-    description: 'JobVault terms and conditions of service. Read our terms of use, liability limitations, and user responsibilities.',
-    ogTitle: 'Terms & Conditions - JobVault',
-    ogDescription: 'JobVault terms of service.',
+    title: 'Terms & Conditions - HuntLane',
+    description: 'HuntLane terms and conditions of service. Read our terms of use, liability limitations, and user responsibilities.',
+    ogTitle: 'Terms & Conditions - HuntLane',
+    ogDescription: 'HuntLane terms of service.',
   });
   ```
 

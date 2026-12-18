@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement the complete job management UI: adding jobs via URL paste (auto-scrape) or manual form, full CRUD operations, the slide-out drawer for job details with a split-panel layout (frozen snapshot on the left, actions/details on the right), and notes editing. This is the core feature that gives JobVault its "vault" capability.
+Implement the complete job management UI: adding jobs via URL paste (auto-scrape) or manual form, full CRUD operations, the slide-out drawer for job details with a split-panel layout (frozen snapshot on the left, actions/details on the right), and notes editing. This is the core feature that gives HuntLane its "vault" capability.
 
 ---
 

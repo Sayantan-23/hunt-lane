@@ -1,4 +1,4 @@
-# JobVault — List Column Filters Redesign — Design Spec
+# HuntLane — List Column Filters Redesign — Design Spec
 
 > Refinement of Slice 5 (Filters + Search + List View). Parent spec: [`2026-06-04-slice-5-filters-search-list-design.md`](./2026-06-04-slice-5-filters-search-list-design.md). Built on the same branch (`slice-5-filters-search-list`, not yet merged).
 

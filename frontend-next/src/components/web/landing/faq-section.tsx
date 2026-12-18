@@ -12,7 +12,7 @@ import { useReveal } from '@/components/web/landing/use-reveal'
 // which rotates to an x and lights accent on open.
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: 'Is JobVault free?',
+    q: 'Is HuntLane free?',
     a: 'Yes. Tracking, personas, and the browser extension are free. AI generation runs on an hourly rate limit, and no card is ever required.',
   },
   {

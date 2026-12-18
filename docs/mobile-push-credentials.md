@@ -1,12 +1,12 @@
 # Mobile Push Notifications: Credentials Setup (Android & iOS)
 
-This guide documents the setup of push notification credentials for JobVault Mobile (`expo-notifications`).
+This guide documents the setup of push notification credentials for HuntLane Mobile (`expo-notifications`).
 
 ## Overview
 
 Starting with Expo SDK 53, remote push notifications require a **Development Build** or **Production Build** (remote push functionality is removed from the shared Expo Go client APK). 
 
-The JobVault client code is already completely implemented:
+The HuntLane client code is already completely implemented:
 - Permission requests and Android notification channels (`mobile/src/lib/push-notifications.ts`)
 - Device token retrieval and registration (`POST /api/notifications/push-token`)
 - Foreground/background response listeners with deep linking to `/jobs/[id]` (`mobile/src/components/shared/push-notification-provider.tsx`)
@@ -22,9 +22,8 @@ Google shut down the legacy FCM HTTP API in June 2024. Expo uses the modern **FC
 
 ### Step 1: Firebase Project Setup
 1. Go to the [Firebase Console](https://console.firebase.google.com/).
-2. Create or select your JobVault Firebase project.
-3. Add an Android app with the package name:
-   `com.jobvault.mobile` (matches `android.package` in `mobile/app.json`).
+2. Create or select the Firebase project used by the mobile app.
+3. Add an Android app using the value of `expo.android.package` in `mobile/app.json`.
 
 ### Step 2: Generate Google Service Account Key (FCM v1)
 1. In Firebase Console, click the gear icon next to **Project Overview** > **Project settings**.
@@ -50,10 +49,9 @@ Google shut down the legacy FCM HTTP API in June 2024. Expo uses the modern **FC
 #### Option B: Local Android Build (`npx expo run:android`)
 1. Download `google-services.json` from Firebase Console (**Project settings** > **General** > **Your apps** > **google-services.json**).
 2. Place `google-services.json` in the `mobile/` directory (`mobile/google-services.json`).
-3. Ensure `mobile/app.json` has `android.googleServicesFile`:
+3. Add `googleServicesFile` to the existing `android` object in `mobile/app.json`:
    ```json
    "android": {
-     "package": "com.jobvault.mobile",
      "googleServicesFile": "./google-services.json"
    }
    ```
@@ -69,7 +67,7 @@ Push notifications on iOS require an Apple Developer Account (paid) and an APNs 
 1. Go to the [Apple Developer Portal](https://developer.apple.com/account/).
 2. Navigate to **Certificates, Identifiers & Profiles** > **Keys**.
 3. Click the **+** button to create a new key.
-4. Enter a Key Name (e.g. `JobVault Push Key`).
+4. Enter a Key Name (e.g. `HuntLane Push Key`).
 5. Check the box for **Apple Push Notifications service (APNs)**.
 6. Click **Continue**, then **Register**.
 7. Download the `.p8` key file. Note your **Key ID** and your Apple **Team ID**.
@@ -87,7 +85,7 @@ Push notifications on iOS require an Apple Developer Account (paid) and an APNs 
 4. Provide the downloaded `.p8` key file, Key ID, and Team ID when prompted (or let EAS generate one automatically using your Apple login).
 
 #### Via EAS Web Dashboard
-1. Go to [expo.dev](https://expo.dev) and select your JobVault project.
+1. Go to [expo.dev](https://expo.dev) and select the mobile app’s EAS project.
 2. Go to **Project Settings** > **Credentials** > **iOS**.
 3. Under **Push Notifications Key**, upload the `.p8` file and input the Key ID and Team ID.
 
@@ -111,4 +109,4 @@ Push notifications on iOS require an Apple Developer Account (paid) and an APNs 
    - Paste the `ExponentPushToken[...]`
    - Fill in Title (e.g. `Interview Scheduled`), Body, and Data payload (e.g. `{"jobId": "<job-uuid>"}`)
    - Click **Send a Notification**
-5. On the phone, tapping the notification will open JobVault and deep-link directly to that job.
+5. On the phone, tapping the notification will open HuntLane and deep-link directly to that job.

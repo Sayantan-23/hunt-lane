@@ -6,7 +6,7 @@ description: Use when resuming paused tasks — "resume t-0042", "unpark the aut
 
 # blink:resume
 
-Resume one or more paused tasks in job-vault's tracker (`.blink/`).
+Resume one or more paused tasks in HuntLane's tracker (`.blink/`).
 
 ## Resolve each argument
 

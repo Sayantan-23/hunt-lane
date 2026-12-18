@@ -49,7 +49,7 @@ describe('searchResultHref', () => {
     const res: SearchResult = {
       type: 'answer',
       id: 'ans-202',
-      title: 'Why JobVault?',
+      title: 'Why HuntLane?',
       subtitle: 'Culture',
       snippet: null,
     };

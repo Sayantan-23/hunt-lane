@@ -1,9 +1,9 @@
 {
-  "name": "jobvault-backend-express",
+  "name": "huntlane-backend-express",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "JobVault backend API — Express + Drizzle + PostgreSQL",
+  "description": "HuntLane backend API — Express + Drizzle + PostgreSQL",
   "engines": {
     "node": ">=20.0.0"
   },

@@ -12,7 +12,7 @@ Goal: a standalone **`/app/cover-letters` workspace** (list + generate + edit) w
 
 - **Every tracker-type product (Careerflow, Huntr, Jobscan, Teal) has both** a per-job entry point *and* a job-agnostic/dedicated surface; none relies on the job view alone.
 - **Paste-a-JD is the industry baseline**; a tracked job is a convenience picker, not a gate. Huntr's hard tracked-job requirement and Zety's old no-JD flow are both criticized. Teal materializes a pasted JD as a tracked job (rejected here — clutters a kanban-centric board with speculative jobs).
-- **A letters library is table stakes** in account-based tools. Huntr's no-autosave is universally flagged (JobVault already auto-saves — keep).
+- **A letters library is table stakes** in account-based tools. Huntr's no-autosave is universally flagged (HuntLane already auto-saves — keep).
 - **Careerflow** (closest analog: tracker + AI) is the model: "Application Materials → Cover Letter" workspace; pasted JD+title is the baseline path; tracked job is an optional one-click import; post-generation edit/regenerate + free-text instructions.
 - Common-but-not-universal: tone/length presets (Teal: short/medium/long + casual⇄formal; Careerflow: tone/length/language). **Deferred** — our existing `instructions` field covers steering for v1.
 

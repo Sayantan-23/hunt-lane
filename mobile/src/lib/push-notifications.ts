@@ -6,7 +6,7 @@ import { isRunningInExpoGo } from 'expo';
 
 import { apiClient } from './api-client';
 
-const PUSH_TOKEN_STORAGE_KEY = 'jobvault_push_token';
+const PUSH_TOKEN_STORAGE_KEY = 'huntlane_push_token';
 
 /**
  * Push notifications are not supported in Expo Go on Android since SDK 53.

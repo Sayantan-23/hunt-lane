@@ -83,7 +83,7 @@ export type NewGeneratedResumeRow = typeof generatedResumes.$inferInsert
 
 - [ ] **Step 3: Generate migration** — Run: `cd backend-express && npm run db:generate` → new `0005_*.sql` creating `generated_resumes` (FKs: user/persona cascade, job set-null). Inspect it.
 
-- [ ] **Step 4: Apply** (Postgres up on 5433) — Run: `DATABASE_URL=postgres://postgres:postgres@localhost:5433/jobvault npm run db:migrate` → applies `0005`.
+- [ ] **Step 4: Apply** (Postgres up on 5433) — Run: `DATABASE_URL=postgres://postgres:postgres@localhost:5433/huntlane npm run db:migrate` → applies `0005`.
 
 - [ ] **Step 5: Commit**
 
@@ -525,7 +525,7 @@ let personaId: string
 const C: ResumeContent = { basics: { name: 'A', links: [] }, summary: '', experience: [], projects: [], skills: [], education: [] }
 
 beforeAll(async () => {
-  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
   userId = (await getDb().insert(users).values({ name: 'R', email: EMAIL, passwordHash: 'h' }).returning())[0]!.id

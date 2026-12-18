@@ -19,7 +19,7 @@ export function SuccessView({ result, serverUrl, onDone }: Props) {
       </div>
       <div className="space-y-1.5">
         <h1 className="font-serif text-2xl leading-tight">
-          {result.isDuplicate ? 'Already in JobVault' : 'Saved to JobVault'}
+          {result.isDuplicate ? 'Already in HuntLane' : 'Saved to HuntLane'}
         </h1>
         <p className="text-sm text-muted-foreground">
           <span className="font-medium text-foreground">{result.title}</span>
@@ -28,7 +28,7 @@ export function SuccessView({ result, serverUrl, onDone }: Props) {
       </div>
       <div className="space-y-2">
         <Button onClick={open} className="w-full">
-          Open in JobVault <ExternalLinkIcon className="size-3.5" />
+          Open in HuntLane <ExternalLinkIcon className="size-3.5" />
         </Button>
         <Button variant="ghost" onClick={onDone} className="w-full">
           Done

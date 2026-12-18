@@ -10,7 +10,7 @@ const PUSH_TITLES: Record<NotificationType, string> = {
   GHOST_ALERT: 'Ghost alert',
   REMINDER: 'Reminder',
   STATUS_CHANGE: 'Status update',
-  GENERAL: 'JobVault',
+  GENERAL: 'HuntLane',
 }
 
 export interface CreateNotificationInput {

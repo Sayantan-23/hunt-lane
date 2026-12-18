@@ -156,7 +156,7 @@ describe('validateProfileContent', () => {
       c.projects = [
         {
           ...newProject(),
-          name: 'JobVault',
+          name: 'HuntLane',
           links: [{ ...newLink(), label: '', url: 'https://x.dev' }],
         },
       ];
@@ -172,7 +172,7 @@ describe('validateProfileContent', () => {
       c.projects = [
         {
           ...newProject(),
-          name: 'JobVault',
+          name: 'HuntLane',
           links: [{ ...newLink(), label: 'Repo', url: 'https://x.dev' }],
         },
       ];
@@ -222,7 +222,7 @@ describe('ensureProfileIds', () => {
     ];
     raw.projects = [
       {
-        name: 'JobVault',
+        name: 'HuntLane',
         technologies: [],
         bullets: [],
         links: [{ label: 'Repo', url: 'https://x.dev' }],
@@ -289,7 +289,7 @@ describe('reconcilePersonaWithProfile', () => {
     profile.projects = [
       {
         id: 'proj-master-1',
-        name: 'JobVault',
+        name: 'HuntLane',
         technologies: [],
         bullets: [],
         links: [],
@@ -338,7 +338,7 @@ describe('reconcilePersonaWithProfile', () => {
     draft.projects = [
       {
         id: undefined,
-        name: 'JobVault',
+        name: 'HuntLane',
         technologies: [],
         bullets: [],
         links: [],

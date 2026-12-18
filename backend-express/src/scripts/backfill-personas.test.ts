@@ -50,7 +50,7 @@ async function seedPersona(name: string, data: unknown): Promise<string> {
 }
 
 beforeAll(async () => {
-  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/jobvault'
+  if (!process.env['DATABASE_URL']) process.env['DATABASE_URL'] = 'postgres://postgres:postgres@localhost:5433/huntlane'
   process.env['CORS_ORIGINS'] = 'http://localhost:8080'
   process.env['JWT_SECRET'] = 'a'.repeat(32)
   const rows = await getDb().insert(users).values({ name: 'B', email: EMAIL, passwordHash: 'h' }).returning()

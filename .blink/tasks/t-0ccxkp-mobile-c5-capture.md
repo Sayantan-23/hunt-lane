@@ -5,13 +5,13 @@ status: done
 milestone: m-0cc02t
 owner: sayantan-23
 created: 2026-08-29T07:15:35Z
-updated: 2026-09-12T21:05:00Z
+updated: 2026-12-03T17:42:22Z
 estimate: M
 blocked_by: [t-0ccxkn]
 tags: [mobile, expo, capture]
 ---
 
-Spec §4.4. **The reason the app exists.** Share a URL from any app → JobVault
+Spec §4.4. **The reason the app exists.** Share a URL from any app → HuntLane
 opens with it prefilled and the scrape already running against the existing
 `POST /api/jobs/scrape`. **Zero new backend work.**
 

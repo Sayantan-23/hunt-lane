@@ -68,8 +68,8 @@ Folder skeleton is created in **Task 3**; subsequent tasks fill it in.
 - [ ] **Step 1: Create the project directory and enter it**
 
 ```bash
-mkdir -p /home/weloin/Projects/job-vault/backend-express
-cd /home/weloin/Projects/job-vault/backend-express
+mkdir -p /path/to/checkout/backend-express
+cd /path/to/checkout/backend-express
 ```
 
 - [ ] **Step 2: Create `package.json`**
@@ -78,11 +78,11 @@ Write `backend-express/package.json` with this exact content:
 
 ```json
 {
-  "name": "jobvault-backend-express",
+  "name": "huntlane-backend-express",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "JobVault backend API — Express + Drizzle + PostgreSQL",
+  "description": "HuntLane backend API — Express + Drizzle + PostgreSQL",
   "engines": {
     "node": ">=20.0.0"
   },
@@ -135,7 +135,7 @@ Write `backend-express/package.json` with this exact content:
 - [ ] **Step 3: Install dependencies**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm install
+cd /path/to/checkout/backend-express && npm install
 ```
 
 Expected: prints "added N packages" with no errors. A `node_modules/` and `package-lock.json` appear.
@@ -145,9 +145,9 @@ Expected: prints "added N packages" with no errors. A `node_modules/` and `packa
 Write `backend-express/README.md`:
 
 ```markdown
-# JobVault Backend (Express)
+# HuntLane Backend (Express)
 
-Node 20+ / Express 5 / Drizzle / PostgreSQL backend for JobVault.
+Node 20+ / Express 5 / Drizzle / PostgreSQL backend for HuntLane.
 
 ## Scripts
 
@@ -171,7 +171,7 @@ See:
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/package.json backend-express/package-lock.json backend-express/README.md && \
 git commit -m "chore(backend-express): initialize package.json and install dependencies"
 ```
@@ -203,7 +203,7 @@ Edit `backend-express/package.json`:
 Then re-install to update the lockfile:
 
 ```bash
-cd /home/weloin/Projects/job-vault/.worktrees/phase-0a-backend-scaffolding/backend-express && npm install
+cd /path/to/checkout/.worktrees/phase-0a-backend-scaffolding/backend-express && npm install
 ```
 
 Expected: lockfile updated; `@vitest/coverage-v8` resolves; `@types/node` downgrades cleanly.
@@ -335,7 +335,7 @@ export default defineConfig({
 - [ ] **Step 6: Verify configs are valid**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && \
+cd /path/to/checkout/backend-express && \
   npx tsc --noEmit && echo "tsc OK"
 ```
 
@@ -344,7 +344,7 @@ Expected: `tsc OK` (no error — there are no source files yet, so tsc has nothi
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault/.worktrees/phase-0a-backend-scaffolding && \
+cd /path/to/checkout/.worktrees/phase-0a-backend-scaffolding && \
 git add backend-express/tsconfig.json backend-express/.gitignore backend-express/.prettierrc backend-express/.eslintrc.cjs backend-express/vitest.config.ts backend-express/package.json backend-express/package-lock.json && \
 git commit -m "chore(backend-express): add TypeScript, ESLint, Prettier, Vitest configs and align deps"
 ```
@@ -359,21 +359,21 @@ git commit -m "chore(backend-express): add TypeScript, ESLint, Prettier, Vitest 
 - [ ] **Step 1: Create the folder structure**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && \
+cd /path/to/checkout/backend-express && \
 mkdir -p src/config src/db/schema src/middleware src/modules/health src/shared
 ```
 
 - [ ] **Step 2: Add `.gitkeep` to empty subfolders so git tracks them**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && \
+cd /path/to/checkout/backend-express && \
 touch src/config/.gitkeep src/db/schema/.gitkeep src/middleware/.gitkeep src/modules/health/.gitkeep src/shared/.gitkeep
 ```
 
 - [ ] **Step 3: Verify the tree**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && \
+cd /path/to/checkout/backend-express && \
 find src -type f -o -type d | sort
 ```
 
@@ -397,7 +397,7 @@ src/shared/.gitkeep
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src && \
 git commit -m "chore(backend-express): scaffold src folder structure"
 ```
@@ -463,7 +463,7 @@ describe('parseEnv', () => {
 - [ ] **Step 2: Run the test to verify it fails**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/config/env.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/config/env.test.ts
 ```
 
 Expected: FAIL — `Cannot find module './env.js'`
@@ -473,7 +473,7 @@ Expected: FAIL — `Cannot find module './env.js'`
 Delete the placeholder and write the file:
 
 ```bash
-rm /home/weloin/Projects/job-vault/backend-express/src/config/.gitkeep
+rm /path/to/checkout/backend-express/src/config/.gitkeep
 ```
 
 Write `backend-express/src/config/env.ts`. Note that `getEnv()` is **lazy** — it does not call `parseEnv(process.env)` at module-load time. This is critical so tests can import `parseEnv` and test it with explicit objects without the test process needing every env var set:
@@ -524,7 +524,7 @@ export function getEnv(): Env {
 - [ ] **Step 4: Run the test to verify it passes**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/config/env.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/config/env.test.ts
 ```
 
 Expected: PASS — 5 tests pass.
@@ -561,7 +561,7 @@ describe('getEnv', () => {
 
 Run:
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/config/env.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/config/env.test.ts
 ```
 
 Expected: PASS — 6 tests pass.
@@ -577,7 +577,7 @@ PORT=3000
 CORS_ORIGINS=http://localhost:8080
 
 # Database (compose into a single URL — used by Drizzle and pg)
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/jobvault
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/huntlane
 
 # JWT (at least 32 chars; generate with: openssl rand -hex 32)
 JWT_SECRET=replace-me-with-32-plus-character-random-string-please
@@ -604,7 +604,7 @@ LOG_LEVEL=info
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/config/env.ts backend-express/src/config/env.test.ts backend-express/.env.example && \
 git rm backend-express/src/config/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(backend-express): add Zod-validated environment with lazy getter"
@@ -655,7 +655,7 @@ export type Logger = typeof logger
 - [ ] **Step 2: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx tsc --noEmit
+cd /path/to/checkout/backend-express && npx tsc --noEmit
 ```
 
 Expected: no errors. (Logger isn't usable without env vars set yet — that's fine; it's only constructed when imported.)
@@ -663,7 +663,7 @@ Expected: no errors. (Logger isn't usable without env vars set yet — that's fi
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/shared/logger.ts && \
 git commit -m "feat(backend-express): add Pino logger with secret redaction"
 ```
@@ -722,7 +722,7 @@ describe('httpStatusForCode', () => {
 - [ ] **Step 2: Run the test to verify it fails**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/shared/errors.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/shared/errors.test.ts
 ```
 
 Expected: FAIL — `Cannot find module './errors.js'`
@@ -730,7 +730,7 @@ Expected: FAIL — `Cannot find module './errors.js'`
 - [ ] **Step 3: Implement `errors.ts`**
 
 ```bash
-rm /home/weloin/Projects/job-vault/backend-express/src/shared/.gitkeep
+rm /path/to/checkout/backend-express/src/shared/.gitkeep
 ```
 
 Write `backend-express/src/shared/errors.ts`:
@@ -775,7 +775,7 @@ export class AppError extends Error {
 - [ ] **Step 4: Run the errors test to verify it passes**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/shared/errors.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/shared/errors.test.ts
 ```
 
 Expected: PASS — 9 tests pass (2 + 7 from `it.each`).
@@ -832,7 +832,7 @@ describe('asyncHandler', () => {
 - [ ] **Step 6: Run the test to verify it fails**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/shared/async-handler.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/shared/async-handler.test.ts
 ```
 
 Expected: FAIL — module not found.
@@ -858,7 +858,7 @@ export const asyncHandler =
 - [ ] **Step 8: Run the test to verify it passes**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/shared/async-handler.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/shared/async-handler.test.ts
 ```
 
 Expected: PASS — 3 tests pass.
@@ -866,7 +866,7 @@ Expected: PASS — 3 tests pass.
 - [ ] **Step 9: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/shared/errors.ts backend-express/src/shared/errors.test.ts backend-express/src/shared/async-handler.ts backend-express/src/shared/async-handler.test.ts && \
 git rm backend-express/src/shared/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(backend-express): add AppError class and asyncHandler utility"
@@ -959,7 +959,7 @@ describe('notFoundHandler', () => {
 - [ ] **Step 2: Run the test to verify it fails**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/middleware/error.middleware.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/middleware/error.middleware.test.ts
 ```
 
 Expected: FAIL — module `./error.middleware.js` not found.
@@ -967,7 +967,7 @@ Expected: FAIL — module `./error.middleware.js` not found.
 - [ ] **Step 3: Implement the middleware**
 
 ```bash
-rm /home/weloin/Projects/job-vault/backend-express/src/middleware/.gitkeep
+rm /path/to/checkout/backend-express/src/middleware/.gitkeep
 ```
 
 Write `backend-express/src/middleware/error.middleware.ts`:
@@ -1024,7 +1024,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
 - [ ] **Step 4: Run the test to verify it passes**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/middleware/error.middleware.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/middleware/error.middleware.test.ts
 ```
 
 Expected: PASS — 4 tests pass.
@@ -1034,7 +1034,7 @@ Expected: PASS — 4 tests pass.
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/middleware/error.middleware.ts backend-express/src/middleware/error.middleware.test.ts && \
 git rm backend-express/src/middleware/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(backend-express): add error and notFound middleware with standard envelope"
@@ -1079,7 +1079,7 @@ export const requestLogger = pinoHttp({
 - [ ] **Step 2: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx tsc --noEmit
+cd /path/to/checkout/backend-express && npx tsc --noEmit
 ```
 
 Expected: no errors.
@@ -1087,7 +1087,7 @@ Expected: no errors.
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/middleware/logger.middleware.ts && \
 git commit -m "feat(backend-express): add pino-http request logger with request IDs"
 ```
@@ -1105,7 +1105,7 @@ git commit -m "feat(backend-express): add pino-http request logger with request 
 - [ ] **Step 1: Implement the empty schema barrel**
 
 ```bash
-rm /home/weloin/Projects/job-vault/backend-express/src/db/schema/.gitkeep
+rm /path/to/checkout/backend-express/src/db/schema/.gitkeep
 ```
 
 Write `backend-express/src/db/schema/index.ts`:
@@ -1183,7 +1183,7 @@ export default defineConfig({
 - [ ] **Step 4: Install `dotenv` (used only by drizzle-kit at the command line)**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm install --save-dev dotenv
+cd /path/to/checkout/backend-express && npm install --save-dev dotenv
 ```
 
 Expected: dotenv added to devDependencies.
@@ -1191,7 +1191,7 @@ Expected: dotenv added to devDependencies.
 - [ ] **Step 5: Verify everything still compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx tsc --noEmit
+cd /path/to/checkout/backend-express && npx tsc --noEmit
 ```
 
 Expected: no errors.
@@ -1199,7 +1199,7 @@ Expected: no errors.
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/db/client.ts backend-express/src/db/schema/index.ts backend-express/drizzle.config.ts backend-express/package.json backend-express/package-lock.json && \
 git rm backend-express/src/db/schema/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(backend-express): wire Drizzle client and Drizzle Kit config"
@@ -1331,7 +1331,7 @@ describe('CORS preflight', () => {
 - [ ] **Step 2: Run the test to verify it fails**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/modules/health/health.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/modules/health/health.test.ts
 ```
 
 Expected: FAIL — module `@/shared/api-router.js` not found (because Task 10's `app.ts` imports it).
@@ -1339,7 +1339,7 @@ Expected: FAIL — module `@/shared/api-router.js` not found (because Task 10's 
 - [ ] **Step 3: Implement the health router**
 
 ```bash
-rm /home/weloin/Projects/job-vault/backend-express/src/modules/health/.gitkeep
+rm /path/to/checkout/backend-express/src/modules/health/.gitkeep
 ```
 
 Write `backend-express/src/modules/health/health.router.ts`:
@@ -1379,7 +1379,7 @@ export { router as apiRouter }
 - [ ] **Step 5: Run the test to verify it passes**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npx vitest run src/modules/health/health.test.ts
+cd /path/to/checkout/backend-express && npx vitest run src/modules/health/health.test.ts
 ```
 
 Expected: PASS — 3 tests pass.
@@ -1387,7 +1387,7 @@ Expected: PASS — 3 tests pass.
 - [ ] **Step 6: Run the full test suite to confirm nothing regressed**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm test
+cd /path/to/checkout/backend-express && npm test
 ```
 
 Expected: PASS — all tests in all files pass.
@@ -1395,7 +1395,7 @@ Expected: PASS — all tests in all files pass.
 - [ ] **Step 7: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/app.ts backend-express/src/shared/api-router.ts backend-express/src/modules/health/health.router.ts backend-express/src/modules/health/health.test.ts && \
 git rm backend-express/src/modules/health/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(backend-express): add Express app factory and /api/health endpoint"
@@ -1462,7 +1462,7 @@ process.on('uncaughtException', (err) => {
 It was already added in Task 9 step 4 (devDependency). Move it to dependencies:
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && \
+cd /path/to/checkout/backend-express && \
   npm uninstall dotenv && npm install dotenv
 ```
 
@@ -1473,7 +1473,7 @@ Expected: `dotenv` now in `dependencies` (not `devDependencies`).
 Create a `.env` file (gitignored) so the server can boot. We need a real Postgres to be reachable — temporarily start the legacy backend's compose file:
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend && docker compose up -d postgres
+cd /path/to/checkout/backend && docker compose up -d postgres
 ```
 
 Wait until `docker compose ps` shows `(healthy)` for postgres.
@@ -1481,12 +1481,12 @@ Wait until `docker compose ps` shows `(healthy)` for postgres.
 Then create the env file:
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && \
+cd /path/to/checkout/backend-express && \
 cat > .env <<'EOF'
 NODE_ENV=development
 PORT=3000
 CORS_ORIGINS=http://localhost:8080
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/jobvault
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/huntlane
 JWT_SECRET=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 JWT_ACCESS_EXPIRY=15m
 JWT_REFRESH_EXPIRY=7d
@@ -1496,7 +1496,7 @@ EOF
 
 Boot:
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run dev
+cd /path/to/checkout/backend-express && npm run dev
 ```
 
 Expected: `backend-express started` log line, no errors. Server listening on 3000.
@@ -1513,13 +1513,13 @@ Expected (similar):
 
 Stop the dev server (Ctrl-C). Stop the legacy postgres:
 ```bash
-cd /home/weloin/Projects/job-vault/backend && docker compose down
+cd /path/to/checkout/backend && docker compose down
 ```
 
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/src/index.ts backend-express/package.json backend-express/package-lock.json && \
 git commit -m "feat(backend-express): add entry point with graceful shutdown"
 ```
@@ -1591,8 +1591,8 @@ CMD ["node", "dist/index.js"]
 - [ ] **Step 3: Verify the Dockerfile builds the production stage**
 
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && \
-docker build --target production -t jobvault-backend-express:test .
+cd /path/to/checkout/backend-express && \
+docker build --target production -t huntlane-backend-express:test .
 ```
 
 Expected: build completes successfully. (May take 2-3 minutes the first time.)
@@ -1600,7 +1600,7 @@ Expected: build completes successfully. (May take 2-3 minutes the first time.)
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add backend-express/Dockerfile backend-express/.dockerignore && \
 git commit -m "chore(backend-express): add multi-stage Dockerfile"
 ```
@@ -1614,7 +1614,7 @@ git commit -m "chore(backend-express): add multi-stage Dockerfile"
 
 - [ ] **Step 1: Write `docker-compose.yml`**
 
-Write `/home/weloin/Projects/job-vault/docker-compose.yml`:
+Write `/path/to/checkout/docker-compose.yml`:
 
 ```yaml
 services:
@@ -1623,13 +1623,13 @@ services:
     environment:
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
-      POSTGRES_DB: ${DB_NAME:-jobvault}
+      POSTGRES_DB: ${DB_NAME:-huntlane}
     ports:
       - "${DB_PORT_EXTERNAL:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - jobvault-network
+      - huntlane-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
@@ -1651,7 +1651,7 @@ services:
       NODE_ENV: development
       PORT: 3000
       CORS_ORIGINS: http://localhost:8080
-      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-jobvault}
+      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-huntlane}
       JWT_SECRET: ${JWT_SECRET:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
       JWT_ACCESS_EXPIRY: 15m
       JWT_REFRESH_EXPIRY: 7d
@@ -1661,21 +1661,21 @@ services:
       postgres:
         condition: service_healthy
     networks:
-      - jobvault-network
+      - huntlane-network
     restart: unless-stopped
 
 volumes:
   postgres_data:
 
 networks:
-  jobvault-network:
+  huntlane-network:
     driver: bridge
 ```
 
 - [ ] **Step 2: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add docker-compose.yml && \
 git commit -m "chore: add root docker-compose with postgres + backend-express"
 ```
@@ -1689,7 +1689,7 @@ git commit -m "chore: add root docker-compose with postgres + backend-express"
 - [ ] **Step 1: Bring the stack up**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 docker compose up -d --build
 ```
 
@@ -1698,7 +1698,7 @@ Expected: Both services start. `docker compose ps` shows `postgres` healthy and 
 - [ ] **Step 2: Watch logs briefly to confirm startup**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 docker compose logs --tail=50 backend-express
 ```
 
@@ -1736,7 +1736,7 @@ Expected: `x-request-id: my-trace-123` (request ID is honored when supplied).
 - [ ] **Step 6: Bring the stack down**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 docker compose down
 ```
 
@@ -1772,7 +1772,7 @@ Add a new section at the top of `progress.md` (just under the "Last Updated" lin
 - [ ] **Step 2: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add progress.md && \
 git commit -m "docs: mark Phase 0a (backend-express scaffolding) complete in progress.md"
 ```

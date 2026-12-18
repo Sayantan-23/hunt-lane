@@ -34,7 +34,7 @@ Every product surface shown on the landing MUST mirror the real UI. Source of tr
 
 ### Real-UI spec extract (from source, 2026-07-05)
 
-- **Extension popup**: 360px wide, `border-radius 14px`, warm off-white body. TopBar = 20px indigo rounded square w/ white glyph + "JobVault" serif wordmark + gear icon right, hairline bottom border. Body `p-5 space-y-4`: "Captured from" + pill badge (`bg-primary/10 text-primary` "LinkedIn"); three labeled fields (Title / Company / Location) — label `text-xs muted` above `h-10 rounded-lg border bg-field` input; full-width indigo button "Save to JobVault". Success view (no TopBar): centered 48px green-tinted circle w/ check, serif "Saved to JobVault", `title · Company` subtext, primary "Open in JobVault ↗" + ghost "Done".
+- **Extension popup**: 360px wide, `border-radius 14px`, warm off-white body. TopBar = 20px indigo rounded square w/ white glyph + "HuntLane" serif wordmark + gear icon right, hairline bottom border. Body `p-5 space-y-4`: "Captured from" + pill badge (`bg-primary/10 text-primary` "LinkedIn"); three labeled fields (Title / Company / Location) — label `text-xs muted` above `h-10 rounded-lg border bg-field` input; full-width indigo button "Save to HuntLane". Success view (no TopBar): centered 48px green-tinted circle w/ check, serif "Saved to HuntLane", `title · Company` subtext, primary "Open in HuntLane ↗" + ghost "Done".
 - **Persona card**: `rounded-lg border-hairline p-4`, name `font-medium` + count line `{N} roles · {M} skill groups` (numbers mono), pencil/trash icon buttons top-right, 2-line muted summary, full-width outline button "Generate résumé".
 - **Cover letter**: plain business letter — stacked contact block (name/email/phone as soft-break lines), gap, "Dear …," greeting, 3–4 paragraphs, "Sincerely," + name. No card-in-card, no rule lines. Screen: `text-sm leading-relaxed`, bold = font-semibold, links indigo underline.
 - **Résumé**: single-column ATS — centered bold name (22pt-scale), centered contact line joined by `|`, section titles bold with a 1pt accent bottom rule ("Professional Summary", "Experience", "Skills", "Education"), experience rows = bold company left / date right, role line, • bullets.
@@ -43,13 +43,13 @@ Every product surface shown on the landing MUST mirror the real UI. Source of tr
 
 ## Final section order (10)
 
-1. **Nav** — floating pill bar: logo chip (indigo square glyph + "JobVault" serif) left; FAQ / About / Contact / Login; "Start free" pill CTA right. One line, ≤72px.
+1. **Nav** — floating pill bar: logo chip (indigo square glyph + "HuntLane" serif) left; FAQ / About / Contact / Login; "Start free" pill CTA right. One line, ≤72px.
 2. **Hero** — split. Left: copy stack (≤4 elements): headline ≤2 lines serif w/ one italic accent word, ≤20-word subtext, "Start free" (primary, `/register`) + "Add to Chrome" (outline, `#extension`). Right: **the vault collage** — 5 faithful mini-surfaces at graded depth/slight rotation: board column (2 cards w/ GhostMeter), extension popup (compact), résumé sheet, cover letter sheet, **phone frame** (mobile app teaser, mini board inside, small mono "in development" tag). 2–3 floating mono stat badges (`float` keyframes). Load-time staggered rise. Fits 100dvh; `min-h-[100dvh]` never `h-screen`.
 3. **How it works** — slim band, three verb-noun terminals (Capture / Generate / Track) + one-liners. No rail line, no numbers-as-eyebrows; typographic only.
 4. **Capture** (`#extension`) — copy + faithful popup w/ a two-beat capture→success swap on reveal; source pills (LinkedIn / Indeed / Naukri / Greenhouse / + any site) forced one line.
 5. **Personas** — copy + real persona card left, evenly spaced doc list right (grid rows, equal gaps, hairline separators; no curved SVG).
 6. **Documents** — cover letter that looks like a letter + résumé that looks like a résumé, fanned; TAILORED stamp kept; refine beat kept (simplified); exports row (PDF / LaTeX / Overleaf).
-7. **Track (dark band — the one theme flip)** — gradient seams top+bottom; board w/ real dcards; freshness legend; watchline strip w/ larger type; giant ghost "JOBVAULT" wordmark texture at ~3% opacity behind.
+7. **Track (dark band — the one theme flip)** — gradient seams top+bottom; board w/ real dcards; freshness legend; watchline strip w/ larger type; giant ghost "HUNTLANE" wordmark texture at ~3% opacity behind.
 8. **Kinetic interstitial** — one full-width serif line ("Every application, *accounted for*." style), letter/word-staggered rise on reveal. Light canvas.
 9. **FAQ** — keep current 4 native `<details>` items, restyle to match (no changes to mechanism).
 10. **Closing + footer** — centered serif close ("Start the search that *stays warm*."), 2 CTAs (same labels as hero — no duplicate-intent variants); light-warm footer: giant ghost wordmark, link columns (Product / Pages / Contact), colophon. Plus a one-line honest mobile note ("iOS and Android app in development.") near the footer columns.

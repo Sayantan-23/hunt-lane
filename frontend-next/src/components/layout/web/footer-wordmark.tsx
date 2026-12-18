@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 
-// The giant ghost "JOBVAULT" wordmark that separates the closing CTA from the
+// The giant ghost "HUNTLANE" wordmark that separates the closing CTA from the
 // footer columns. Scroll-linked horizontal drift (~40px) via useScroll/useTransform
 // on this client leaf; transform-only so no-JS/`scripting:none` renders it fully
 // (never gated on opacity). `useReducedMotion` resolves it static.
@@ -19,7 +19,7 @@ export function FooterWordmark() {
   return (
     <div className="footer-wordmark" ref={ref} aria-hidden="true">
       <motion.span className="footer-wordmark-text" style={reduce ? {} : { x }}>
-        JOBVAULT
+        HUNTLANE
       </motion.span>
     </div>
   )

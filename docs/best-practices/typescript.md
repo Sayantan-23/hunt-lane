@@ -1,4 +1,4 @@
-# TypeScript Best Practices — JobVault
+# TypeScript Best Practices — HuntLane
 
 > Project-specific TypeScript conventions for `backend-express/` and `frontend-next/`.
 > All code in both apps is TypeScript. JavaScript files are not allowed in source.

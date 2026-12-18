@@ -1,4 +1,4 @@
-# Next.js (App Router) Best Practices — JobVault
+# Next.js (App Router) Best Practices — HuntLane
 
 > Project-specific Next.js 15 + React 19 conventions for `frontend-next/`.
 > Uses App Router exclusively. Pages Router is forbidden.
@@ -148,7 +148,7 @@ Next.js App Router has four cache layers. Be explicit about which you want.
 | Full Route Cache | On for static routes | Public pages with no per-user data |
 | Router Cache | On (client) | Always — automatic |
 
-**For authenticated, per-user data (most of JobVault), opt out:**
+**For authenticated, per-user data (most of HuntLane), opt out:**
 
 ```tsx
 const res = await fetch(url, {
@@ -195,7 +195,7 @@ Every page exports `metadata` (static) or `generateMetadata` (dynamic).
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Dashboard — JobVault',
+  title: 'Dashboard — HuntLane',
   description: 'Track your job applications.',
 }
 ```
@@ -208,7 +208,7 @@ Set defaults in `app/layout.tsx` with `metadataBase` and `title.template`.
 
 `src/middleware.ts` runs at the edge for every request matching the matcher.
 
-**JobVault auth middleware responsibilities:**
+**HuntLane auth middleware responsibilities:**
 1. Read `accessToken` cookie
 2. If missing → for `/app/*` routes, redirect to `/login`
 3. If present but expired → call `POST /api/auth/refresh`; on success, set new cookies and proceed; on failure, clear cookies and redirect
@@ -309,7 +309,7 @@ Always use `next/image`, never `<img>`. Provide `width`, `height`, and `alt`.
 ```tsx
 import Image from 'next/image'
 
-<Image src="/logo.svg" alt="JobVault" width={120} height={32} priority />
+<Image src="/logo.svg" alt="HuntLane" width={120} height={32} priority />
 ```
 
 Mark above-the-fold images with `priority`. Remote hosts must be allowlisted in `next.config.ts`:
@@ -322,7 +322,7 @@ images: { remotePatterns: [{ protocol: 'https', hostname: 'res.cloudinary.com' }
 
 ## 11. Server Actions (Sparingly)
 
-Server Actions are great for form submissions, but **for JobVault we mostly use the Express backend instead**. Use Server Actions only when:
+Server Actions are great for form submissions, but **for HuntLane we mostly use the Express backend instead**. Use Server Actions only when:
 - The action lives entirely server-side (no need for an Express endpoint)
 - You're forwarding form data to the Express backend with pre-processing
 

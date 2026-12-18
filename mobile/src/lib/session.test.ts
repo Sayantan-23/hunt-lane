@@ -5,7 +5,7 @@ beforeEach(() => {
   setSession({ status: 'loading' });
 });
 
-const USER = { id: 'u1', name: 'Ada', email: 'ada@jobvault.app' };
+const USER = { id: 'u1', name: 'Ada', email: 'ada@example.test' };
 
 describe('session store', () => {
   it('starts loading — the keychain read has not resolved yet', () => {

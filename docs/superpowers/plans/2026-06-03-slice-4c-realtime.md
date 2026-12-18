@@ -67,23 +67,23 @@ This plan references those identifiers verbatim with no hedging — they exist w
 
 - [ ] **Step 2: Install it so the lockfile updates.** socket.io ships its own TypeScript types, so no `@types/*` is needed. Run the install and confirm it completes — `package-lock.json` MUST change:
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm install socket.io@^4.8.1 && git status --short package-lock.json
+cd /path/to/checkout/backend-express && npm install socket.io@^4.8.1 && git status --short package-lock.json
 ```
 Expected: `node_modules/socket.io` exists and `git status` shows `package-lock.json` as modified. If the host `npm install` cannot run, install inside the container instead and copy the lockfile back out so both files are committed:
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose run --rm backend-express npm install socket.io@^4.8.1 && git -C backend-express status --short package-lock.json
+cd /path/to/checkout && docker compose run --rm backend-express npm install socket.io@^4.8.1 && git -C backend-express status --short package-lock.json
 ```
 Either path MUST end with `package-lock.json` actually modified before you commit.
 
 - [ ] **Step 3: Confirm it resolves.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && node -e "require.resolve('socket.io'); console.log('ok')"
+cd /path/to/checkout/backend-express && node -e "require.resolve('socket.io'); console.log('ok')"
 ```
 Expected: prints `ok`.
 
 - [ ] **Step 4: Commit `package.json` AND `package-lock.json` together.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && git add package.json package-lock.json && git commit -m "chore(backend-express): add socket.io dependency for real-time notifications"
+cd /path/to/checkout/backend-express && git add package.json package-lock.json && git commit -m "chore(backend-express): add socket.io dependency for real-time notifications"
 ```
 
 ---
@@ -125,7 +125,7 @@ describe('parseEnv ENABLE_REALTIME', () => {
 
 - [ ] **Step 2: Run it, expect FAIL.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run test -- src/config/env.test.ts
+cd /path/to/checkout/backend-express && npm run test -- src/config/env.test.ts
 ```
 Expected: fails — `ENABLE_REALTIME` is `undefined` (not `false`), and the `'true'`/`'1'` cases return `undefined`.
 
@@ -142,18 +142,18 @@ Expected: fails — `ENABLE_REALTIME` is `undefined` (not `false`), and the `'tr
 
 - [ ] **Step 4: Run it, expect PASS.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run test -- src/config/env.test.ts
+cd /path/to/checkout/backend-express && npm run test -- src/config/env.test.ts
 ```
 Expected: all four cases pass (notably `'false'` → `false`).
 
 - [ ] **Step 5: Typecheck.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run typecheck
+cd /path/to/checkout/backend-express && npm run typecheck
 ```
 
 - [ ] **Step 6: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && git add src/config/env.ts src/config/env.test.ts && git commit -m "feat(backend-express): add ENABLE_REALTIME env flag (safe string boolean, default off)"
+cd /path/to/checkout/backend-express && git add src/config/env.ts src/config/env.test.ts && git commit -m "feat(backend-express): add ENABLE_REALTIME env flag (safe string boolean, default off)"
 ```
 
 ---
@@ -260,7 +260,7 @@ describe('emitToUser', () => {
 
 - [ ] **Step 2: Run it, expect FAIL.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run test -- src/realtime/socket.test.ts
+cd /path/to/checkout/backend-express && npm run test -- src/realtime/socket.test.ts
 ```
 Expected: fails — `./socket.js` does not exist (module resolution error).
 
@@ -353,18 +353,18 @@ export function emitToUser(userId: string, event: string, payload: unknown): voi
 
 - [ ] **Step 4: Run it, expect PASS.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run test -- src/realtime/socket.test.ts
+cd /path/to/checkout/backend-express && npm run test -- src/realtime/socket.test.ts
 ```
 Expected: all cases pass. (If `socket.io` is not installed on the host, run inside the Docker stack: `docker compose exec backend-express npm run test -- src/realtime/socket.test.ts`.)
 
 - [ ] **Step 5: Typecheck + lint.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run typecheck && npm run lint
+cd /path/to/checkout/backend-express && npm run typecheck && npm run lint
 ```
 
 - [ ] **Step 6: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && git add src/realtime/socket.ts src/realtime/socket.test.ts && git commit -m "feat(backend-express): socket.io gateway with cookie-auth handshake and per-user emitToUser"
+cd /path/to/checkout/backend-express && git add src/realtime/socket.ts src/realtime/socket.test.ts && git commit -m "feat(backend-express): socket.io gateway with cookie-auth handshake and per-user emitToUser"
 ```
 
 ---
@@ -411,7 +411,7 @@ describe('notificationService.create emits over socket.io', () => {
 
 - [ ] **Step 2: Run it, expect FAIL.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run test -- src/modules/notifications/notification.service.test.ts
+cd /path/to/checkout/backend-express && npm run test -- src/modules/notifications/notification.service.test.ts
 ```
 Expected: fails — `create` does not call `emitToUser` yet.
 
@@ -429,18 +429,18 @@ return notification
 
 - [ ] **Step 4: Run it, expect PASS.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run test -- src/modules/notifications/notification.service.test.ts
+cd /path/to/checkout/backend-express && npm run test -- src/modules/notifications/notification.service.test.ts
 ```
 Expected: both new cases pass and the existing 4b cases stay green.
 
 - [ ] **Step 5: Typecheck + lint.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run typecheck && npm run lint
+cd /path/to/checkout/backend-express && npm run typecheck && npm run lint
 ```
 
 - [ ] **Step 6: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && git add src/modules/notifications/notification.service.ts src/modules/notifications/notification.service.test.ts && git commit -m "feat(backend-express): emit created notifications over socket.io to the owner"
+cd /path/to/checkout/backend-express && git add src/modules/notifications/notification.service.ts src/modules/notifications/notification.service.test.ts && git commit -m "feat(backend-express): emit created notifications over socket.io to the owner"
 ```
 
 ---
@@ -530,19 +530,19 @@ process.on('uncaughtException', (err) => {
 
 - [ ] **Step 2: Typecheck + lint.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run typecheck && npm run lint
+cd /path/to/checkout/backend-express && npm run typecheck && npm run lint
 ```
 Expected: both pass (the existing test suite does not import `index.ts`, so the suite is unaffected; verify with the next step).
 
 - [ ] **Step 3: Run the full backend suite (no regressions).**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run test
+cd /path/to/checkout/backend-express && npm run test
 ```
 Expected: all tests pass; no live socket and no live cron are opened (both gateways are off under test).
 
 - [ ] **Step 4: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && git add src/index.ts && git commit -m "feat(backend-express): attach socket.io to an explicit http.Server, preserve scheduler, order shutdown"
+cd /path/to/checkout/backend-express && git add src/index.ts && git commit -m "feat(backend-express): attach socket.io to an explicit http.Server, preserve scheduler, order shutdown"
 ```
 
 ---
@@ -560,7 +560,7 @@ cd /home/weloin/Projects/job-vault/backend-express && git add src/index.ts && gi
       NODE_ENV: development
       PORT: 3000
       CORS_ORIGINS: http://localhost:8080
-      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-jobvault}
+      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-huntlane}
       JWT_SECRET: ${JWT_SECRET:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
       JWT_ACCESS_EXPIRY: 15m
       JWT_REFRESH_EXPIRY: 7d
@@ -573,13 +573,13 @@ cd /home/weloin/Projects/job-vault/backend-express && git add src/index.ts && gi
 
 - [ ] **Step 2: Validate the compose file parses.**
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose config >/dev/null && echo "compose ok"
+cd /path/to/checkout && docker compose config >/dev/null && echo "compose ok"
 ```
 Expected: prints `compose ok` (no YAML errors).
 
 - [ ] **Step 3: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault && git add docker-compose.yml && git commit -m "chore: enable socket.io realtime in the backend-express service (ENABLE_REALTIME)"
+cd /path/to/checkout && git add docker-compose.yml && git commit -m "chore: enable socket.io realtime in the backend-express service (ENABLE_REALTIME)"
 ```
 
 ---
@@ -590,18 +590,18 @@ cd /home/weloin/Projects/job-vault && git add docker-compose.yml && git commit -
 
 - [ ] **Step 1: Recreate `.env` if missing** (gitignored; remaps the taken host ports). Keep both gateway flags on for dev:
 ```bash
-cd /home/weloin/Projects/job-vault && test -f .env || printf 'DB_PORT_EXTERNAL=5433\nBACKEND_PORT=3100\nFRONTEND_PORT=8080\nJWT_SECRET=devsecretdevsecretdevsecret12345\nENABLE_SCHEDULER=true\nENABLE_REALTIME=true\n' > .env
+cd /path/to/checkout && test -f .env || printf 'DB_PORT_EXTERNAL=5433\nBACKEND_PORT=3100\nFRONTEND_PORT=8080\nJWT_SECRET=devsecretdevsecretdevsecret12345\nENABLE_SCHEDULER=true\nENABLE_REALTIME=true\n' > .env
 ```
 *(If `.env` exists, ensure it includes `ENABLE_REALTIME=true`; add the line if absent. With no `.env` override, the compose default `${ENABLE_REALTIME:-true}` already runs the gateway.)*
 
 - [ ] **Step 2: Rebuild with renewed anon volumes** (required after a dependency change so `node_modules` is reinstalled):
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose up -d --build --force-recreate --renew-anon-volumes
+cd /path/to/checkout && docker compose up -d --build --force-recreate --renew-anon-volumes
 ```
 
 - [ ] **Step 3: Confirm the backend is up and `socket.io` resolves inside the container.**
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose logs --tail=40 backend-express && docker compose exec backend-express node -e "require.resolve('socket.io'); console.log('socket.io ok')"
+cd /path/to/checkout && docker compose logs --tail=40 backend-express && docker compose exec backend-express node -e "require.resolve('socket.io'); console.log('socket.io ok')"
 ```
 Expected: logs show `backend-express started`, `node-cron scheduler started` (4b), and `socket.io real-time gateway enabled`; the node command prints `socket.io ok`.
 
@@ -625,23 +625,23 @@ Expected: logs show `backend-express started`, `node-cron scheduler started` (4b
 
 - [ ] **Step 2: Install it so the lockfile updates** (socket.io-client ships its own types):
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm install socket.io-client@^4.8.1 && git status --short package-lock.json
+cd /path/to/checkout/frontend-next && npm install socket.io-client@^4.8.1 && git status --short package-lock.json
 ```
 Expected: `node_modules/socket.io-client` exists and `git status` shows `package-lock.json` modified. If the host install cannot run, install inside the container and confirm the lockfile changed:
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose run --rm frontend-next npm install socket.io-client@^4.8.1 && git -C frontend-next status --short package-lock.json
+cd /path/to/checkout && docker compose run --rm frontend-next npm install socket.io-client@^4.8.1 && git -C frontend-next status --short package-lock.json
 ```
 Either path MUST end with `package-lock.json` actually modified before committing.
 
 - [ ] **Step 3: Confirm it resolves.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && node -e "require.resolve('socket.io-client'); console.log('ok')"
+cd /path/to/checkout/frontend-next && node -e "require.resolve('socket.io-client'); console.log('ok')"
 ```
 Expected: prints `ok`.
 
 - [ ] **Step 4: Commit `package.json` AND `package-lock.json` together.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && git add package.json package-lock.json && git commit -m "chore(frontend-next): add socket.io-client dependency"
+cd /path/to/checkout/frontend-next && git add package.json package-lock.json && git commit -m "chore(frontend-next): add socket.io-client dependency"
 ```
 
 ---
@@ -703,7 +703,7 @@ describe('connectSocket / disconnectSocket', () => {
 
 - [ ] **Step 2: Run it, expect FAIL.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/lib/socket.test.ts
+cd /path/to/checkout/frontend-next && npm run test -- src/lib/socket.test.ts
 ```
 Expected: fails — `./socket` does not exist.
 
@@ -744,18 +744,18 @@ export function disconnectSocket(): void {
 
 - [ ] **Step 4: Run it, expect PASS.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/lib/socket.test.ts
+cd /path/to/checkout/frontend-next && npm run test -- src/lib/socket.test.ts
 ```
 Expected: all cases pass.
 
 - [ ] **Step 5: Typecheck + lint.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run typecheck && npm run lint
+cd /path/to/checkout/frontend-next && npm run typecheck && npm run lint
 ```
 
 - [ ] **Step 6: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && git add src/lib/socket.ts src/lib/socket.test.ts && git commit -m "feat(frontend-next): lazy same-origin socket.io-client singleton"
+cd /path/to/checkout/frontend-next && git add src/lib/socket.ts src/lib/socket.test.ts && git commit -m "feat(frontend-next): lazy same-origin socket.io-client singleton"
 ```
 
 ---
@@ -881,7 +881,7 @@ describe('RealtimeProvider', () => {
 
 - [ ] **Step 2: Run it, expect FAIL.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/components/shared/realtime-provider.test.tsx
+cd /path/to/checkout/frontend-next && npm run test -- src/components/shared/realtime-provider.test.tsx
 ```
 Expected: fails — `./realtime-provider` does not exist, so `connectSocket`/`disconnectSocket` are never called on mount/unmount and the cache is never mutated.
 
@@ -929,18 +929,18 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
 
 - [ ] **Step 4: Run it, expect PASS.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/components/shared/realtime-provider.test.tsx
+cd /path/to/checkout/frontend-next && npm run test -- src/components/shared/realtime-provider.test.tsx
 ```
 Expected: all three cases pass.
 
 - [ ] **Step 5: Typecheck + lint.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run typecheck && npm run lint
+cd /path/to/checkout/frontend-next && npm run typecheck && npm run lint
 ```
 
 - [ ] **Step 6: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && git add src/components/shared/realtime-provider.tsx src/components/shared/realtime-provider.test.tsx && git commit -m "feat(frontend-next): RealtimeProvider pushes socket notifications into the query cache"
+cd /path/to/checkout/frontend-next && git add src/components/shared/realtime-provider.tsx src/components/shared/realtime-provider.test.tsx && git commit -m "feat(frontend-next): RealtimeProvider pushes socket notifications into the query cache"
 ```
 
 ---
@@ -996,7 +996,7 @@ describe('AuthenticatedLayout', () => {
 
 - [ ] **Step 2: Run it, expect FAIL.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/app/app/layout.test.tsx
+cd /path/to/checkout/frontend-next && npm run test -- src/app/app/layout.test.tsx
 ```
 Expected: fails — the layout renders `AppShell` directly with no `RealtimeProvider`, so `connect` is never called (`expect(connect).toHaveBeenCalledTimes(1)` fails with 0).
 
@@ -1021,18 +1021,18 @@ export default function AuthenticatedLayout({ children }: { children: ReactNode 
 
 - [ ] **Step 4: Run it, expect PASS.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/app/app/layout.test.tsx
+cd /path/to/checkout/frontend-next && npm run test -- src/app/app/layout.test.tsx
 ```
 Expected: passes — shell + page render, and `connect` was called once (provider mounted).
 
 - [ ] **Step 5: Typecheck + lint.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run typecheck && npm run lint
+cd /path/to/checkout/frontend-next && npm run typecheck && npm run lint
 ```
 
 - [ ] **Step 6: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && git add src/app/app/layout.tsx src/app/app/layout.test.tsx && git commit -m "feat(frontend-next): mount RealtimeProvider in the authenticated app layout"
+cd /path/to/checkout/frontend-next && git add src/app/app/layout.tsx src/app/app/layout.test.tsx && git commit -m "feat(frontend-next): mount RealtimeProvider in the authenticated app layout"
 ```
 
 ---
@@ -1062,13 +1062,13 @@ cd /home/weloin/Projects/job-vault/frontend-next && git add src/app/app/layout.t
 
 - [ ] **Step 2: Verify the config typechecks + lints.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run typecheck && npm run lint
+cd /path/to/checkout/frontend-next && npm run typecheck && npm run lint
 ```
 Expected: both pass.
 
 - [ ] **Step 3: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && git add next.config.ts && git commit -m "feat(frontend-next): proxy /socket.io to the backend (WS upgrade or long-polling)"
+cd /path/to/checkout/frontend-next && git add next.config.ts && git commit -m "feat(frontend-next): proxy /socket.io to the backend (WS upgrade or long-polling)"
 ```
 
 ---
@@ -1095,7 +1095,7 @@ Add `notificationsQueryOptions` to the existing import from `@/hooks/use-notific
 
 - [ ] **Step 2: Run it, expect FAIL.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/hooks/use-notifications.test.tsx
+cd /path/to/checkout/frontend-next && npm run test -- src/hooks/use-notifications.test.tsx
 ```
 Expected: fails — `notificationsQueryOptions` is not exported and/or `staleTime` is still `0`.
 
@@ -1122,18 +1122,18 @@ Keep 4b's `useMarkNotificationRead` / `useMarkAllRead` mutations unchanged — W
 
 - [ ] **Step 4: Run it, expect PASS.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run test -- src/hooks/use-notifications.test.tsx
+cd /path/to/checkout/frontend-next && npm run test -- src/hooks/use-notifications.test.tsx
 ```
 Expected: the freshness case passes and the existing 4b cases stay green.
 
 - [ ] **Step 5: Typecheck + lint.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run typecheck && npm run lint
+cd /path/to/checkout/frontend-next && npm run typecheck && npm run lint
 ```
 
 - [ ] **Step 6: Commit.**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && git add src/hooks/use-notifications.ts src/hooks/use-notifications.test.tsx && git commit -m "refactor(frontend-next): calmer useNotifications staleTime now that socket push drives freshness"
+cd /path/to/checkout/frontend-next && git add src/hooks/use-notifications.ts src/hooks/use-notifications.test.tsx && git commit -m "refactor(frontend-next): calmer useNotifications staleTime now that socket push drives freshness"
 ```
 
 ---
@@ -1144,37 +1144,37 @@ cd /home/weloin/Projects/job-vault/frontend-next && git add src/hooks/use-notifi
 
 - [ ] **Step 1: Backend gates (sequential — do not run two vitest in one dir concurrently).**
 ```bash
-cd /home/weloin/Projects/job-vault/backend-express && npm run typecheck && npm run lint && npm run test
+cd /path/to/checkout/backend-express && npm run typecheck && npm run lint && npm run test
 ```
 Expected: all pass. (If `socket.io` is missing on the host, run the test step inside the container: `docker compose exec backend-express npm run test`.)
 
 - [ ] **Step 2: Frontend gates (typecheck + lint + test).**
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run typecheck && npm run lint && npm run test
+cd /path/to/checkout/frontend-next && npm run typecheck && npm run lint && npm run test
 ```
 Expected: all pass.
 
 - [ ] **Step 3: Frontend production build** (verify the rewrite config + provider compile under `next build`; run alone, not alongside another build/vitest):
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && docker build --target production ./
+cd /path/to/checkout/frontend-next && docker build --target production ./
 ```
 *(Per CLAUDE.md, prefer the Docker production build over a host `next build` because the running dev container owns a root-owned `.next` in the host mount.)*
 
 - [ ] **Step 4: Rebuild + restart the stack with realtime enabled** (ensures the new deps, the compose `ENABLE_REALTIME`, and the scheduler are live):
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose up -d --build --force-recreate --renew-anon-volumes && docker compose logs --tail=30 backend-express
+cd /path/to/checkout && docker compose up -d --build --force-recreate --renew-anon-volumes && docker compose logs --tail=30 backend-express
 ```
 Expected: `socket.io real-time gateway enabled` and `node-cron scheduler started` appear in the logs.
 
 - [ ] **Step 5: Reachability + negotiated-transport probe.** First confirm the `/socket.io` rewrite reaches the backend (a session payload starting with `0{"sid":...` proves the proxy works), then capture which transport the socket actually negotiates from BOTH ends — accepting **either** WS or long-polling as success (push works either way):
 ```bash
-cd /home/weloin/Projects/job-vault && curl -s "http://localhost:8080/socket.io/?EIO=4&transport=polling" | head -c 80; echo
+cd /path/to/checkout && curl -s "http://localhost:8080/socket.io/?EIO=4&transport=polling" | head -c 80; echo
 ```
 Expected: prints a socket.io handshake payload (`0{"sid":"...","upgrades":["websocket"],...}`). The `"upgrades":["websocket"]` field indicates the backend offers a WS upgrade; whether the Next proxy forwards it is reported by the client-side check below.
 
   Then run a tiny client probe inside the frontend container that connects through the same-origin proxy and reports the negotiated transport (do NOT call only the polling endpoint and declare success — report the actual transport):
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose exec frontend-next node -e "
+cd /path/to/checkout && docker compose exec frontend-next node -e "
 const { io } = require('socket.io-client');
 const jar = process.env.SMOKE_COOKIE || '';
 const s = io('http://frontend-next:8080', { path: '/socket.io', transports: ['websocket','polling'], extraHeaders: jar ? { cookie: jar } : {} });
@@ -1190,7 +1190,7 @@ Expected: the handshake is reachable; with a valid auth cookie the client logs `
   2. In one tab open DevTools → Network → WS and note the negotiated transport: Status `101 Switching Protocols` (WebSocket) **or** repeated `transport=polling` 200s (long-polling fallback). Record which.
   3. Trigger a notification for that user without touching the UI — either insert one directly, or let the reminder/ghost sweep fire. Direct insert via the DB:
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose exec postgres psql -U postgres -d jobvault -c "INSERT INTO notifications (user_id, message, type) SELECT id, 'Realtime smoke test', 'GENERAL' FROM users WHERE email = 'admin@weloin.com';"
+cd /path/to/checkout && docker compose exec postgres psql -U postgres -d huntlane -c "INSERT INTO notifications (user_id, message, type) SELECT id, 'Realtime smoke test', 'GENERAL' FROM users WHERE email = 'admin@weloin.com';"
 ```
   > NOTE: a raw `INSERT` exercises only the persistence path. To exercise the **emit seam** (`notificationService.create` → `emitToUser`) end-to-end, prefer letting the reminder sweep fire (create a reminder with `remindAt` in the past and wait for the 5-min cron) so the push originates from the service, not a manual row. The raw insert is a fallback when you cannot wait for the cron.
   4. Confirm the notification bell badge increments in **both** tabs within ~1s, with **no page refresh and no manual refetch** (the Network tab shows the `'notification'` WS frame or polling payload arriving, not a `GET /api/notifications`).
@@ -1198,5 +1198,5 @@ cd /home/weloin/Projects/job-vault && docker compose exec postgres psql -U postg
 
 - [ ] **Step 7: Record progress + commit the doc.** Update `progress.md` to mark Slice 4c complete (socket.io real-time notification delivery shipped; note the long-polling fallback and the production WS-upgrade-proxy follow-up), then commit only that doc change:
 ```bash
-cd /home/weloin/Projects/job-vault && git add progress.md && git commit -m "docs(progress): record Slice 4c socket.io real-time notification delivery"
+cd /path/to/checkout && git add progress.md && git commit -m "docs(progress): record Slice 4c socket.io real-time notification delivery"
 ```

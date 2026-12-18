@@ -43,13 +43,13 @@ export function MiniExtensionPopup({
           <span className="mini-popup-check">
             <Check aria-hidden="true" />
           </span>
-          <div className="mini-popup-done">Saved to JobVault</div>
+          <div className="mini-popup-done">Saved to HuntLane</div>
           <div className="mini-popup-sub">
             <span className="mini-popup-sub-title">Senior Product Manager</span>
             <span className="mini-popup-sub-co"> · Ramp</span>
           </div>
           <div className="mini-popup-actions">
-            <div className="mini-popup-btn">Open in JobVault ↗</div>
+            <div className="mini-popup-btn">Open in HuntLane ↗</div>
             <div className="mini-popup-btn mini-popup-btn--ghost">Done</div>
           </div>
         </div>
@@ -61,7 +61,7 @@ export function MiniExtensionPopup({
     <div className={rootClass}>
       <div className="mini-popup-bar">
         {BRAND_MARK}
-        <span className="mini-popup-brand">JobVault</span>
+        <span className="mini-popup-brand">HuntLane</span>
         <Settings className="mini-popup-gear" aria-hidden="true" />
       </div>
 
@@ -84,7 +84,7 @@ export function MiniExtensionPopup({
           <span className="mini-popup-v">San Francisco, CA · Hybrid</span>
         </div>
 
-        <div className="mini-popup-btn">Save to JobVault</div>
+        <div className="mini-popup-btn">Save to HuntLane</div>
       </div>
     </div>
   )

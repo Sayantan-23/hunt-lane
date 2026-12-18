@@ -100,7 +100,7 @@ describe('push-notifications', () => {
         platform: 'ios',
       });
       expect(SecureStore.setItemAsync).toHaveBeenCalledWith(
-        'jobvault_push_token',
+        'huntlane_push_token',
         'ExpoPushToken[test-token-123]'
       );
     });
@@ -127,7 +127,7 @@ describe('push-notifications', () => {
       expect(apiClient.delete).toHaveBeenCalledWith(
         `/api/push/devices/${encodeURIComponent('ExpoPushToken[test-token-123]')}`
       );
-      expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('jobvault_push_token');
+      expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith('huntlane_push_token');
     });
 
     it('does nothing if no token is stored', async () => {

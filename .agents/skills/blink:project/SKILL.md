@@ -6,7 +6,7 @@ description: Use when starting a new project, adopting an existing codebase into
 
 # Blink project
 
-job-vault tracks its work in `.blink/`. This skill is a thin
+HuntLane tracks its work in `.blink/`. This skill is a thin
 router: it detects state and loads exactly one reference page. Heavy procedure
 bodies live in `references/` and are loaded one at a time, only when routed to.
 

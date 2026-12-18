@@ -1,4 +1,4 @@
-# JobVault — App Rebuild (Express backend + Next.js app surface, minimalist-ui) — Design Spec
+# HuntLane — App Rebuild (Express backend + Next.js app surface, minimalist-ui) — Design Spec
 
 > **Date:** 2026-06-01
 > **Owner:** weloin-sayantan
@@ -10,7 +10,7 @@
 
 ## 1. Goal
 
-Build the **authenticated app** of JobVault in the new stack: a **Node/Express + Drizzle** backend (`backend-express/`) serving the existing API contracts, and a **Next.js 15 + shadcn/ui** frontend (`frontend-next/`) for the `/app/*` surface, rendered in a **fresh minimalist-ui design**.
+Build the **authenticated app** of HuntLane in the new stack: a **Node/Express + Drizzle** backend (`backend-express/`) serving the existing API contracts, and a **Next.js 15 + shadcn/ui** frontend (`frontend-next/`) for the `/app/*` surface, rendered in a **fresh minimalist-ui design**.
 
 This is a *frontend redesign + backend port done together, feature-by-feature*. The parent migration spec defines the overall architecture; this spec narrows scope to the app surface, fixes the design direction, and defines the build sequence.
 

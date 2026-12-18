@@ -1,8 +1,8 @@
-# JobVault
+# HuntLane
 
 **Keep the posting. Track the application. Know when to follow up.**
 
-JobVault is a self-hosted job application tracker and AI assistant for managing
+HuntLane is a self-hosted job application tracker and AI assistant for managing
 your own job search. Save job descriptions before they disappear, organize your
 applications in one workspace, and prepare tailored résumés and cover letters
 from a reusable profile.
@@ -106,10 +106,35 @@ With the example configuration:
 | Web app | [localhost:8080](http://localhost:8080) |
 | API health check | [localhost:3100/api/health](http://localhost:3100/api/health) |
 | AI configuration status | [localhost:3100/api/ai/status](http://localhost:3100/api/ai/status) |
-| PostgreSQL | `localhost:5433`, database `jobvault` |
+| PostgreSQL | `localhost:5433`, database `huntlane` |
 
 Open the web app and register an account. Run `make urls` to see the addresses
 for your configured ports.
+
+#### Move an existing local database to `huntlane`
+
+If your local Docker database uses a prior name, verify that the running
+PostgreSQL container's `POSTGRES_DB` points to it. Stop the backend and
+disconnect any database tools before copying it. Keep PostgreSQL running.
+
+```bash
+docker compose stop backend-express
+backup_dir=$(mktemp -d)
+docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -Fc -d "$POSTGRES_DB"' > "$backup_dir/pre-cutover.dump"
+docker compose exec -T postgres pg_restore --list < "$backup_dir/pre-cutover.dump"
+```
+
+Once the backup and archive listing succeed, create the new database:
+
+```bash
+docker compose exec -T postgres sh -c 'createdb -U "$POSTGRES_USER" --template="$POSTGRES_DB" huntlane'
+```
+
+Verify the tables and data in `huntlane`, then set
+`DB_NAME=huntlane` and change the database path in `DATABASE_URL` to
+`/huntlane` in the root `.env`. Start the stack with `docker compose up -d`
+and check it with `make doctor`. The original database contains the data up to
+the switch. Writes made afterward go to `huntlane`.
 
 ### 3. Explore with demo data (optional)
 
@@ -119,7 +144,7 @@ Once the backend is ready:
 make seed
 ```
 
-The example demo credentials are `demo@jobvault.app` / `demo1234`, configurable
+The example demo credentials are `demo@huntlane.test` / `demo1234`, configurable
 through `SEED_EMAIL` and `SEED_PASSWORD` in `.env`.
 
 **Seeding resets the configured demo account's password and replaces its jobs,
@@ -143,6 +168,7 @@ See [`.env.example`](.env.example) for the full configuration and defaults.
 | Variable | Purpose |
 | --- | --- |
 | `FRONTEND_PORT` / `BACKEND_PORT` | Exposed web and API ports; examples use `8080` / `3100` |
+| `SUPPORT_EMAIL` | Optional email address shown on the web contact page |
 | `DB_PORT_EXTERNAL` | Host PostgreSQL port; example uses `5433` |
 | `DB_USER` / `DB_PASSWORD` / `DB_NAME` | PostgreSQL credentials and database name |
 | `DATABASE_URL` | Database connection for backend tools running on the host; Compose supplies the internal connection |
@@ -210,7 +236,7 @@ npm run build
 
 In Chrome, open `chrome://extensions`, enable **Developer mode**, select
 **Load unpacked**, and choose `extension/dist` from this repository. Open the
-extension, select **Connect with JobVault**, then use **Save to JobVault** on a
+extension, select **Connect with HuntLane**, then use **Save to HuntLane** on a
 job posting. The default web app address is `http://localhost:8080`; change it in
 the extension settings if needed.
 
@@ -221,7 +247,7 @@ pinning, and release limitations. Chrome Web Store packaging is deferred.
 ## Project structure
 
 ```text
-job-vault/
+./
 ├── backend-express/    Express API, database schema, migrations, and tests
 ├── frontend-next/     Next.js web application and client-side PDF generation
 ├── extension/         Chrome extension source and build configuration

@@ -10,12 +10,12 @@ import { EXTRACT, SCAN_FIELDS, INSERT_ANSWER } from '@/lib/messages'
 // duplicate listeners if the script is injected more than once.
 declare global {
   interface Window {
-    __jobvaultListenerAttached?: boolean
+    __huntlaneListenerAttached?: boolean
   }
 }
 
-if (!window.__jobvaultListenerAttached) {
-  window.__jobvaultListenerAttached = true
+if (!window.__huntlaneListenerAttached) {
+  window.__huntlaneListenerAttached = true
   chrome.runtime.onMessage.addListener(
     (message: { type?: string; fieldId?: string; text?: string }, _sender, sendResponse) => {
       if (message.type === EXTRACT) {

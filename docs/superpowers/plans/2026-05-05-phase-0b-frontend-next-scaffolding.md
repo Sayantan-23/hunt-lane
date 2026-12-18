@@ -97,7 +97,7 @@ Folder skeleton is created in **Task 3**; subsequent tasks fill it in.
 - [ ] **Step 1: Create the project directory**
 
 ```bash
-mkdir -p /home/weloin/Projects/job-vault/frontend-next
+mkdir -p /path/to/checkout/frontend-next
 ```
 
 - [ ] **Step 2: Create `package.json`**
@@ -106,10 +106,10 @@ Write `frontend-next/package.json` with this exact content:
 
 ```json
 {
-  "name": "jobvault-frontend-next",
+  "name": "huntlane-frontend-next",
   "version": "1.0.0",
   "private": true,
-  "description": "JobVault frontend — Next.js 15 (App Router) + React 19 + TanStack Query",
+  "description": "HuntLane frontend — Next.js 15 (App Router) + React 19 + TanStack Query",
   "engines": {
     "node": ">=20.0.0"
   },
@@ -162,7 +162,7 @@ Write `frontend-next/package.json` with this exact content:
 - [ ] **Step 3: Install dependencies**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm install
+cd /path/to/checkout/frontend-next && npm install
 ```
 
 Expected: prints "added N packages" with no errors. A `node_modules/` and `package-lock.json` appear. Peer-dep warnings for React 19 from minor libs are acceptable; outright `ERR!` is not.
@@ -172,9 +172,9 @@ Expected: prints "added N packages" with no errors. A `node_modules/` and `packa
 Write `frontend-next/README.md`:
 
 ```markdown
-# JobVault Frontend (Next.js)
+# HuntLane Frontend (Next.js)
 
-Node 20+ / Next.js 15 (App Router) / React 19 / TanStack Query / Tailwind v4 frontend for JobVault.
+Node 20+ / Next.js 15 (App Router) / React 19 / TanStack Query / Tailwind v4 frontend for HuntLane.
 
 ## Scripts
 
@@ -196,7 +196,7 @@ See:
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/package.json frontend-next/package-lock.json frontend-next/README.md && \
 git commit -m "chore(frontend-next): initialize package.json and install dependencies"
 ```
@@ -388,7 +388,7 @@ import '@testing-library/jest-dom/vitest'
 - [ ] **Step 8: Verify configs are valid**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit && echo "tsc OK"
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit && echo "tsc OK"
 ```
 
 Expected: `tsc OK` (no source files yet — tsc has nothing to complain about).
@@ -396,7 +396,7 @@ Expected: `tsc OK` (no source files yet — tsc has nothing to complain about).
 - [ ] **Step 9: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/tsconfig.json frontend-next/.gitignore frontend-next/.prettierrc frontend-next/eslint.config.mjs frontend-next/next.config.ts frontend-next/vitest.config.ts frontend-next/vitest.setup.ts && \
 git commit -m "chore(frontend-next): add TypeScript, ESLint, Prettier, Next, Vitest configs"
 ```
@@ -411,7 +411,7 @@ git commit -m "chore(frontend-next): add TypeScript, ESLint, Prettier, Next, Vit
 - [ ] **Step 1: Create the folder structure**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && \
+cd /path/to/checkout/frontend-next && \
 mkdir -p \
   src/app \
   src/components/layout/web \
@@ -430,7 +430,7 @@ mkdir -p \
 - [ ] **Step 2: Add `.gitkeep` to empty subfolders so git tracks them**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && \
+cd /path/to/checkout/frontend-next && \
 touch \
   src/components/layout/web/.gitkeep \
   src/components/layout/auth/.gitkeep \
@@ -448,7 +448,7 @@ touch \
 - [ ] **Step 3: Verify the tree**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && find src -type d | sort
+cd /path/to/checkout/frontend-next && find src -type d | sort
 ```
 
 Expected: `src`, `src/app`, `src/components`, `src/components/layout`, `src/components/layout/{app,auth,web}`, `src/components/shared`, `src/components/ui`, `src/hooks`, `src/lib`, `src/schemas`, `src/styles`, `src/styles/app`, `src/styles/web`, `src/types`.
@@ -456,7 +456,7 @@ Expected: `src`, `src/app`, `src/components`, `src/components/layout`, `src/comp
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src && \
 git commit -m "chore(frontend-next): scaffold src folder structure"
 ```
@@ -538,7 +538,7 @@ body {
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/postcss.config.mjs frontend-next/src/styles/globals.css && \
 git commit -m "feat(frontend-next): wire Tailwind v4 + PostCSS with theme bridge"
 ```
@@ -558,7 +558,7 @@ These two files declare the same set of CSS variable names but with **different 
 - [ ] **Step 1: Create the web theme**
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/styles/web/.gitkeep
+rm /path/to/checkout/frontend-next/src/styles/web/.gitkeep
 ```
 
 Write `frontend-next/src/styles/web/theme.css` (warm, glassmorphism-ready public-page palette):
@@ -591,7 +591,7 @@ Write `frontend-next/src/styles/web/theme.css` (warm, glassmorphism-ready public
 - [ ] **Step 2: Create the app theme**
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/styles/app/.gitkeep
+rm /path/to/checkout/frontend-next/src/styles/app/.gitkeep
 ```
 
 Write `frontend-next/src/styles/app/theme.css` (denser, cooler authenticated-app palette — visibly different from web):
@@ -624,7 +624,7 @@ Write `frontend-next/src/styles/app/theme.css` (denser, cooler authenticated-app
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/styles/web/theme.css frontend-next/src/styles/app/theme.css && \
 git rm frontend-next/src/styles/web/.gitkeep frontend-next/src/styles/app/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(frontend-next): add scoped theme files for web and app"
@@ -676,7 +676,7 @@ describe('parseEnv', () => {
 - [ ] **Step 2: Run the test to verify it fails**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx vitest run src/lib/env.test.ts
+cd /path/to/checkout/frontend-next && npx vitest run src/lib/env.test.ts
 ```
 
 Expected: FAIL — `Cannot find module './env'`.
@@ -715,7 +715,7 @@ export function getEnv(): Env {
 - [ ] **Step 4: Run the test to verify it passes**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx vitest run src/lib/env.test.ts
+cd /path/to/checkout/frontend-next && npx vitest run src/lib/env.test.ts
 ```
 
 Expected: PASS — 3 tests pass.
@@ -734,7 +734,7 @@ NODE_ENV=development
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/lib/env.ts frontend-next/src/lib/env.test.ts frontend-next/.env.example && \
 git commit -m "feat(frontend-next): add Zod-validated env with lazy getter"
 ```
@@ -776,7 +776,7 @@ describe('cn', () => {
 - [ ] **Step 2: Implement `utils.ts`**
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/lib/.gitkeep
+rm /path/to/checkout/frontend-next/src/lib/.gitkeep
 ```
 
 Write `frontend-next/src/lib/utils.ts`:
@@ -949,7 +949,7 @@ export const apiClient = {
 - [ ] **Step 5: Run the tests**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx vitest run src/lib/utils.test.ts src/lib/api-client.test.ts
+cd /path/to/checkout/frontend-next && npx vitest run src/lib/utils.test.ts src/lib/api-client.test.ts
 ```
 
 Expected: PASS — 7 tests pass (3 cn + 4 api-client).
@@ -957,7 +957,7 @@ Expected: PASS — 7 tests pass (3 cn + 4 api-client).
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/lib/utils.ts frontend-next/src/lib/utils.test.ts frontend-next/src/lib/api-client.ts frontend-next/src/lib/api-client.test.ts && \
 git rm frontend-next/src/lib/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(frontend-next): add cn helper and browser API client"
@@ -1048,7 +1048,7 @@ export const apiServer = {
 - [ ] **Step 2: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit
 ```
 
 Expected: no errors.
@@ -1056,7 +1056,7 @@ Expected: no errors.
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/lib/api-server.ts && \
 git commit -m "feat(frontend-next): add Server Component API client with cookie forwarding"
 ```
@@ -1095,7 +1095,7 @@ export function makeQueryClient(): QueryClient {
 Per Next 15's recommended pattern, the `QueryClient` is created once per browser tab via a `useState` initializer. Server-side renders use a fresh client.
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/components/shared/.gitkeep
+rm /path/to/checkout/frontend-next/src/components/shared/.gitkeep
 ```
 
 Write `frontend-next/src/components/shared/providers.tsx`:
@@ -1116,7 +1116,7 @@ export function Providers({ children }: { children: ReactNode }) {
 - [ ] **Step 3: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit
 ```
 
 Expected: no errors.
@@ -1124,7 +1124,7 @@ Expected: no errors.
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/lib/query-client.ts frontend-next/src/components/shared/providers.tsx && \
 git rm frontend-next/src/components/shared/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(frontend-next): add TanStack Query client and Providers wrapper"
@@ -1172,7 +1172,7 @@ Write `frontend-next/components.json`:
 - [ ] **Step 2: Implement the Button primitive**
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/components/ui/.gitkeep
+rm /path/to/checkout/frontend-next/src/components/ui/.gitkeep
 ```
 
 Write `frontend-next/src/components/ui/button.tsx`:
@@ -1222,7 +1222,7 @@ export { buttonVariants }
 - [ ] **Step 3: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit
 ```
 
 Expected: no errors.
@@ -1230,7 +1230,7 @@ Expected: no errors.
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/components.json frontend-next/src/components/ui/button.tsx && \
 git rm frontend-next/src/components/ui/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(frontend-next): add shadcn config and Button primitive"
@@ -1258,7 +1258,7 @@ import { Providers } from '@/components/shared/providers'
 import '@/styles/globals.css'
 
 export const metadata: Metadata = {
-  title: { default: 'JobVault', template: '%s — JobVault' },
+  title: { default: 'HuntLane', template: '%s — HuntLane' },
   description: 'Ghost-proof job application tracker.',
   metadataBase: new URL('http://localhost:8080'),
 }
@@ -1281,12 +1281,12 @@ Write `frontend-next/src/app/page.tsx`:
 ```tsx
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'JobVault' }
+export const metadata: Metadata = { title: 'HuntLane' }
 
 export default function LandingPage() {
   return (
     <main style={{ padding: '2rem', fontFamily: 'system-ui' }}>
-      <h1 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>JobVault</h1>
+      <h1 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>HuntLane</h1>
       <p>Landing page placeholder. Public pages live under /about, /faq, /contact, /privacy, /terms.</p>
     </main>
   )
@@ -1344,7 +1344,7 @@ export default function GlobalError({
 - [ ] **Step 5: Verify it compiles and Next can build the app**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx next build 2>&1 | tail -40
+cd /path/to/checkout/frontend-next && npx next build 2>&1 | tail -40
 ```
 
 Expected: build completes; `/` route is listed as a static page. Warnings about missing route groups are fine — those land in Tasks 12–14.
@@ -1352,7 +1352,7 @@ Expected: build completes; `/` route is listed as a static page. Warnings about 
 - [ ] **Step 6: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/app/layout.tsx frontend-next/src/app/page.tsx frontend-next/src/app/not-found.tsx frontend-next/src/app/global-error.tsx && \
 git commit -m "feat(frontend-next): add root layout, landing placeholder, error boundaries"
 ```
@@ -1376,7 +1376,7 @@ The `(web)` layout sets `data-theme-scope="web"`, imports `styles/web/theme.css`
 - [ ] **Step 1: Implement `WebShell`**
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/components/layout/web/.gitkeep
+rm /path/to/checkout/frontend-next/src/components/layout/web/.gitkeep
 ```
 
 Write `frontend-next/src/components/layout/web/web-shell.tsx`:
@@ -1389,13 +1389,13 @@ export function WebShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       <header className="border-b">
         <div className="mx-auto max-w-5xl px-6 py-4 text-sm font-medium">
-          JobVault — Public Pages
+          HuntLane — Public Pages
         </div>
       </header>
       <main className="flex-1">{children}</main>
       <footer className="border-t">
         <div className="mx-auto max-w-5xl px-6 py-4 text-xs text-muted-foreground">
-          © JobVault
+          © HuntLane
         </div>
       </footer>
     </div>
@@ -1476,7 +1476,7 @@ export default function TermsPage() {
 - [ ] **Step 4: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit
 ```
 
 Expected: no errors.
@@ -1484,7 +1484,7 @@ Expected: no errors.
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/components/layout/web/web-shell.tsx frontend-next/src/app/\(web\) && \
 git rm frontend-next/src/components/layout/web/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(frontend-next): add (web) route group with WebShell and 5 placeholder pages"
@@ -1507,7 +1507,7 @@ Per spec section 7: "Auth pages import `styles/app/theme.css` (share tokens with
 - [ ] **Step 1: Implement `AuthShell`**
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/components/layout/auth/.gitkeep
+rm /path/to/checkout/frontend-next/src/components/layout/auth/.gitkeep
 ```
 
 Write `frontend-next/src/components/layout/auth/auth-shell.tsx`:
@@ -1598,7 +1598,7 @@ export default function GoogleCallbackPage() {
 - [ ] **Step 4: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit
 ```
 
 Expected: no errors.
@@ -1606,7 +1606,7 @@ Expected: no errors.
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/components/layout/auth/auth-shell.tsx frontend-next/src/app/\(auth\) && \
 git rm frontend-next/src/components/layout/auth/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(frontend-next): add (auth) route group with AuthShell and stubs"
@@ -1627,7 +1627,7 @@ Authenticated app surface. Empty shell (header + sidebar markup, no real navigat
 - [ ] **Step 1: Implement `AppShell`**
 
 ```bash
-rm /home/weloin/Projects/job-vault/frontend-next/src/components/layout/app/.gitkeep
+rm /path/to/checkout/frontend-next/src/components/layout/app/.gitkeep
 ```
 
 Write `frontend-next/src/components/layout/app/app-shell.tsx`:
@@ -1639,7 +1639,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex bg-background text-foreground">
       <aside className="w-56 border-r p-4 text-sm">
-        <div className="font-semibold mb-4">JobVault</div>
+        <div className="font-semibold mb-4">HuntLane</div>
         <nav className="text-muted-foreground">Sidebar (Phase 1)</nav>
       </aside>
       <div className="flex-1 flex flex-col">
@@ -1691,7 +1691,7 @@ export default function DashboardPage() {
 - [ ] **Step 4: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit
 ```
 
 Expected: no errors.
@@ -1699,7 +1699,7 @@ Expected: no errors.
 - [ ] **Step 5: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/components/layout/app/app-shell.tsx frontend-next/src/app/app && \
 git rm frontend-next/src/components/layout/app/.gitkeep 2>/dev/null || true && \
 git commit -m "feat(frontend-next): add app/ route group with AppShell and dashboard stub"
@@ -1738,7 +1738,7 @@ export const config = {
 - [ ] **Step 2: Verify it compiles**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npx tsc -p tsconfig.json --noEmit
+cd /path/to/checkout/frontend-next && npx tsc -p tsconfig.json --noEmit
 ```
 
 Expected: no errors.
@@ -1746,7 +1746,7 @@ Expected: no errors.
 - [ ] **Step 3: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/middleware.ts && \
 git commit -m "feat(frontend-next): add placeholder auth middleware (Phase 1 fills logic)"
 ```
@@ -1784,7 +1784,7 @@ describe('Providers', () => {
 - [ ] **Step 2: Run the full test suite**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm test
+cd /path/to/checkout/frontend-next && npm test
 ```
 
 Expected: PASS — env tests (3), utils tests (3), api-client tests (4), providers test (1) — total ≥ 11. If any test reports a missing import, fix the path before continuing.
@@ -1792,7 +1792,7 @@ Expected: PASS — env tests (3), utils tests (3), api-client tests (4), provide
 - [ ] **Step 3: Run typecheck and lint to catch regressions**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run typecheck && npm run lint
+cd /path/to/checkout/frontend-next && npm run typecheck && npm run lint
 ```
 
 Expected: no errors.
@@ -1800,7 +1800,7 @@ Expected: no errors.
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/src/components/shared/providers.test.tsx && \
 git commit -m "feat(frontend-next): add Providers component test and confirm suite is green"
 ```
@@ -1878,8 +1878,8 @@ CMD ["node", "server.js"]
 - [ ] **Step 3: Verify the Dockerfile builds the production stage**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && \
-docker build --target production -t jobvault-frontend-next:test .
+cd /path/to/checkout/frontend-next && \
+docker build --target production -t huntlane-frontend-next:test .
 ```
 
 Expected: build completes successfully. (May take 3-5 minutes the first time. Production build runs `next build` which type-checks and lints; if either fails, fix it in source — don't relax the build.)
@@ -1887,7 +1887,7 @@ Expected: build completes successfully. (May take 3-5 minutes the first time. Pr
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add frontend-next/Dockerfile frontend-next/.dockerignore && \
 git commit -m "chore(frontend-next): add multi-stage Dockerfile"
 ```
@@ -1897,21 +1897,21 @@ git commit -m "chore(frontend-next): add multi-stage Dockerfile"
 ## Task 18: Extend root `docker-compose.yml` with `frontend-next` service
 
 **Files:**
-- Modify: `/home/weloin/Projects/job-vault/docker-compose.yml`
+- Modify: `/path/to/checkout/docker-compose.yml`
 
 The existing root compose (added by Phase 0a) starts `postgres` + `backend-express`. Add a `frontend-next` service that depends on `backend-express`, runs the development stage, and exposes port 8080. Read the existing file first; preserve its services and indentation.
 
 - [ ] **Step 1: Read the existing compose file**
 
 ```bash
-cat /home/weloin/Projects/job-vault/docker-compose.yml
+cat /path/to/checkout/docker-compose.yml
 ```
 
-Expected: contains `services:` with `postgres` and `backend-express`, plus a `volumes:` and `networks:` section. Note the network name (likely `jobvault-network`) — the new service must join it.
+Expected: contains `services:` with `postgres` and `backend-express`, plus a `volumes:` and `networks:` section. Note the network name (likely `huntlane-network`) — the new service must join it.
 
 - [ ] **Step 2: Add the `frontend-next` service**
 
-Replace the entire file. Write `/home/weloin/Projects/job-vault/docker-compose.yml`:
+Replace the entire file. Write `/path/to/checkout/docker-compose.yml`:
 
 ```yaml
 services:
@@ -1920,13 +1920,13 @@ services:
     environment:
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
-      POSTGRES_DB: ${DB_NAME:-jobvault}
+      POSTGRES_DB: ${DB_NAME:-huntlane}
     ports:
       - "${DB_PORT_EXTERNAL:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - jobvault-network
+      - huntlane-network
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
@@ -1948,7 +1948,7 @@ services:
       NODE_ENV: development
       PORT: 3000
       CORS_ORIGINS: http://localhost:8080
-      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-jobvault}
+      DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-huntlane}
       JWT_SECRET: ${JWT_SECRET:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}
       JWT_ACCESS_EXPIRY: 15m
       JWT_REFRESH_EXPIRY: 7d
@@ -1958,7 +1958,7 @@ services:
       postgres:
         condition: service_healthy
     networks:
-      - jobvault-network
+      - huntlane-network
     restart: unless-stopped
 
   frontend-next:
@@ -1979,14 +1979,14 @@ services:
     depends_on:
       - backend-express
     networks:
-      - jobvault-network
+      - huntlane-network
     restart: unless-stopped
 
 volumes:
   postgres_data:
 
 networks:
-  jobvault-network:
+  huntlane-network:
     driver: bridge
 ```
 
@@ -1995,7 +1995,7 @@ networks:
 - [ ] **Step 3: Validate the compose file syntax**
 
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose config >/dev/null && echo "compose OK"
+cd /path/to/checkout && docker compose config >/dev/null && echo "compose OK"
 ```
 
 Expected: `compose OK`.
@@ -2003,7 +2003,7 @@ Expected: `compose OK`.
 - [ ] **Step 4: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add docker-compose.yml && \
 git commit -m "chore: add frontend-next service to root docker-compose"
 ```
@@ -2019,7 +2019,7 @@ Confirm the app boots outside Docker before running the full Compose stack. This
 - [ ] **Step 1: Create a `.env.local` so the env layer doesn't fail**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && \
+cd /path/to/checkout/frontend-next && \
 cat > .env.local <<'EOF'
 NEXT_PUBLIC_API_BASE=http://localhost:3000
 NODE_ENV=development
@@ -2029,7 +2029,7 @@ EOF
 - [ ] **Step 2: Boot Next**
 
 ```bash
-cd /home/weloin/Projects/job-vault/frontend-next && npm run dev
+cd /path/to/checkout/frontend-next && npm run dev
 ```
 
 Expected: console shows `Ready on http://localhost:8080` (or similar). No build errors.
@@ -2064,7 +2064,7 @@ Ctrl-C in the dev-server terminal.
 - [ ] **Step 1: Bring the full stack up**
 
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose up -d --build
+cd /path/to/checkout && docker compose up -d --build
 ```
 
 Expected: three services start. `docker compose ps` shows `postgres` healthy, `backend-express` running, `frontend-next` running.
@@ -2072,7 +2072,7 @@ Expected: three services start. `docker compose ps` shows `postgres` healthy, `b
 - [ ] **Step 2: Watch logs briefly to confirm startup**
 
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose logs --tail=80
+cd /path/to/checkout && docker compose logs --tail=80
 ```
 
 Expected: no errors. `backend-express` shows `backend-express started`. `frontend-next` shows Next.js dev server `Ready` message.
@@ -2109,7 +2109,7 @@ Visually distinct backgrounds and button styling confirms `[data-theme-scope=...
 - [ ] **Step 6: Bring the stack down**
 
 ```bash
-cd /home/weloin/Projects/job-vault && docker compose down
+cd /path/to/checkout && docker compose down
 ```
 
 Expected: containers stopped and removed; `postgres_data` volume retained.
@@ -2121,7 +2121,7 @@ Expected: containers stopped and removed; `postgres_data` volume retained.
 ## Task 21: Update `progress.md` and final repo-level commit
 
 **Files:**
-- Modify: `/home/weloin/Projects/job-vault/progress.md`
+- Modify: `/path/to/checkout/progress.md`
 
 - [ ] **Step 1: Mark Phase 0b done in `progress.md`**
 
@@ -2157,7 +2157,7 @@ Immediately after that block (and before the next `---` separator), insert:
 - [ ] **Step 2: Commit**
 
 ```bash
-cd /home/weloin/Projects/job-vault && \
+cd /path/to/checkout && \
 git add progress.md && \
 git commit -m "docs: mark Phase 0b (frontend-next scaffolding) complete in progress.md"
 ```

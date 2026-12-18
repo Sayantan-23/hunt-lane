@@ -18,19 +18,19 @@ const logout = auth.logout as jest.Mock;
 beforeEach(() => {
   jest.clearAllMocks();
   logout.mockResolvedValue(undefined);
-  setSession({ status: 'signedIn', user: { id: 'u1', name: 'Ada', email: 'ada@jobvault.app' } });
+  setSession({ status: 'signedIn', user: { id: 'u1', name: 'Ada', email: 'ada@example.test' } });
 });
 
 describe('AccountMenu', () => {
   it('shows who is signed in once opened', async () => {
     await render(<AccountMenu />);
 
-    expect(screen.queryByText('ada@jobvault.app')).toBeNull();
+    expect(screen.queryByText('ada@example.test')).toBeNull();
 
     await fireEvent.press(screen.getByLabelText('Open account menu'));
 
     expect(screen.getByText('Ada')).toBeTruthy();
-    expect(screen.getByText('ada@jobvault.app')).toBeTruthy();
+    expect(screen.getByText('ada@example.test')).toBeTruthy();
   });
 
   // Sign out is the only item until the profile and settings screens exist.
