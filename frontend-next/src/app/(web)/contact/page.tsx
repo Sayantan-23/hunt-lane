@@ -1,19 +1,17 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { EmailHero, SecondaryLinks } from '@/components/web/contact/contact-hero'
 import '@/styles/web/pages/contact.css'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description:
-    'Email JobVault about anything: general questions, bugs, or your data. No contact form, no ticket queue.',
+  description: 'Contact HuntLane for general questions, bugs, or help with your data.',
 }
 
-// Server component, zero client JS. The whole page is one oversized mailto:
-// a centered vertical stack made intentional by scale, not by rows.
-const EMAIL = 'support@jobvault.app'
-
 export default function ContactPage() {
+  const email = process.env['SUPPORT_EMAIL']?.trim()
+
   return (
     <main className="subpage contact-page">
       <div className="wrap">
@@ -21,14 +19,20 @@ export default function ContactPage() {
           <span className="eyebrow contact-kicker">Contact</span>
 
           <h1 className="contact-statement">
-            Say it to a person, <em>not a form.</em>
+            {email ? <>Say it to a person, <em>not a form.</em></> : 'Contact HuntLane'}
           </h1>
 
-          <EmailHero email={EMAIL} />
-
-          <p className="contact-micro">usually replies within a couple of days</p>
-
-          <SecondaryLinks email={EMAIL} />
+          {email ? (
+            <>
+              <EmailHero email={email} />
+              <p className="contact-micro">usually replies within a couple of days</p>
+              <SecondaryLinks email={email} />
+            </>
+          ) : (
+            <div className="contact-secondary">
+              <Link href="/faq">Read the FAQ</Link>
+            </div>
+          )}
         </div>
       </div>
     </main>
