@@ -14,6 +14,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native-css/components';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 
+import { APP_CONFIG } from '@/config/app';
 import { Icon } from '@/components/icon';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -23,8 +24,6 @@ import { resumeToHtml, shareDocumentPdf } from '@/lib/document-pdf';
 import { resumeToPlainText, splitBold } from '@/lib/resume-markup';
 import { useDeleteResume } from '@/hooks/use-resumes';
 import type { GeneratedResume, ResumeExperience, ResumeProject, ResumeSkillGroup, ResumeEducation } from '@/types/resume';
-
-const WEB_RESUMES_URL = 'https://jobvault.app/app/resumes';
 
 export interface ResumeSheetProps {
   open: boolean;
@@ -384,7 +383,7 @@ export function ResumeSheet({ open, onOpenChange, resume, onDeleted }: ResumeShe
               <Pressable
                 accessibilityRole="link"
                 accessibilityLabel="Open web resumes editor"
-                onPress={() => void Linking.openURL(WEB_RESUMES_URL)}
+                onPress={() => void Linking.openURL(APP_CONFIG.links.resumes)}
                 className="mt-3 flex-row items-center gap-1">
                 <Text className="text-xs font-sans-medium text-primary">
                   Open web workspace

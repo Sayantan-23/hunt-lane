@@ -6,6 +6,7 @@ import Animated from 'react-native-reanimated';
 import { BlurTargetView } from 'expo-blur';
 import { Pressable, Text, View } from 'react-native-css/components';
 
+import { APP_CONFIG } from '@/config/app';
 import { AppHeader } from '@/components/app-header';
 import { Icon } from '@/components/icon';
 import { BlurTargetProvider } from '@/components/ui/blur-target';
@@ -25,8 +26,6 @@ import { darkVars, LIGHT_COLORS, lightVars, SCREEN_BOTTOM_INSET } from '@/theme'
 import type { CoverLetter } from '@/types/cover-letter';
 
 import { NewCoverLetterSheet } from './new-cover-letter-sheet';
-
-const WEB_RESUMES_URL = 'https://jobvault.app/app/resumes';
 
 export type VaultFilter = 'all' | 'resumes' | 'letters';
 
@@ -143,7 +142,7 @@ export function VaultScreen() {
       label: 'Open web résumés',
       icon: ExternalLink,
       accessibilityLabel: 'Open web résumés',
-      onPress: () => void Linking.openURL(WEB_RESUMES_URL),
+      onPress: () => void Linking.openURL(APP_CONFIG.links.resumes),
     },
   ];
 
@@ -244,7 +243,7 @@ export function VaultScreen() {
                 <Pressable
                   accessibilityRole="link"
                   accessibilityLabel="Open web resumes editor"
-                  onPress={() => void Linking.openURL(WEB_RESUMES_URL)}
+                  onPress={() => void Linking.openURL(APP_CONFIG.links.resumes)}
                   className="flex-row items-center gap-1 active:opacity-70">
                   <Text className="text-xs font-sans-medium text-primary">Web</Text>
                   <Icon icon={ExternalLink} size={11} className="text-primary" />
@@ -361,7 +360,7 @@ export function VaultScreen() {
                         title="No tailored résumés yet"
                         description="Tailor résumés from your tracked jobs in the web workspace, then view, copy, and export them here on mobile."
                         action={
-                          <Button onPress={() => void Linking.openURL(WEB_RESUMES_URL)}>
+                          <Button onPress={() => void Linking.openURL(APP_CONFIG.links.resumes)}>
                             Open web workspace
                           </Button>
                         }

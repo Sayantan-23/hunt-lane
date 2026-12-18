@@ -1,5 +1,7 @@
 import Constants from 'expo-constants';
 
+export const METRO_HOST = Constants.expoConfig?.hostUri?.split(':')[0] ?? 'localhost';
+
 /**
  * Where the backend lives, resolved at runtime so one build works on an
  * emulator, a USB device and a Wi-Fi device with no per-machine config
@@ -12,5 +14,4 @@ import Constants from 'expo-constants';
  * another subnet after `adb reverse tcp:3100 tcp:3100`.
  */
 export const API_BASE =
-  process.env.EXPO_PUBLIC_API_URL ??
-  `http://${Constants.expoConfig?.hostUri?.split(':')[0] ?? 'localhost'}:3100`;
+  process.env.EXPO_PUBLIC_API_URL ?? `http://${METRO_HOST}:3100`;

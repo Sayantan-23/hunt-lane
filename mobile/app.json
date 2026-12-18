@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "JobVault",
-    "slug": "jobvault-mobile",
+    "name": "HuntLane",
+    "slug": "huntlane-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "jobvault",
+    "scheme": "huntlane",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "com.jobvault.mobile",
+      "package": "com.huntlane.mobile",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#fefcf9",
@@ -19,7 +19,7 @@
       "predictiveBackGestureEnabled": false
     },
     "ios": {
-      "bundleIdentifier": "com.jobvault.mobile",
+      "bundleIdentifier": "com.huntlane.mobile",
       "buildNumber": "1",
       "supportsTablet": false
     },

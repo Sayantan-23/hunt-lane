@@ -4,6 +4,7 @@ import { ExternalLink, FileText, Plus, Sparkles } from 'lucide-react-native';
 import { Linking } from 'react-native';
 import { Pressable, Text, View } from 'react-native-css/components';
 
+import { APP_CONFIG } from '@/config/app';
 import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import { NewCoverLetterSheet } from '@/components/vault/new-cover-letter-sheet';
@@ -11,15 +12,13 @@ import { useCoverLetters } from '@/hooks/use-cover-letters';
 import { useTheme } from '@/hooks/use-theme';
 import { LIGHT_COLORS } from '@/theme';
 
-const WEB_BASE = 'https://jobvault.app';
-
 export function CoverLetterLauncher({ jobId }: { jobId: string }) {
   const router = useRouter();
   const [isNewOpen, setIsNewOpen] = useState(false);
   const { colors = LIGHT_COLORS } = useTheme() ?? {};
 
   const { data: letters = [], isLoading } = useCoverLetters(jobId);
-  const href = `${WEB_BASE}/app/cover-letters?new=1&job=${jobId}`;
+  const href = `${APP_CONFIG.links.website}/app/cover-letters?new=1&job=${jobId}`;
 
   return (
     <View className="gap-2.5">

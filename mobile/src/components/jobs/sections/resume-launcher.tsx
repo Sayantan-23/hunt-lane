@@ -1,16 +1,15 @@
 import { Linking } from 'react-native';
 import { Pressable, Text, View } from 'react-native-css/components';
 
+import { APP_CONFIG } from '@/config/app';
 import { useTheme } from '@/hooks/use-theme';
 import { LIGHT_COLORS } from '@/theme';
-
-const WEB_BASE = 'https://jobvault.app';
 
 // Read/copy link only — §4.7: no editing/generation on mobile.
 // ponytail: degrade to a link — full reader is C7/C8.
 export function ResumeLauncher({ jobId }: { jobId: string }) {
   const { colors = LIGHT_COLORS } = useTheme() ?? {};
-  const href = `${WEB_BASE}/app/resumes?job=${jobId}`;
+  const href = `${APP_CONFIG.links.resumes}?job=${jobId}`;
   return (
     <View className="gap-2">
       <Text style={{ color: colors.foreground }} className="font-sans-medium text-sm text-foreground">Résumé</Text>

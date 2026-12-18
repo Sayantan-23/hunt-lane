@@ -1,3 +1,9 @@
+import { METRO_HOST } from '@/lib/api-base';
+import appManifest from '../../app.json';
+
+const webOrigin =
+  process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '') || `http://${METRO_HOST}:8080`;
+
 /**
  * Centralized App Configuration & Branding
  *
@@ -5,19 +11,17 @@
  * If the app name or branding changes, updating this file propagates across the entire mobile client.
  */
 export const APP_CONFIG = {
-  name: 'JobVault',
-  shortName: 'JobVault',
+  name: 'HuntLane',
+  shortName: 'HuntLane',
   tagline: 'Your private career companion',
   version: '1.0.0',
   buildNumber: '1',
-  packageId: 'com.jobvault.mobile',
-  scheme: 'jobvault',
+  packageId: appManifest.expo.android.package,
   links: {
-    website: 'https://jobvault.app',
-    privacy: 'https://jobvault.app/privacy',
-    terms: 'https://jobvault.app/terms',
-    support: 'mailto:support@jobvault.app',
-    github: 'https://github.com/Sayantan-23/job-vault',
+    website: webOrigin,
+    privacy: `${webOrigin}/privacy`,
+    terms: `${webOrigin}/terms`,
+    resumes: `${webOrigin}/app/resumes`,
   },
 } as const;
 

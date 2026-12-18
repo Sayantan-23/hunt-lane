@@ -1,8 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
+import { Linking } from 'react-native';
 
 import { withSafeArea } from '@/components/ui/test-safe-area';
+import { APP_CONFIG } from '@/config/app';
 import * as apiClientModule from '@/lib/api-client';
 import type { CoverLetter } from '@/types/cover-letter';
 import { CoverLetterLauncher } from './cover-letter-launcher';
@@ -52,6 +54,11 @@ describe('CoverLetterLauncher', () => {
     await waitFor(() => {
       expect(screen.getByLabelText('Generate tailored cover letter')).toBeTruthy();
     });
+
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await fireEvent.press(screen.getByLabelText('Generate cover letter on the web'));
+    expect(openURL).toHaveBeenCalledWith(`${APP_CONFIG.links.website}/app/cover-letters?new=1&job=j1`);
+    openURL.mockRestore();
   });
 
   it('renders existing letters when available and navigates to screen on press', async () => {

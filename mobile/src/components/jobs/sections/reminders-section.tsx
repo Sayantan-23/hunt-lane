@@ -1,12 +1,11 @@
 import { Linking } from 'react-native';
 import { Pressable, Text, View } from 'react-native-css/components';
 
+import { APP_CONFIG } from '@/config/app';
 import { useJobReminders } from '@/hooks/use-reminders';
 import { useTheme } from '@/hooks/use-theme';
 import { shortDate } from '@/lib/relative-time';
 import { LIGHT_COLORS } from '@/theme';
-
-const WEB_BASE = 'https://jobvault.app';
 
 // Read-only reminder list — no reminder CRUD in C3.
 // ponytail: read-only — CRUD is a later slice.
@@ -40,7 +39,7 @@ export function RemindersSection({ jobId }: { jobId: string }) {
       <Pressable
         accessibilityRole="link"
         accessibilityLabel="Manage reminders on the web"
-        onPress={() => void Linking.openURL(`${WEB_BASE}/app/jobs?job=${jobId}`)}
+        onPress={() => void Linking.openURL(`${APP_CONFIG.links.website}/app/jobs?job=${jobId}`)}
         className="flex-row items-center gap-1">
         <Text style={{ color: colors.primary }} className="text-xs font-sans-medium text-primary">Open on web</Text>
       </Pressable>

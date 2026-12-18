@@ -13,6 +13,7 @@ import { BlurTargetView } from 'expo-blur';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 
+import { APP_CONFIG } from '@/config/app';
 import { Icon } from '@/components/icon';
 import { BlurTargetProvider } from '@/components/ui/blur-target';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -28,8 +29,6 @@ import { LIGHT_COLORS } from '@/theme';
 
 import { DocumentActionFab } from './document-action-fab';
 import { ResumeDocumentWebView } from './resume-document-webview';
-
-const WEB_RESUMES_URL = 'https://jobvault.app/app/resumes';
 
 export function ResumeScreen({ id }: { id: string }) {
   const router = useRouter();
@@ -212,7 +211,7 @@ export function ResumeScreen({ id }: { id: string }) {
               <Pressable
                 accessibilityRole="link"
                 accessibilityLabel="Open web resumes editor"
-                onPress={() => void Linking.openURL(WEB_RESUMES_URL)}
+                onPress={() => void Linking.openURL(APP_CONFIG.links.resumes)}
                 className="mt-3 flex-row items-center gap-1">
                 <Text style={{ color: colors.primary }} className="text-xs font-sans-medium text-primary">Open web workspace</Text>
                 <Icon icon={ExternalLink} size={12} color={colors.primary} className="text-primary" />
