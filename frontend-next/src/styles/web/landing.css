@@ -5,7 +5,11 @@
    are owned by globals.css (Tailwind preflight + the body base styles).
    ========================================================================= */
 
-html {
+/* Every bare element selector here is scoped to the web theme: Next keeps a
+   route's CSS after client navigation, so an unscoped `section` padded the
+   app's job-list groups after landing -> login -> /app. :where() keeps the
+   specificity of the original selectors. */
+html:has(:where([data-theme-scope='web'])) {
   scroll-behavior: smooth;
   /* Single vertical-rhythm knob for section padding (landing-scope only, so it
      lives here — not theme.css). Closing keeps a larger top pad on purpose. */
@@ -79,15 +83,15 @@ html {
   background: var(--accent);
   display: inline-block;
 }
-h1,
-h2 {
+:where([data-theme-scope='web']) h1,
+:where([data-theme-scope='web']) h2 {
   font-family: var(--font-serif);
   font-weight: 500;
   letter-spacing: -0.02em;
   margin: 0;
 }
-h1 em,
-h2 em {
+:where([data-theme-scope='web']) h1 em,
+:where([data-theme-scope='web']) h2 em {
   font-style: italic;
   font-weight: 500;
   color: var(--accent-strong);
@@ -1494,7 +1498,7 @@ h2 em {
 }
 
 /* ---- generic section ---- */
-section {
+:where([data-theme-scope='web']) section {
   padding: var(--sec-pad) 0;
   position: relative;
 }
