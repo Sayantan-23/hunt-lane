@@ -1,8 +1,8 @@
 ---
 id: m-01
 title: Express/Next rebuild — Slices 0–9 + public surface
-status: active
-updated: 2026-09-05T00:22:00Z
+status: done
+updated: 2026-12-18T17:48:50Z
 order: 1
 start: 2026-04-26
 summary: Rebuild the NestJS/Nuxt original as Express 5 + Next 15 with a minimalist-ui design, slice by slice, through referral outreach tracking.

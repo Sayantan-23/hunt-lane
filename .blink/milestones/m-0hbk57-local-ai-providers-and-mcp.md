@@ -1,10 +1,10 @@
 ---
 id: m-0hbk57
 title: Local AI providers and HuntLane MCP
-status: planned
+status: done
 order: 3
 created: 2026-12-03T17:19:57Z
-updated: 2026-12-03T17:56:03Z
+updated: 2026-12-18T17:48:50Z
 summary: Configure user-owned AI provider keys in HuntLane and connect local assistants to its document workflows over MCP.
 tags: [ai, mcp]
 ---
