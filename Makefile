@@ -1,5 +1,5 @@
 # =============================================================================
-# JobVault — one entry point for the whole stack.
+# HuntLane — one entry point for the whole stack.
 #
 #   make setup   # once: write .env from .env.example, then edit in your secrets
 #   make up      # build + start postgres, backend-express, frontend-next
@@ -29,7 +29,7 @@ LOAD_ENV := set -a; [ -f .env ] && . ./.env; set +a;
 # --- Meta --------------------------------------------------------------------
 
 help: ## List every target
-	@echo "JobVault — make targets"
+	@echo "HuntLane — make targets"
 	@echo
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -81,7 +81,7 @@ urls: ## Print the app + API URLs for your configured ports
 	@$(LOAD_ENV) \
 	 echo "  App      http://localhost:$${FRONTEND_PORT:-8080}"; \
 	 echo "  API      http://localhost:$${BACKEND_PORT:-3000}/api/health"; \
-	 echo "  Postgres localhost:$${DB_PORT_EXTERNAL:-5432}/$${DB_NAME:-jobvault}"
+	 echo "  Postgres localhost:$${DB_PORT_EXTERNAL:-5432}/$${DB_NAME:-huntlane}"
 
 # --- Lifecycle ---------------------------------------------------------------
 
@@ -125,7 +125,7 @@ studio: ## Open Drizzle Studio
 	$(DC) exec backend-express npm run db:studio
 
 psql: ## Open a psql shell on the app database
-	@$(LOAD_ENV) $(DC) exec postgres psql -U $${DB_USER:-postgres} -d $${DB_NAME:-jobvault}
+	@$(LOAD_ENV) $(DC) exec postgres psql -U $${DB_USER:-postgres} -d $${DB_NAME:-huntlane}
 
 reset-db: ## DESTRUCTIVE — drop the database volume, then re-migrate + seed
 	@read -p "Delete ALL local data in the postgres volume? [y/N] " ok; \

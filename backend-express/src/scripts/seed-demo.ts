@@ -26,7 +26,7 @@ import { logger } from '@/shared/logger.js'
 // ponytail: plain literals, no faker — the point is realistic *coverage*
 // (every status, every ghost band, every entity), not volume.
 
-const EMAIL = process.env['SEED_EMAIL'] ?? 'demo@jobvault.app'
+const EMAIL = process.env['SEED_EMAIL'] ?? 'demo@huntlane.test'
 const PASSWORD = process.env['SEED_PASSWORD'] ?? 'demo1234'
 
 const now = Date.now()
@@ -374,7 +374,7 @@ const PROFILE: ProfileContent = {
   ],
   projects: [
     {
-      name: 'JobVault',
+      name: 'HuntLane',
       role: 'Creator',
       description: 'Ghost-proof job application tracker with an AI résumé assistant.',
       technologies: ['Next.js', 'Express', 'Drizzle', 'Postgres', 'Gemini'],
@@ -382,7 +382,7 @@ const PROFILE: ProfileContent = {
         'Kanban pipeline with a live-derived "ghost meter" that surfaces stalled applications.',
         'Chrome extension that captures a posting from LinkedIn or Indeed in one click.',
       ],
-      links: [{ label: 'Repo', url: 'https://github.com/jordanavery/job-vault' }],
+      links: [],
       startDate: { month: 1, year: 2026 },
       endDate: null,
       inProgress: true,
@@ -456,9 +456,8 @@ const RESUME_CONTENT: ResumeContent = {
   ],
   projects: [
     {
-      name: 'JobVault',
+      name: 'HuntLane',
       tagline: 'Ghost-proof job tracker with an AI résumé assistant',
-      url: 'https://github.com/jordanavery/job-vault',
       bullets: ['Kanban pipeline with a live-derived ghost meter.', 'One-click capture Chrome extension (MV3).'],
     },
   ],
@@ -632,7 +631,7 @@ export async function seedDemo(): Promise<{ userId: string; email: string; jobs:
     { userId, type: 'REMINDER', message: 'Reminder: Chase the hiring manager about round 2 (Supabase)', isRead: false, relatedJobId: jobId('supabase'), createdAt: days(0.2), updatedAt: days(0.2) },
     { userId, type: 'STATUS_CHANGE', message: 'Cloudflare moved to OFFER 🎉', isRead: true, relatedJobId: jobId('cloudflare'), createdAt: days(2), updatedAt: days(2) },
     { userId, type: 'STATUS_CHANGE', message: 'Airbnb moved to REJECTED', isRead: true, relatedJobId: jobId('airbnb'), createdAt: days(11), updatedAt: days(11) },
-    { userId, type: 'GENERAL', message: 'Welcome to JobVault — your demo workspace is ready.', isRead: true, relatedJobId: null, createdAt: days(70), updatedAt: days(70) },
+    { userId, type: 'GENERAL', message: 'Welcome to HuntLane — your demo workspace is ready.', isRead: true, relatedJobId: null, createdAt: days(70), updatedAt: days(70) },
   ])
 
   // 8. Generated résumés: one job-tailored, one persona-only
