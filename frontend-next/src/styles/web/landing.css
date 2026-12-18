@@ -1,5 +1,5 @@
 /* =========================================================================
-   JobVault landing — "The Circuit of One Search" (Trace Network)
+   HuntLane landing — "The Circuit of One Search" (Trace Network)
    Ported verbatim from docs/mocks/landing-prototype.html <style> block.
    The :root token block lives in styles/web/theme.css; the html/body resets
    are owned by globals.css (Tailwind preflight + the body base styles).
@@ -1068,7 +1068,7 @@ h2 em {
 
 /* ---- mini: phone frame (mobile teaser) ----
    Modern phone: thin dark bezel, pill dynamic island, a status bar, and a mini
-   JobVault jobs list on the warm app canvas. The 28px outer radius is the only
+   HuntLane jobs list on the warm app canvas. The 28px outer radius is the only
    place that breaks the 12-14px card / 8px input radius system (a phone shell). */
 .mini-phone {
   position: relative;
@@ -1949,7 +1949,7 @@ section {
   z-index: 0;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(4.5rem, 16vw, 15rem);
+  font-size: clamp(3rem, 14vw, 13.25rem);
   line-height: 0.8;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -2452,8 +2452,8 @@ section {
 .site-footer .brand {
   color: var(--on-ink);
 }
-/* Wordmark band: one huge single-line "JOBVAULT" at ~4% on-ink, nearly the
-   container width, cropped only at the block's side padding. Owns its own band so
+/* Wordmark band: one huge single-line "HUNTLANE" at ~4% on-ink, nearly the
+   container width, with room for its horizontal drift. Owns its own band so
    it separates the CTA from the columns. Horizontal drift comes from the motion
    inline transform (client leaf); no opacity gating, so no-JS renders it fine. */
 .footer-wordmark {
@@ -2468,7 +2468,7 @@ section {
 .footer-wordmark-text {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(4rem, 18vw, 17rem);
+  font-size: clamp(3rem, 15vw, 15rem);
   line-height: 0.8;
   letter-spacing: -0.03em;
   white-space: nowrap;
